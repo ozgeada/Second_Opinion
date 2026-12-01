@@ -88,6 +88,7 @@ Everything is created from code when the game starts, so there are no hand-made 
 
 Day schemes with diagrams, patient tables, timings and the economy:
 
+- `Docs/Storyline.md` (the whole story, characters, the week and the endings)
 - `Docs/Day0_Scheme.md`
 - `Docs/Day1_Scheme.md`
 - `Docs/Day2_Scheme.md`
