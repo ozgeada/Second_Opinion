@@ -1,0 +1,1007 @@
+{
+ "day": 0,
+ "name": "Day 0",
+ "weekday": "Sunday",
+ "title": "Handover",
+ "open": 840,
+ "close": 900,
+ "startSavings": 50,
+ "eveningActions": 1,
+ "intro": "Sunday afternoon. Your first day in Valdrana. Dr. Benassi hands over the clinic, and two of his regulars are waiting.",
+ "introLine": "Learn the clinic in about ten minutes. You can skip Day 0 from the main menu.",
+ "startScene": "flat",
+ "rule": "",
+ "newPage": "labels",
+ "queue": [
+  "bruna0",
+  "ada0"
+ ],
+ "waiting": [
+  "bruna",
+  "ada"
+ ],
+ "coach": "benassi",
+ "shop": true,
+ "cases": [
+  {
+   "id": "bruna0",
+   "who": "bruna",
+   "name": "Bruna Riva",
+   "age": 76,
+   "job": "Your landlady",
+   "persona": "",
+   "trust": 55,
+   "skill": "Sharing medicines",
+   "enter": "Signora Bruna, 76, your new landlady, sits down and pats your hand.",
+   "complaint": "Dottoressa, I sleep like a baby since my neighbour gave me {{c_herbal|her little herbal pills}}. Only, last night I bumped into the wardrobe. Silly me.",
+   "complaintEmo": "calm",
+   "chips": [
+    {
+     "id": "pills",
+     "q": "What pills exactly?",
+     "a": "These. Anna swears by them. I take one, sometimes two.",
+     "items": [
+      "blister"
+     ],
+     "emo": "calm"
+    },
+    {
+     "id": "wardrobe",
+     "q": "How did you bump into the wardrobe?",
+     "a": "Going to the bathroom in the night. My legs felt like cotton wool.",
+     "emo": "anxious"
+    },
+    {
+     "id": "habits",
+     "q": "How do you sleep without them?",
+     "a": "I nap after lunch, and I have a little espresso after dinner. Then I lie awake.",
+     "emo": "calm"
+    },
+    {
+     "id": "other",
+     "q": "Any other medicines?",
+     "a": "My blood-pressure tablet in the morning. That's all.",
+     "emo": "calm"
+    }
+   ],
+   "items": [
+    {
+     "id": "blister",
+     "t": "Blister pack (from her neighbour)",
+     "b": "Zolpidem 10 mg · [[sedative|sleeping tablet]]\nPrescription only\nDispensed for: Anna Conti\nMay cause drowsiness and falls in older adults"
+    },
+    {
+     "id": "vitals",
+     "t": "Vitals",
+     "b": "[[bp|Blood pressure]] 128/76 · [[pulse|pulse]] 70\nSteady on her feet this afternoon"
+    },
+    {
+     "id": "card",
+     "t": "Visual card: sleep without borrowed pills",
+     "b": "1 · No pills from Anna: they were prescribed for her, not for you\n2 · No espresso after 3 p.m., and a short nap at most\n3 · A night light on the way to the bathroom"
+    }
+   ],
+   "exams": [
+    {
+     "id": "vitals",
+     "name": "Vitals",
+     "min": 3,
+     "item": "vitals",
+     "line": "Elena checks her blood pressure and pulse."
+    }
+   ],
+   "links": [
+    {
+     "claim": "c_herbal",
+     "items": [
+      "blister"
+     ],
+     "req": false,
+     "el": "These aren't herbal. It's a prescription sleeping tablet, made out to Anna.",
+     "re": "Prescription? Anna said they were natural! Madonna santa.",
+     "emo": "anxious"
+    }
+   ],
+   "deductions": [
+    {
+     "think": "‘Herbal’, she says. Read the blister.",
+     "why": "Borrowed prescription sleeping pills can make older people unsteady at night. That explains the wardrobe.",
+     "hl": [
+      "c_herbal",
+      "blister"
+     ]
+    }
+   ],
+   "counsel": [
+    {
+     "approach": "visual",
+     "r": "best",
+     "item": "card",
+     "re": "A card for my fridge! Now I'll remember.",
+     "emo": "relieved"
+    },
+    {
+     "approach": "teachback",
+     "r": "good",
+     "el": "So I know I explained it well, tell me what you'll do tonight.",
+     "re": "No pills from Anna. No espresso after dinner. And a little light for the bathroom.",
+     "emo": "relieved"
+    },
+    {
+     "approach": "summary",
+     "r": "good",
+     "el": "Those pills were Anna's prescription, and they make you unsteady at night. Let's fix your sleep instead.",
+     "re": "Anna's pills go back to Anna. Va bene.",
+     "emo": "calm"
+    },
+    {
+     "approach": "orders",
+     "r": "poor",
+     "el": "Just stop taking them.",
+     "re": "Hmm. Dr. Benassi used to explain things.",
+     "emo": "annoyed"
+    },
+    {
+     "approach": "evidence",
+     "r": "neutral",
+     "re": "So many numbers… I only want to sleep.",
+     "emo": "calm"
+    },
+    {
+     "approach": "options",
+     "r": "neutral",
+     "re": "Options? I just want to sleep, cara.",
+     "emo": "calm"
+    },
+    {
+     "approach": "demo",
+     "r": "neutral",
+     "re": "A demonstration? Of sleeping?",
+     "emo": "curious"
+    }
+   ],
+   "treat": [
+    {
+     "id": "pills",
+     "label": "Prescribe her own sleeping pills",
+     "o": "mistreatment",
+     "why": "Sleeping pills raise her risk of falling at night; her sleep habits are the problem."
+    }
+   ],
+   "refer": [
+    {
+     "id": "sleep",
+     "label": "Refer her to a sleep clinic",
+     "o": "acceptable",
+     "why": "Safe, but simple sleep habits come first."
+    }
+   ],
+   "outcomes": [
+    {
+     "stamp": "reassure",
+     "need": [
+      "item:blister",
+      "rating:good"
+     ],
+     "o": "correct",
+     "why": "The borrowed pills found, the stumble explained, and a plan she can keep."
+    },
+    {
+     "stamp": "reassure",
+     "need": [],
+     "o": "acceptable",
+     "prefix": "Safe advice, but ",
+     "missing": [
+      {
+       "need": "item:blister",
+       "text": "you never looked at the pills."
+      },
+      {
+       "need": "rating:good",
+       "text": "the advice did not stick."
+      }
+     ]
+    },
+    {
+     "stamp": "order",
+     "need": [],
+     "o": "acceptable",
+     "why": "No test was needed: the cause was on the desk."
+    }
+   ],
+   "check": "A pill that helped a neighbour was prescribed for the neighbour. Ask your own doctor.",
+   "hold": [
+    "",
+    "calm"
+   ]
+  },
+  {
+   "id": "ada0",
+   "who": "ada",
+   "name": "Ada Ferraro",
+   "age": 79,
+   "job": "Widow, retired seamstress",
+   "persona": "",
+   "trust": 50,
+   "skill": "Reading labels",
+   "enter": "Ada Ferraro, 79, sets a pill box on the desk and folds her hands.",
+   "complaint": "I feel so dizzy, Dottoressa, and so slow. But I take {{c_mine|my heart pills, from my box, every morning}}. {{c_fine|Otherwise I'm fine}}.",
+   "complaintEmo": "anxious",
+   "startItems": [
+    "box"
+   ],
+   "chips": [
+    {
+     "id": "when",
+     "q": "When did the dizziness start?",
+     "a": "Two weeks ago. When I finished my old box and opened this one.",
+     "emo": "anxious"
+    },
+    {
+     "id": "house",
+     "q": "Did anyone else at home take heart pills?",
+     "a": "My Giuseppe, God rest him. His things are still in the cupboard.",
+     "emo": "calm"
+    },
+    {
+     "id": "own",
+     "q": "Can I see your own prescription?",
+     "a": "This one? It came from the pharmacy last month. I haven't opened it yet.",
+     "items": [
+      "own"
+     ],
+     "emo": "curious"
+    },
+    {
+     "id": "falls",
+     "q": "Any falls?",
+     "a": "No. I hold on to the furniture.",
+     "emo": "calm"
+    }
+   ],
+   "items": [
+    {
+     "id": "box",
+     "t": "The box she takes from",
+     "b": "Bisoprolol 10 mg · 1 tablet a day\nDispensed for: Giuseppe Ferraro\nDispensed: March 2024"
+    },
+    {
+     "id": "own",
+     "t": "Her own prescription",
+     "b": "Bisoprolol 2.5 mg · 1 tablet a day\nDispensed for: Ada Ferraro\nStill sealed"
+    },
+    {
+     "id": "vitals",
+     "t": "Vitals",
+     "b": "[[pulse|Pulse]] 52 · [[bp|blood pressure]] 102/64\nAlert, no chest pain"
+    },
+    {
+     "id": "card",
+     "t": "Visual card: one box, one name",
+     "b": "1 · Only the box with YOUR name\n2 · 2.5 mg, one tablet a day\n3 · Giuseppe's box goes back to the pharmacy"
+    }
+   ],
+   "exams": [
+    {
+     "id": "vitals",
+     "name": "Vitals",
+     "min": 3,
+     "item": "vitals",
+     "line": "Elena takes her pulse and blood pressure."
+    }
+   ],
+   "links": [
+    {
+     "claim": "c_mine",
+     "items": [
+      "box"
+     ],
+     "req": true,
+     "el": "This box says Giuseppe Ferraro, 10 mg. Your own pills are 2.5 mg, and still sealed.",
+     "re": "Giuseppe's? Oh no. They look exactly the same.",
+     "emo": "anxious"
+    },
+    {
+     "claim": "c_fine",
+     "items": [
+      "vitals"
+     ],
+     "req": false,
+     "el": "Your pulse is 52. Four times your dose slows the heart, and that is the dizziness.",
+     "re": "So it's the pills, not my age.",
+     "emo": "curious"
+    }
+   ],
+   "deductions": [
+    {
+     "think": "Two boxes, one brand. Read the names and the strengths.",
+     "why": "Taking her late husband's 10 mg tablets instead of her own 2.5 mg means four times her dose. That slows the pulse and makes her dizzy.",
+     "hl": [
+      "c_mine",
+      "box"
+     ]
+    }
+   ],
+   "counsel": [
+    {
+     "approach": "teachback",
+     "r": "best",
+     "el": "Tell me which box you'll take tomorrow.",
+     "re": "The one with my name. 2.5. One a day. And Giuseppe's goes back to the pharmacy.",
+     "emo": "relieved"
+    },
+    {
+     "approach": "visual",
+     "r": "good",
+     "item": "card",
+     "re": "Big letters. Thank you, cara.",
+     "emo": "relieved"
+    },
+    {
+     "approach": "summary",
+     "r": "good",
+     "el": "You've been taking Giuseppe's stronger tablets. Switch to your own 2.5 mg box, one a day.",
+     "re": "My own box. Yes. I understand.",
+     "emo": "calm"
+    },
+    {
+     "approach": "demo",
+     "r": "good",
+     "el": "Let's sort your boxes together, right now.",
+     "re": "There. Mine on the left, his in the bag.",
+     "emo": "relieved"
+    },
+    {
+     "approach": "evidence",
+     "r": "neutral",
+     "re": "I believe you, Dottoressa. Just tell me which box.",
+     "emo": "calm"
+    },
+    {
+     "approach": "options",
+     "r": "neutral",
+     "re": "Options? I just want the right pills.",
+     "emo": "anxious"
+    },
+    {
+     "approach": "orders",
+     "r": "neutral",
+     "el": "Take these, not those.",
+     "re": "These… or those? I'm confused now.",
+     "emo": "anxious",
+     "sticky": true
+    }
+   ],
+   "treat": [
+    {
+     "id": "own",
+     "label": "Back to her own 2.5 mg tablets, with a pill organiser",
+     "o": "",
+     "why": ""
+    },
+    {
+     "id": "stopall",
+     "label": "Stop all heart pills",
+     "o": "mistreatment",
+     "why": "She still needs her own low dose; stopping everything leaves her heart untreated."
+    }
+   ],
+   "refer": [
+    {
+     "id": "er",
+     "label": "Send her to hospital",
+     "o": "acceptable",
+     "why": "Safe with a slow pulse, but she is alert and stable: fixing the dose comes first."
+    }
+   ],
+   "outcomes": [
+    {
+     "stamp": "treat:own",
+     "need": [
+      "link:c_mine",
+      "exam:vitals",
+      "rating:good"
+     ],
+     "o": "correct",
+     "why": "The mix-up found, her pulse checked, and a plan she can say back to you."
+    },
+    {
+     "stamp": "treat:own",
+     "need": [],
+     "o": "acceptable",
+     "prefix": "The right switch, but ",
+     "missing": [
+      {
+       "need": "exam:vitals",
+       "text": "her slow pulse was never checked."
+      },
+      {
+       "need": "link:c_mine",
+       "text": "she never saw the mix-up herself."
+      },
+      {
+       "need": "rating:good",
+       "text": "the explanation did not stick."
+      }
+     ]
+    },
+    {
+     "stamp": "reassure",
+     "need": [],
+     "o": "mistreatment",
+     "why": "She would keep taking four times her dose."
+    },
+    {
+     "stamp": "order",
+     "need": [],
+     "o": "acceptable",
+     "why": "No test was needed: the boxes told the story."
+    }
+   ],
+   "bookItems": [],
+   "check": "Read the name and the strength on every box, even if it looks like yours.",
+   "hold": [
+    "pillbox",
+    "anxious"
+   ]
+  }
+ ],
+ "town": [
+  {
+   "id": "photo",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Livia. Eighteen years, and I still look for her in every crowd."
+    }
+   ],
+   "clue": "photo",
+   "clueMsg": "Clue · Livia's photo",
+   "once": true
+  },
+  {
+   "id": "board",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Empty for now. Tonight I'll start pinning."
+    }
+   ]
+  },
+  {
+   "id": "laptop",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Unpacked, at least."
+    }
+   ]
+  },
+  {
+   "id": "fibo",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Fibo inspects the new flat. He approves of the radiator."
+    }
+   ],
+   "sfx": "purr"
+  },
+  {
+   "id": "books",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Medical journals, still in boxes."
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Boxes. Coffee at the clinic, then."
+    }
+   ]
+  },
+  {
+   "id": "bed",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Not yet. Dr. Benassi is waiting."
+    }
+   ]
+  },
+  {
+   "id": "bruna",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Signora Bruna",
+     "text": "Welcome, Dottoressa! I'm Bruna, your landlady. Dr. Benassi asked me to drop by the clinic later. I'll see you there."
+    }
+   ],
+   "once": true
+  },
+  {
+   "id": "kiosk",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "La Voce",
+     "text": "Closed on Sundays."
+    }
+   ]
+  },
+  {
+   "id": "window",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Window",
+     "text": "SOLÉA Wellness. Closed on Sundays, but the posters never sleep."
+    }
+   ]
+  },
+  {
+   "id": "fountain",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Rain on rain. Valdrana in November."
+    }
+   ]
+  },
+  {
+   "id": "billboard",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Billboard",
+     "text": "PANACEA is coming. Your health, scored. Free for residents*"
+    },
+    {
+     "who": "Small print",
+     "text": "*With a Panacea account and data sharing switched on."
+    },
+    {
+     "who": "Elena",
+     "text": "Free, if you pay with your data."
+    }
+   ],
+   "spot": "billboard",
+   "spotMsg": "‘free’ that costs your data",
+   "once": true
+  },
+  {
+   "id": "benassi",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Dr. Benassi",
+     "text": "Dottoressa Marini. Forty years at that desk, and from tomorrow it's yours."
+    },
+    {
+     "who": "Dr. Benassi",
+     "text": "Two of my regulars are waiting. Sit down and show me how you work. I'll watch from here."
+    }
+   ]
+  },
+  {
+   "id": "poster",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Poster",
+     "text": "PANACEA is coming. Your health, scored."
+    },
+    {
+     "who": "Small print",
+     "text": "A regional e-health pilot."
+    }
+   ]
+  },
+  {
+   "id": "drawer",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Locked. Dr. Benassi still has the key."
+    }
+   ]
+  },
+  {
+   "id": "chair",
+   "phase": "morning",
+   "action": "chair"
+  },
+  {
+   "id": "chair",
+   "phase": "evening",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "The clinic is closed. Home, then."
+    }
+   ]
+  },
+  {
+   "id": "pharm",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Pharmacist",
+     "text": "Benvenuta, Dottoressa! Sunday hours, just till one. Come by any time."
+    }
+   ]
+  },
+  {
+   "id": "solea",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Display",
+     "text": "SOLÉA Wellness. ‘Glow from within.’ ‘Clinically inspired.’"
+    },
+    {
+     "who": "Elena",
+     "text": "No study, no dose, nothing I could check."
+    }
+   ]
+  },
+  {
+   "id": "leaflets",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Leaflet",
+     "text": "Ask your pharmacist before combining remedies."
+    }
+   ]
+  },
+  {
+   "id": "board",
+   "phase": "evening",
+   "action": "board"
+  },
+  {
+   "id": "fibo",
+   "phase": "evening",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Come here, Fibo."
+    },
+    {
+     "who": "Fibo",
+     "text": "(Purrs on Elena's lap.)"
+    }
+   ],
+   "evening": "fibo",
+   "effect": "rested",
+   "sfx": "purr"
+  },
+  {
+   "id": "books",
+   "phase": "evening",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Tomorrow's page, in the journals already: red flags for headaches."
+    }
+   ],
+   "evening": "books",
+   "effect": "journals"
+  },
+  {
+   "id": "kitchen",
+   "phase": "evening",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Bread, cheese, and a box for a table. Home."
+    }
+   ]
+  },
+  {
+   "id": "laptop",
+   "phase": "evening",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Not tonight. Tomorrow is a big day."
+    }
+   ]
+  },
+  {
+   "id": "photo",
+   "phase": "evening",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Goodnight, Livia."
+    }
+   ]
+  },
+  {
+   "id": "bed",
+   "phase": "evening",
+   "action": "bed"
+  },
+  {
+   "id": "door:care",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Sign",
+     "text": "Care home · Visiting hours till 18:00 on Sundays. Tomorrow, then."
+    }
+   ]
+  }
+ ],
+ "board": [
+  {
+   "need": [
+    "photo"
+   ],
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Livia, eleven years old, the summer before the fair."
+    },
+    {
+     "who": "Board",
+     "text": "First pin: Livia Marini. Missing since November 2008."
+    }
+   ],
+   "result": "First pin on the board: Livia.",
+   "clue": "board0"
+  }
+ ],
+ "nonna": [],
+ "bills": [
+  {
+   "label": "Groceries",
+   "amount": 8
+  },
+  {
+   "label": "Heating and electricity",
+   "amount": 4
+  },
+  {
+   "label": "Phone and internet",
+   "amount": 1
+  },
+  {
+   "label": "Fibo's food",
+   "amount": 1
+  }
+ ],
+ "tutorial": [
+  {
+   "id": "move",
+   "who": "Tip",
+   "text": "Walk with W A S D, or click the floor where you want to go. Drag the mouse to turn the camera, scroll to zoom.",
+   "until": "moved"
+  },
+  {
+   "id": "photo",
+   "who": "Tip",
+   "text": "Glowing diamonds mark things you can use. Walk up to the photo on the shelf and press E, or click it.",
+   "until": "used:photo",
+   "objective": "photo"
+  },
+  {
+   "id": "clue",
+   "who": "Tip",
+   "text": "That photo is a clue. Clues collect during the day; in the evening you pin and connect them on your cork board.",
+   "until": "",
+   "button": true
+  },
+  {
+   "id": "out",
+   "who": "Tip",
+   "text": "Dr. Benassi is waiting at the clinic. Walk out through the door.",
+   "until": "scene:square",
+   "objective": "door:out"
+  },
+  {
+   "id": "spot",
+   "who": "Tip",
+   "text": "Valdrana is full of health claims. Read the billboard, and check its small print.",
+   "until": "used:billboard",
+   "objective": "billboard"
+  },
+  {
+   "id": "spot2",
+   "who": "Tip",
+   "text": "Spotted! Small print often takes back what the big print promises. Look for it on ads, labels and posts. Your count of spotted claims shows at the top.",
+   "until": "",
+   "button": true
+  },
+  {
+   "id": "clinic",
+   "who": "Tip",
+   "text": "Now the clinic, across the square. Walk into its door.",
+   "until": "scene:clinic",
+   "objective": "door:clinic"
+  },
+  {
+   "id": "benassi",
+   "who": "Tip",
+   "text": "Talk to Dr. Benassi.",
+   "until": "used:benassi",
+   "objective": "benassi"
+  },
+  {
+   "id": "sit",
+   "who": "Dr. Benassi",
+   "text": "Sit at the desk. Two of my regulars are waiting. I'll watch.",
+   "until": "desk",
+   "objective": "chair"
+  },
+  {
+   "id": "hud",
+   "who": "Dr. Benassi",
+   "text": "Up top: the clock, your Focus and what you've earned. Every action costs minutes. Reading is always free.",
+   "until": "",
+   "button": true,
+   "highlight": "hud"
+  },
+  {
+   "id": "call",
+   "who": "Dr. Benassi",
+   "text": "Call in Signora Bruna.",
+   "until": "callIn",
+   "highlight": "callIn"
+  },
+  {
+   "id": "ask",
+   "who": "Dr. Benassi",
+   "text": "Listen first. Ask her about the pills: ‘What pills exactly?’ Each question costs 3 minutes.",
+   "until": "chip:pills",
+   "highlight": "chip:pills"
+  },
+  {
+   "id": "item",
+   "who": "Dr. Benassi",
+   "text": "She put a blister pack on your desk. Click it to read it (1 minute).",
+   "until": "examined:blister",
+   "highlight": "item:blister"
+  },
+  {
+   "id": "trust",
+   "who": "Dr. Benassi",
+   "text": "See the trust bar? It rises when you listen and explain well, and falls when you lecture or rush. Ask one more question.",
+   "until": "chip:any",
+   "highlight": "trust"
+  },
+  {
+   "id": "explain",
+   "who": "Dr. Benassi",
+   "text": "Now explain. People take in different approaches. Bruna likes short, pictured advice: try the Visual card.",
+   "until": "counsel:any",
+   "highlight": "appr:visual"
+  },
+  {
+   "id": "stamp",
+   "who": "Dr. Benassi",
+   "text": "Decide. No new medicine is needed, just a plan: stamp Reassure and educate.",
+   "until": "stamp",
+   "highlight": "stamp:reassure"
+  },
+  {
+   "id": "money",
+   "who": "Dr. Benassi",
+   "text": "That is how you are paid: a visit fee, a bonus for handling it right, and a little more when the patient leaves satisfied. Mistakes cost money.",
+   "until": "next",
+   "highlight": "outcome"
+  },
+  {
+   "id": "call2",
+   "who": "Dr. Benassi",
+   "text": "Signora Ferraro next. Call her in.",
+   "until": "callIn",
+   "highlight": "callIn"
+  },
+  {
+   "id": "inspect",
+   "who": "Dr. Benassi",
+   "text": "Some claims don't match the evidence. Press Space or click Inspect, click her words ‘my heart pills, from my box’ in the notes, then click the pill box on your desk.",
+   "until": "link",
+   "highlight": "inspect"
+  },
+  {
+   "id": "disc",
+   "who": "Dr. Benassi",
+   "text": "A discrepancy! When patients see the contradiction for themselves, their minds change. A wrong link wastes 2 minutes.",
+   "until": "",
+   "button": true
+  },
+  {
+   "id": "vitals",
+   "who": "Dr. Benassi",
+   "text": "Check her vitals (3 minutes). Exams give instant results.",
+   "until": "exam:vitals",
+   "highlight": "exam:vitals"
+  },
+  {
+   "id": "focus",
+   "who": "Dr. Benassi",
+   "text": "Stuck on a case? Spend 1 Focus on a Deduction: your sharp mind points at what matters. It costs no time, and you get 3 a day. Try it.",
+   "until": "focus",
+   "highlight": "focus"
+  },
+  {
+   "id": "book",
+   "who": "Dr. Benassi",
+   "text": "The Handbook is your rulebook. Open ‘Reading a medicine label’. During a visit, a new page costs 1 minute.",
+   "until": "book:labels",
+   "highlight": "book"
+  },
+  {
+   "id": "teach",
+   "who": "Dr. Benassi",
+   "text": "Explain with Teach-back: she says the plan back to you, so you know it landed.",
+   "until": "counsel:any",
+   "highlight": "appr:teachback"
+  },
+  {
+   "id": "treat",
+   "who": "Dr. Benassi",
+   "text": "This time she needs a change of medicine: stamp Treat and choose her own 2.5 mg tablets.",
+   "until": "stamp",
+   "highlight": "stamp:treat"
+  },
+  {
+   "id": "done",
+   "who": "Dr. Benassi",
+   "text": "Good. You listen, you show, you check. They'll trust you. Close the clinic when you're ready.",
+   "until": "report"
+  },
+  {
+   "id": "bills",
+   "who": "Tip",
+   "text": "Every evening your bills come out of your savings: rent, food, heating, Nonna's care. Savings below €0 on two evenings in a row means eviction.",
+   "until": "ledger"
+  },
+  {
+   "id": "shop",
+   "who": "Tip",
+   "text": "Spare money can buy small comforts. With three of them, Elena wakes up rested (+1 Focus). Or save it.",
+   "until": "shop"
+  },
+  {
+   "id": "home",
+   "who": "Tip",
+   "text": "Evening. Walk home and pin today's clue on your cork board.",
+   "until": "used:board",
+   "objective": "door:flat|board"
+  },
+  {
+   "id": "evening",
+   "who": "Tip",
+   "text": "Evening actions shape tomorrow. Tonight you have one: rest with Fibo (+1 Focus) or read the journals. Then go to bed.",
+   "until": "bed",
+   "objective": "bed"
+  }
+ ],
+ "tipsOn": [],
+ "tomorrow": {
+  "mast": "La Voce di Valdrana · Monday",
+  "head": "New doctor arrives in Valdrana",
+  "body": "Tomorrow: your first real shift. Five patients, the clock running, and Dr. Benassi gone fishing."
+ },
+ "teaser": "Day 1 · Monday · First Shift"
+}

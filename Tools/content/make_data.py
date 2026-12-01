@@ -1,0 +1,43 @@
+"""Second Opinion - writes the approved dialogue banks as JSON for Unity.
+
+The persona LLMs draft lines offline; the approved text lives in the *_data.py
+modules (common, day0, day1, day2). This script dumps them to
+Assets/StreamingAssets/Data/*.json, which the game reads at runtime.
+
+usage: python make_data.py <output folder>
+"""
+import json, os, sys
+from common_data import common
+from day0_data import day0
+from day1_data import day1
+from day2_data import day2
+
+
+def clean(x):
+    """Drop None values and empty containers so JsonUtility never sees null objects."""
+    if isinstance(x, dict):
+        out = {}
+        for k, v in x.items():
+            v = clean(v)
+            if v is None:
+                continue
+            out[k] = v
+        return out
+    if isinstance(x, list):
+        return [clean(v) for v in x if v is not None]
+    return x
+
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else "."
+    os.makedirs(out, exist_ok=True)
+    files = {"common.json": common(), "day0.json": day0(), "day1.json": day1(), "day2.json": day2()}
+    for name, data in files.items():
+        path = os.path.join(out, name)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(clean(data), f, ensure_ascii=False, indent=1)
+        print("wrote", path, os.path.getsize(path), "bytes")
+
+
+if __name__ == "__main__":
+    main()
