@@ -178,6 +178,55 @@
    "m": "How much a risk changes, in percent. 2 in 1,000 becoming 1 in 1,000 is a ‘50% cut’.",
    "w": "It can sound huge when the real numbers are tiny.",
    "s": "Gigerenzer, Risk Savvy"
+  },
+  {
+   "id": "proxy",
+   "t": "Proxy access",
+   "m": "Permission for someone you trust, such as a son or daughter, to book visits and see results for you.",
+   "w": "You keep control: it needs your written consent and can be withdrawn.",
+   "s": "NHS"
+  },
+  {
+   "id": "ecg",
+   "t": "ECG",
+   "m": "A tracing of the heart's electrical activity, taken in minutes with stickers on the chest.",
+   "w": "Certain patterns show a heart attack in progress.",
+   "s": "British Heart Foundation"
+  },
+  {
+   "id": "biotin",
+   "t": "Biotin (vitamin B7)",
+   "m": "A vitamin sold in high doses for hair and nails. Most people get enough from food.",
+   "w": "High doses can make many lab tests, including thyroid tests, falsely abnormal.",
+   "s": "US FDA safety communication"
+  },
+  {
+   "id": "igg",
+   "t": "IgG food tests",
+   "m": "Blood tests that measure IgG antibodies to foods.",
+   "w": "IgG shows that you have eaten a food, not that it harms you. Allergy societies advise against using them to diagnose intolerance.",
+   "s": "EAACI, AAAAI"
+  },
+  {
+   "id": "tetanus",
+   "t": "Tetanus",
+   "m": "A serious infection from bacteria in soil, which enter through wounds. It causes painful muscle spasms.",
+   "w": "A booster is advised after a deep or dirty wound if the last one was more than 10 years ago.",
+   "s": "ECDC, WHO"
+  },
+  {
+   "id": "stjohns",
+   "t": "St John's wort",
+   "m": "A herbal remedy sold for low mood.",
+   "w": "It speeds up how the body clears many medicines, so they work less well: some heart and blood-pressure tablets, blood thinners, the pill.",
+   "s": "NIH NCCIH"
+  },
+  {
+   "id": "tia",
+   "t": "Mini-stroke (TIA)",
+   "m": "A short loss of blood flow in the brain: weakness, a drooping face or speech trouble that goes away within minutes or hours.",
+   "w": "It is a warning: the risk of a full stroke is highest in the next days. It needs same-day checks.",
+   "s": "NHS, Stroke Association"
   }
  ],
  "pages": [
@@ -264,6 +313,24 @@
    "tag": "Day 2",
    "body": "• ‘Natural’ does not mean safe: licorice raises blood pressure, senna is a laxative.\n• Read the ingredients and the warnings, even on tea.\n• ‘Detox’: your liver and kidneys already do it.\n• A personal discount code means someone is paid per sale, even with no #ad.",
    "src": "Second Opinion Handbook"
+  },
+  {
+   "id": "panacea",
+   "t": "App scores and reports",
+   "tag": "Day 3",
+   "body": "<b>Panacea pilot: lab tests are capped at 4 a day.</b> Patients bring app reports. Before you trust a score:\n• What did it measure? Phone habits are not blood tests.\n• Who is ‘recommended’ next to it? ‘Partner’ means paid.\n• Compare it with measured numbers and the red flags.\n• Symptom checkers are not for emergencies: chest pain, sudden weakness or speech trouble mean 112.\n• No smartphone? Phone and paper bookings stay open; family can help with proxy access."
+  },
+  {
+   "id": "interference",
+   "t": "When a test result misleads",
+   "tag": "Day 4",
+   "body": "A number is only as good as the way it was taken.\n• <b>Biotin</b> (hair gummies) can make thyroid and other tests falsely abnormal: pause it before testing.\n• <b>IgG food panels</b> show what you ate, not what harms you.\n• <b>Wrist cuffs</b> held below the heart read high; use a validated upper-arm cuff.\n• Never change a medicine because of one home reading: phone the clinic.\n• Ask: ‘What else are you taking?’ before trusting any result."
+  },
+  {
+   "id": "ingredients",
+   "t": "Reading a supplement label",
+   "tag": "Day 5",
+   "body": "Read five things on every box:\n• <b>Who makes it</b>, and where. Different brands can share one factory.\n• <b>What's in it</b>, and how much per dose.\n• <b>‘Other medicines’</b>: the interaction line in the small print.\n• <b>Warnings</b>: who should not take it.\n• <b>Who recommends it</b>, and whether they are paid.\n\nHerbal can interact: St John's wort weakens some heart and blood-pressure tablets; ginkgo and turmeric add to the bleeding risk of blood thinners."
   }
  ],
  "tips": [
@@ -362,6 +429,26 @@
   {
    "id": "D2c",
    "text": "Some visitors are not patients. Choices outside the visits change your money, and your story."
+  },
+  {
+   "id": "D3a",
+   "text": "The Panacea pilot caps lab tests at four for the whole day. Spend them where a result changes your decision."
+  },
+  {
+   "id": "D3b",
+   "text": "Patients now bring app reports. A score is not a diagnosis: ask what it measured and who is recommended."
+  },
+  {
+   "id": "D4a",
+   "text": "Home kits and supplements can distort results. Ask what the patient takes before you trust a number."
+  },
+  {
+   "id": "D4b",
+   "text": "Calls between patients can cost money or comfort. Your savings carry over to tomorrow."
+  },
+  {
+   "id": "D5a",
+   "text": "Compare labels across patients: the maker's address tells you who is really behind a brand."
   }
  ],
  "approaches": [

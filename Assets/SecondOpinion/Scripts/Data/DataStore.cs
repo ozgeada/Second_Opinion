@@ -20,7 +20,7 @@ namespace SecondOpinion
         public readonly Dictionary<string, PageData> pages = new Dictionary<string, PageData>();
         public readonly Dictionary<string, string> tips = new Dictionary<string, string>();
         public string error;
-        public const int LastDay = 2;
+        public const int LastDay = 5;
 
         public static string Folder { get { return Path.Combine(Application.streamingAssetsPath, "Data"); } }
 

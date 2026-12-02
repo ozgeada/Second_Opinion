@@ -182,7 +182,7 @@ namespace SecondOpinion
         public bool button; // shows a "Got it" button; the step ends when it is pressed
     }
 
-    [Serializable] public class ChoiceData { public string id, label, effect, flash; public Line[] lines; }
+    [Serializable] public class ChoiceData { public string id, label, effect, flash; public int money; public Line[] lines; }
 
     // A scripted visitor at the desk (Marco on Day 2). after = case id after which it plays.
     [Serializable]
@@ -214,5 +214,6 @@ namespace SecondOpinion
         public string coach;        // NPC who stands in the clinic (Day 0: benassi)
         public bool shop;           // the cozy shop opens after the ledger
         public string teaser;
+        public int testCap;         // max lab tests ordered in the whole day (0 = no cap; Day 3+: 4)
     }
 }

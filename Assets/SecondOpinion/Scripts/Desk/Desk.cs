@@ -313,7 +313,7 @@ namespace SecondOpinion
             foreach (TestData t in A.Of(cc.tests))
             {
                 if (A.Has(t.showIf) && !Rules.Token(t.showIf, v, G.State)) continue;
-                string id = t.id; Tool(ex, "test:" + id, "Order: " + t.name, t.min, v.tests.Contains(id) || done, () => Test(id), new UIKit.Style { bg = UIKit.Hex("#e8eef8"), fg = UIKit.Ink, size = 19, h = 40, padX = 14 });
+                string id = t.id; Tool(ex, "test:" + id, "Order: " + t.name + (R.data.testCap > 0 ? "  [" + (R.data.testCap - R.testsUsed) + " left]" : ""), t.min, v.tests.Contains(id) || done, () => Test(id), new UIKit.Style { bg = UIKit.Hex("#e8eef8"), fg = UIKit.Ink, size = 19, h = 40, padX = 14 });
             }
             foreach (SpecialData s in A.Of(cc.specials))
             {
@@ -382,10 +382,14 @@ namespace SecondOpinion
             BeginVisit(c);
         }
 
+        readonly System.Random rng = new System.Random();
+        int moodRoll;
+
         void BeginVisit(CaseData c)
         {
             v = new Visit { c = c, trust = c.trust };
             foreach (CondInt ti in A.Of(c.trustIf)) if (Rules.Token(ti.need, null, G.State)) { v.trust = ti.value; break; }
+            moodRoll = rng.Next(-6, 7); v.trust = Mathf.Clamp(v.trust + moodRoll, 5, 95); // chance: how the patient slept, the bus, the rain
             idleTipShown = false;
             R.closingWarned = R.clock >= R.close;
             TickClock(2); Synth.Music("desk");
@@ -433,7 +437,10 @@ namespace SecondOpinion
         {
             if (v == null || v.done || v.tests.Contains(id)) return;
             TestData t = null; foreach (TestData x in A.Of(v.c.tests)) if (x.id == id) t = x; if (t == null) return;
-            v.tests.Add(id); TickClock(t.min); Synth.Sfx("pen"); Sys(t.line); RenderActions();
+            int cap = R.data.testCap;
+            if (cap > 0 && R.testsUsed >= cap) { Flash("Lab limit reached: " + cap + " tests a day under the Panacea pilot. Decide with what you have."); return; }
+            R.testsUsed++;
+            v.tests.Add(id); TickClock(t.min); Synth.Sfx("pen"); Sys(t.line + (cap > 0 ? "  (" + (cap - R.testsUsed) + " of " + cap + " lab tests left today)" : "")); RenderActions();
             G.Tut.Fire("test:" + id);
         }
 
@@ -666,9 +673,10 @@ namespace SecondOpinion
         // ---------- visitors (Day 2: Marco) ----------
         void RunEvent(EventData e)
         {
-            Sys(UIKit.Clock(R.clock) + " · Someone knocks. It isn't a patient.");
-            G.Guide("D2c");
-            Character a = G.Town.Ctl.Visitor(e.actor, () =>
+            bool phone = !A.Has(e.actor);
+            Sys(UIKit.Clock(R.clock) + (phone ? " · Your phone buzzes between patients." : " · Someone knocks. It isn't a patient."));
+            if (!phone) G.Guide("D2c"); else Synth.Sfx("buzz");
+            System.Action show = () =>
             {
                 RectTransform b = G.UI.Modal(e.title, 860, true);
                 foreach (Line l in A.Of(e.lines)) UIKit.Label(b, "<b><color=#7a3e2c>" + l.who + "</color></b>   " + UIKit.Parse(l.text).text, 22, UIKit.Ink, UIKit.Regular);
@@ -678,8 +686,10 @@ namespace SecondOpinion
                     UIKit.Btn(b, ch.label, () => Choose(e, cc), new UIKit.Style { bg = UIKit.Hex("#eef3f2"), fg = UIKit.Ink, size = 21, h = 54, padX = 18 });
                 }
                 G.UI.ModalButtons.gameObject.SetActive(false);
-                G.Town.Ctl.Speak(e.actor);
-            });
+                if (!phone) G.Town.Ctl.Speak(e.actor);
+            };
+            if (phone) { show(); return; }
+            Character a = G.Town.Ctl.Visitor(e.actor, show);
             if (a != null) a.emo = "relieved";
         }
         void Choose(EventData e, ChoiceData ch)
@@ -687,13 +697,14 @@ namespace SecondOpinion
             G.UI.ModalButtons.gameObject.SetActive(true);
             G.UI.CloseModal();
             G.State.SetFlag(ch.effect);
+            if (ch.money != 0) { G.State.savings += ch.money; Sys((ch.money < 0 ? "Paid " : "Received ") + UIKit.Money(Mathf.Abs(ch.money)) + " from savings."); }
             foreach (Line l in A.Of(ch.lines)) Sys(l.who + ": " + UIKit.Parse(l.text).text);
             if (A.Has(e.clue)) G.State.AddClue(e.clue);
             if (A.Has(e.item)) G.State.AddClue(e.item);
             G.UI.Flash(A.Has(ch.flash) ? ch.flash : "Done.");
             if (A.Has(e.clueMsg)) G.RunAfter(3.3f, () => G.UI.Flash(e.clueMsg));
-            Synth.Sfx(ch.effect == "marcoDeal" ? "coin" : "chime");
-            Character m = G.Town.Ctl.Patient(e.actor);
+            Synth.Sfx(ch.effect == "marcoDeal" || ch.money != 0 ? "coin" : "chime");
+            Character m = A.Has(e.actor) ? G.Town.Ctl.Patient(e.actor) : null;
             if (m != null) { m.role = "patient"; G.Town.Ctl.WalkOut(m, false); }
             RenderActions();
         }

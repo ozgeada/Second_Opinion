@@ -492,6 +492,7 @@ namespace SecondOpinion
                 sc.Light(7.1f, 1.7f, 6.2f, 3.2f, "#ffc98a", night ? 1.1f : 0.4f);
             }
             if (op.upgrades.Contains("catbed")) { b.Tube(7.85f, 0.6f, 0.24f, 0.17f, 0.24f, 0.07f, 10, C("#6d8fb0"), null); b.Cyl(7.85f, 0.6f, 0.24f, 0.18f, 0.03f, 10, C("#e9e1d3")); }
+            FlatDecor(sc, b, night);
             // lights
             sc.Light(3.7f, 1.55f, 0.45f, 6.5f, "#ffc98a", night ? 2.2f : 1.2f); sc.Light(0.8f, 2.3f, 6.0f, 4.5f, "#ffd9a8", night ? 1.3f : 0.6f); sc.Light(5.35f, 1.1f, 0.6f, 2.2f, "#8ec5ff", 0.6f);
             sc.Glow(3.7f, 1.55f, 0.35f, 0.8f, "#ffcf8a", night ? 0.7f : 0.35f);
@@ -509,6 +510,135 @@ namespace SecondOpinion
             return sc;
         }
 
+
+        // ---------- interior dressing (wallpaper, textiles, lamps, small objects) ----------
+        static void Stripes(MB b, bool north, float len, float y0, float y1, float step, float w, string col)
+        {
+            Color c = C(col);
+            for (float t = 0.08f; t + w < len; t += step)
+            {
+                if (north) b.Quad(V(t, y0, 0.006f), V(t + w, y0, 0.006f), V(t + w, y1, 0.006f), V(t, y1, 0.006f), c);
+                else b.Quad(V(0.006f, y0, t), V(0.006f, y0, t + w), V(0.006f, y1, t + w), V(0.006f, y1, t), c);
+            }
+        }
+        static void Frame(MB b, float x, float y, float z, bool westWall, float w, float h, string art, string frameCol)
+        {
+            b.Push().Tr(x, y, z); if (westWall) b.Ry(Mathf.PI / 2);
+            b.Box(-w / 2 - 0.035f, -h / 2 - 0.035f, -0.01f, w / 2 + 0.035f, h / 2 + 0.035f, 0.02f, C(frameCol));
+            b.Sign(V(0, 0, 0.024f), "s", w, h, art); b.Pop();
+        }
+        static void Sconce(SceneDef sc, MB b, float x, float y, float z, bool westWall, bool night)
+        {
+            b.Push().Tr(x, y, z); if (westWall) b.Ry(Mathf.PI / 2);
+            b.Box(-0.06f, -0.1f, 0, 0.06f, 0.1f, 0.03f, C("#c9a64a")); b.Box(-0.015f, -0.015f, 0.03f, 0.015f, 0.015f, 0.14f, C("#c9a64a"));
+            b.Cyl(0, -0.02f, 0.17f, 0.11f, 0.17f, 10, C("#f3e2c0"), new MB.CylOpt { r2 = 0.07f, mat = M(night ? 1.6f : 0.6f, 0) }); b.Pop();
+            Vector3 p = westWall ? V(x + 0.17f, y + 0.06f, z) : V(x, y + 0.06f, z + 0.17f);
+            sc.Light(p.x, p.y, p.z, 3.2f, "#ffd59a", night ? 1.1f : 0.45f); sc.Glow(p.x, p.y, p.z, 0.55f, "#ffd59a", night ? 0.55f : 0.22f);
+        }
+        static void Plant(MB b, float x, float z, float s, int seed, string pot)
+        {
+            b.Cyl(x, 0, z, 0.2f * s, 0.42f * s, 10, C(pot), new MB.CylOpt { r2 = 0.24f * s }); b.Cyl(x, 0.42f * s, z, 0.22f * s, 0.02f, 10, C("#4a3626"));
+            Color[] lc = { C("#4f8a3a"), C("#5f9a48"), C("#3f7432"), C("#6aa84f") };
+            for (int i = 0; i < 6; i++) { float a = i / 6f * Mathf.PI * 2f + seed; b.Ico(x + Mathf.Cos(a) * 0.17f * s, (0.75f + (i % 3) * 0.18f) * s, z + Mathf.Sin(a) * 0.17f * s, 0.2f * s, Color.white, new MB.IcoOpt { sub = 1, jit = 0.35f, seed = seed + i, cols = lc, sy = 0.8f }); }
+            b.Ico(x, 1.25f * s, z, 0.22f * s, Color.white, new MB.IcoOpt { sub = 1, jit = 0.35f, seed = seed + 9, cols = lc });
+        }
+
+        static void FlatDecor(SceneDef sc, MB b, bool night)
+        {
+            // wallpaper stripes, crown moulding and a picture rail
+            Stripes(b, true, 9f, 1.06f, 2.86f, 0.34f, 0.13f, "#d2b68f"); Stripes(b, false, 7f, 1.06f, 2.86f, 0.34f, 0.13f, "#d2b68f");
+            Color tr = C("#f1e6d0"); b.Box(0, 2.86f, 0, 9, 3.0f, 0.07f, tr); b.Box(0, 2.86f, 0, 0.07f, 3.0f, 7, tr);
+            // wall clock and two framed pictures
+            b.Box(0.56f, 2.08f, 0, 1.0f, 2.52f, 0.035f, C("#3a2a1e")); b.Sign(V(0.78f, 2.3f, 0.04f), "s", 0.4f, 0.4f, "clock");
+            sc.props.Add(new PropDef { kind = "clock", x = 0.78f, y = 2.3f, z = 0.055f });
+            Frame(b, 4.55f, 2.25f, 0.0f, false, 0.5f, 0.34f, "watercolor", "#5a3d27");
+            Frame(b, 0.0f, 2.35f, 4.1f, true, 0.66f, 0.44f, "landscape", "#3a2a1e");
+            // curtains and rod around the window (window centre x 5.9, 1.3 wide)
+            Color rod = C("#c9a64a"); b.Box(4.95f, 2.5f, 0.07f, 6.85f, 2.53f, 0.1f, rod); b.Cyl(4.95f, 2.475f, 0.085f, 0.03f, 0.08f, 8, rod); b.Cyl(6.85f, 2.475f, 0.085f, 0.03f, 0.08f, 8, rod);
+            string[] cur = { "#a65a44", "#954e3b", "#b2654d" };
+            for (int side = 0; side < 2; side++)
+            {
+                float x0 = side == 0 ? 4.98f : 6.58f;
+                for (int k = 0; k < 4; k++) b.Box(x0 + k * 0.065f, 0.92f, 0.05f + (k % 2) * 0.03f, x0 + k * 0.065f + 0.07f, 2.48f, 0.12f + (k % 2) * 0.03f, C(cur[k % 3]));
+                b.Box(x0 - 0.01f, 1.42f, 0.03f, x0 + 0.27f, 1.47f, 0.17f, C("#e8d7b8"));
+            }
+            // reading armchair with a throw and cushion (tile 8,2)
+            Color fab = C("#5f7f8f"), fabD = Mul("#5f7f8f", 0.82f), leg = C("#4a3626");
+            foreach (float lx in new[] { 8.08f, 8.82f }) foreach (float lz in new[] { 2.13f, 2.87f }) b.Box(lx - 0.025f, 0, lz - 0.025f, lx + 0.025f, 0.13f, lz + 0.025f, leg);
+            b.BBox(8.02f, 0.13f, 2.08f, 8.92f, 0.42f, 2.92f, 0.04f, fabD); b.BBox(8.05f, 0.42f, 2.2f, 8.7f, 0.53f, 2.8f, 0.04f, fab);
+            b.BBox(8.68f, 0.42f, 2.08f, 8.92f, 1.08f, 2.92f, 0.05f, fab);
+            b.BBox(8.02f, 0.42f, 2.06f, 8.9f, 0.72f, 2.2f, 0.04f, fabD); b.BBox(8.02f, 0.42f, 2.8f, 8.9f, 0.72f, 2.94f, 0.04f, fabD);
+            b.BBox(8.5f, 0.53f, 2.32f, 8.66f, 0.86f, 2.68f, 0.05f, C("#e9b44c"));
+            b.Box(8.3f, 0.72f, 2.78f, 8.9f, 0.75f, 2.97f, C("#e8d7b8")); b.Box(8.3f, 0.3f, 2.94f, 8.9f, 0.75f, 2.97f, C("#e8d7b8"));
+            sc.Solid(8.04f, 2.06f, 8.94f, 2.94f);
+            // bedside table with a lamp, books and glasses (tiles 7-8,3)
+            Color oak = C("#8a5f3c");
+            foreach (float lx in new[] { 7.66f, 8.04f }) foreach (float lz in new[] { 3.71f, 4.09f }) b.Box(lx - 0.02f, 0, lz - 0.02f, lx + 0.02f, 0.55f, lz + 0.02f, Mul("#8a5f3c", 0.75f));
+            b.Box(7.62f, 0.55f, 3.67f, 8.08f, 0.6f, 4.13f, oak); b.Box(7.64f, 0.35f, 3.69f, 8.06f, 0.55f, 4.11f, Mul("#8a5f3c", 0.9f)); b.Box(7.8f, 0.43f, 3.66f, 7.9f, 0.46f, 3.69f, C("#c9a64a"));
+            b.Cyl(7.95f, 0.6f, 3.8f, 0.06f, 0.03f, 8, C("#d9cdb8")); b.Cyl(7.95f, 0.63f, 3.8f, 0.012f, 0.25f, 6, C("#d9cdb8"));
+            b.Cyl(7.95f, 0.84f, 3.8f, 0.13f, 0.16f, 10, C("#f3e2c0"), new MB.CylOpt { r2 = 0.08f, mat = M(night ? 1.8f : 0.5f, 0) });
+            b.Box(7.68f, 0.6f, 3.95f, 7.9f, 0.63f, 4.1f, C("#2e6f8e")); b.Box(7.7f, 0.63f, 3.96f, 7.88f, 0.66f, 4.09f, C("#8f3f3a")); b.Box(7.72f, 0.66f, 3.98f, 7.86f, 0.675f, 4.07f, C("#e8e0d0"));
+            sc.Light(7.95f, 0.95f, 3.85f, 2.6f, "#ffc98a", night ? 1.2f : 0.35f); sc.Glow(7.95f, 0.92f, 3.8f, 0.5f, "#ffcf8a", night ? 0.6f : 0.2f);
+            sc.Solid(7.62f, 3.67f, 8.08f, 4.13f);
+            // knitted throw and a book on the bed
+            b.Box(5.62f, 0.58f, 6.1f, 8.48f, 0.615f, 6.48f, C("#e8d7b8")); for (int k = 0; k < 9; k++) b.Box(5.75f + k * 0.31f, 0.615f, 6.12f, 5.8f + k * 0.31f, 0.62f, 6.46f, C("#d6c29f"));
+            b.Push().Tr(6.4f, 0.6f, 5.5f).Ry(0.4f); b.Box(-0.16f, 0, -0.11f, 0.16f, 0.035f, 0.11f, C("#6d5a8a")); b.Box(-0.15f, 0.035f, -0.1f, 0.15f, 0.04f, 0.1f, C("#f4efe2")); b.Pop();
+            // rug pattern
+            Color rp = C("#e8c58a");
+            b.Box(2.55f, 0.016f, 2.75f, 4.45f, 0.019f, 2.8f, rp); b.Box(2.55f, 0.016f, 4.0f, 4.45f, 0.019f, 4.05f, rp);
+            b.Box(2.55f, 0.016f, 2.75f, 2.6f, 0.019f, 4.05f, rp); b.Box(4.4f, 0.016f, 2.75f, 4.45f, 0.019f, 4.05f, rp);
+            for (int k = 0; k < 3; k++) { float cx = 2.95f + k * 0.55f, cz = 3.4f; b.Poly(new[] { V(cx, 0.02f, cz - 0.3f), V(cx + 0.2f, 0.02f, cz), V(cx, 0.02f, cz + 0.3f), V(cx - 0.2f, 0.02f, cz) }, C(k == 1 ? "#2e6f8e" : "#e8c58a")); }
+            // bistro table by the kitchen (tiles 2,5-6)
+            Color iron = C("#2d3330");
+            b.Cyl(2.5f, 0, 6.1f, 0.18f, 0.03f, 10, iron); b.Cyl(2.5f, 0.03f, 6.1f, 0.03f, 0.68f, 6, iron); b.Cyl(2.5f, 0.71f, 6.1f, 0.34f, 0.035f, 14, C("#f1ebe0"));
+            b.Cyl(2.42f, 0.745f, 6.02f, 0.05f, 0.2f, 8, C("#7fb7b2"), new MB.CylOpt { r2 = 0.035f, mat = M(0.05f, 0.9f) });
+            string[] fl = { "#e9b44c", "#d6334a", "#f6f1e6" }; for (int k = 0; k < 3; k++) b.Ico(2.42f + (k - 1) * 0.05f, 0.98f + (k % 2) * 0.04f, 6.02f, 0.045f, C(fl[k]), new MB.IcoOpt { seed = 30 + k });
+            b.Cyl(2.62f, 0.745f, 6.22f, 0.045f, 0.09f, 8, C("#e9e4d8"));
+            Chair(b, 2.5f, 5.55f, 0, "#8f3f3a", "#2d3330"); Chair(b, 2.5f, 6.68f, Mathf.PI, "#8f3f3a", "#2d3330");
+            sc.Solid(2.06f, 5.3f, 2.94f, 6.94f);
+            // kitchen: open shelf with jars, kettle
+            b.Box(0.02f, 2.48f, 5.15f, 0.3f, 2.52f, 6.85f, C("#7b5638"));
+            string[] jar = { "#e8e0d0", "#d9a441", "#c96f4a", "#9fc5a8", "#e8e0d0" }; for (int k = 0; k < 5; k++) b.Cyl(0.16f, 2.52f, 5.3f + k * 0.33f, 0.07f, 0.16f + (k % 2) * 0.05f, 8, C(jar[k]), new MB.CylOpt { mat = M(0, 0.6f) });
+            b.Cyl(0.45f, 0.9f, 6.75f, 0.09f, 0.16f, 10, C("#cf5a3a"), new MB.CylOpt { r2 = 0.07f }); b.Box(0.53f, 0.95f, 6.73f, 0.6f, 0.98f, 6.77f, C("#cf5a3a"));
+            // big plant by the door (tile 3,6)
+            Plant(b, 3.5f, 6.5f, 1.15f, 21, "#b86a45"); sc.Solid(3.25f, 6.25f, 3.75f, 6.75f);
+            // soft daylight from the window
+            sc.Light(5.9f, 1.9f, 0.9f, 4.5f, night ? "#7d9cc4" : "#d6e6ff", night ? 0.25f : 0.55f);
+        }
+
+        static void ClinicDecor(SceneDef sc, MB b, bool night)
+        {
+            // panelled lower walls, crown moulding
+            Color groove = Mul("#4f9a92", 0.82f);
+            for (float x = 0.6f; x < 12f; x += 0.6f) b.Box(x, 0.12f, 0.003f, x + 0.02f, 0.97f, 0.012f, groove);
+            for (float z = 0.6f; z < 9f; z += 0.6f) b.Box(0.003f, 0.12f, z, 0.012f, 0.97f, z + 0.02f, groove);
+            Color tr = C("#f6faf9"); b.Box(0, 2.86f, 0, 12, 3.0f, 0.07f, tr); b.Box(0, 2.86f, 0, 0.07f, 3.0f, 9, tr);
+            // health-literacy poster, eye chart
+            Frame(b, 5.25f, 1.85f, 0.0f, false, 0.7f, 0.96f, "hlposter", "#2a2f33");
+            Frame(b, 10.75f, 1.9f, 0.0f, false, 0.42f, 0.63f, "eyechart", "#e9ecea");
+            // leaflet rack between two waiting chairs (west wall)
+            b.Box(0.02f, 1.08f, 5.45f, 0.13f, 1.12f, 6.05f, C("#c9d2d4")); b.Box(0.02f, 1.08f, 5.45f, 0.13f, 1.72f, 5.47f, C("#c9d2d4")); b.Box(0.02f, 1.08f, 6.03f, 0.13f, 1.72f, 6.05f, C("#c9d2d4"));
+            for (int k = 0; k < 3; k++) { b.Push().Tr(0.09f, 1.38f, 5.56f + k * 0.17f).Ry(Mathf.PI / 2).Rx(-0.12f); b.Sign(V(0, 0, 0), "s", 0.15f, 0.22f, "leaflet"); b.Pop(); }
+            // wall lamps
+            Sconce(sc, b, 3.6f, 2.15f, 0.0f, false, night); Sconce(sc, b, 0.0f, 2.15f, 3.15f, true, night);
+            // runner rug from the door to the reception, kids' corner
+            b.Box(5.65f, 0.002f, 3.6f, 7.35f, 0.01f, 8.6f, C("#5f8f8a")); b.Box(5.8f, 0.01f, 3.75f, 7.2f, 0.013f, 8.45f, C("#7aa8a2"));
+            for (float z = 4.1f; z < 8.3f; z += 0.6f) b.Box(6.2f, 0.013f, z, 6.8f, 0.016f, z + 0.12f, C("#d9ecea"));
+            b.Box(1.15f, 0.002f, 6.95f, 2.65f, 0.01f, 8.15f, C("#f2d27a")); b.Box(1.3f, 0.01f, 7.1f, 2.5f, 0.013f, 8.0f, C("#f6e2a6"));
+            string[] toy = { "#d9534f", "#5bc0de", "#5cb85c", "#f0ad4e" };
+            for (int k = 0; k < 5; k++) { float bx = 1.45f + (k % 3) * 0.17f, bz = 7.3f + (k / 3) * 0.17f; b.Box(bx, 0.013f, bz, bx + 0.12f, 0.133f, bz + 0.12f, C(toy[k % 4])); }
+            b.Box(1.56f, 0.133f, 7.31f, 1.68f, 0.253f, 7.43f, C(toy[3]));
+            // flowers and a pen pot on the reception
+            b.Cyl(4.3f, 1.06f, 2.8f, 0.06f, 0.18f, 8, C("#e9e4d8"), new MB.CylOpt { r2 = 0.045f });
+            string[] fl = { "#f07890", "#e9b44c", "#f6f1e6", "#d6334a" }; for (int k = 0; k < 4; k++) b.Ico(4.3f + (k - 1.5f) * 0.045f, 1.3f + (k % 2) * 0.05f, 2.8f, 0.045f, C(fl[k]), new MB.IcoOpt { seed = 40 + k });
+            b.Cyl(3.9f, 1.06f, 2.85f, 0.035f, 0.1f, 8, C("#2a7f7a"));
+            // second plant by the door, step stool by the exam bed
+            Plant(b, 7.75f, 8.45f, 1.2f, 11, "#e9ecea"); sc.Solid(7.5f, 8.2f, 8.0f, 8.7f);
+            b.Box(10.62f, 0, 5.12f, 10.95f, 0.2f, 5.45f, C("#c9d2d4")); b.Box(10.6f, 0.2f, 5.1f, 10.97f, 0.24f, 5.47f, C("#7fb7b2")); sc.Solid(10.6f, 5.1f, 10.97f, 5.47f);
+            // daylight from the window
+            sc.Light(7.1f, 1.9f, 1.0f, 4.5f, night ? "#7d9cc4" : "#d6e6ff", night ? 0.2f : 0.5f);
+        }
+
         // ---------- the clinic ----------
         static SceneDef Clinic(SceneOpts op)
         {
@@ -518,7 +648,7 @@ namespace SecondOpinion
             b.Box(1.3f, 1.08f, 0.0f, 2.3f, 2.42f, 0.03f, C("#2a2f33")); b.Sign(V(1.8f, 1.75f, 0.035f), "s", 0.92f, 1.26f, "poster");
             OnFace(b, "s", 7.1f, 1.75f, 0, q => Win(q, 1.4f, 1.1f, new WinOpt { state = night ? "rainNight" : "rainDay", frame = "#f3f7f6" }));
             b.Box(8.85f, 1.12f, 0.0f, 9.75f, 2.38f, 0.025f, C("#e9ecea")); b.Sign(V(9.3f, 1.75f, 0.03f), "s", 0.82f, 1.14f, "askme");
-            b.Sign(V(10.75f, 1.85f, 0.02f), "s", 0.44f, 0.33f, "diploma"); b.Sign(V(4.4f, 1.8f, 0.02f), "s", 0.42f, 0.52f, "calendar");
+            b.Sign(V(10.05f, 1.95f, 0.02f), "s", 0.44f, 0.33f, "diploma"); b.Sign(V(4.4f, 1.8f, 0.02f), "s", 0.42f, 0.52f, "calendar");
             b.Box(7.87f, 2.1f, 0.0f, 8.33f, 2.56f, 0.04f, C("#2b2b2b"));
             b.Sign(V(8.1f, 2.33f, 0.045f), "s", 0.42f, 0.42f, "clock");
             // west wall: chairs, table, cooler, painting, coat stand
@@ -545,6 +675,7 @@ namespace SecondOpinion
             b.Box(11.0f, 0, 3.6f, 11.9f, 0.55f, 5.6f, C("#c9d2d4")); b.Box(11.02f, 0.55f, 3.62f, 11.88f, 0.68f, 5.58f, C("#7fb7b2")); b.Box(11.15f, 0.68f, 3.7f, 11.75f, 0.69f, 5.5f, C("#f6f6f2")); b.Quad(V(11.02f, 0.68f, 3.62f), V(11.88f, 0.68f, 3.62f), V(11.88f, 0.95f, 3.95f), V(11.02f, 0.95f, 3.95f), C("#7fb7b2"));
             for (int i = 0; i < 3; i++) { float x0 = 10.35f + i * 0.55f; b.Box(x0, 0.05f, 6.0f, x0 + 0.52f, 1.75f, 6.05f, C("#d9ecea")); b.Box(x0, 0, 5.98f, x0 + 0.03f, 1.8f, 6.07f, C("#9aa0a6")); }
             b.Cyl(10.9f, 0, 2.7f, 0.15f, 0.4f, 8, C("#7d8b8d"));
+            ClinicDecor(sc, b, night);
             // lights
             sc.Light(3.0f, 2.9f, 4.2f, 8.5f, "#eef6ff", 0.55f); sc.Light(9.2f, 2.9f, 4.0f, 8.5f, "#eef6ff", 0.55f); sc.Light(8.38f, 1.1f, 1.85f, 3.2f, "#ffd59a", 1.3f); sc.Light(10.1f, 1.2f, 2.3f, 1.6f, "#9fd4ff", 0.35f);
             sc.Glow(8.38f, 1.08f, 1.82f, 0.5f, "#ffd59a", 0.5f); sc.Glow(10.22f, 1.19f, 2.0f, 0.6f, "#9fd4ff", 0.14f);

@@ -28,6 +28,13 @@ TERMS = [
     dict(id="statin", t="Statin", m="A tablet that lowers LDL cholesterol. Large trials show fewer heart attacks and strokes in people at raised risk.", w="Muscle aches are the most common side effect; many people have none.", s="CTT Collaboration, Lancet 2010"),
     dict(id="absrisk", t="Absolute risk", m="How many people out of 100, or 1,000, something actually happens to.", w="Ask for this number before you decide.", s="NHS"),
     dict(id="relrisk", t="Relative risk", m="How much a risk changes, in percent. 2 in 1,000 becoming 1 in 1,000 is a ‘50% cut’.", w="It can sound huge when the real numbers are tiny.", s="Gigerenzer, Risk Savvy"),
+    dict(id="proxy", t="Proxy access", m="Permission for someone you trust, such as a son or daughter, to book visits and see results for you.", w="You keep control: it needs your written consent and can be withdrawn.", s="NHS"),
+    dict(id="ecg", t="ECG", m="A tracing of the heart's electrical activity, taken in minutes with stickers on the chest.", w="Certain patterns show a heart attack in progress.", s="British Heart Foundation"),
+    dict(id="biotin", t="Biotin (vitamin B7)", m="A vitamin sold in high doses for hair and nails. Most people get enough from food.", w="High doses can make many lab tests, including thyroid tests, falsely abnormal.", s="US FDA safety communication"),
+    dict(id="igg", t="IgG food tests", m="Blood tests that measure IgG antibodies to foods.", w="IgG shows that you have eaten a food, not that it harms you. Allergy societies advise against using them to diagnose intolerance.", s="EAACI, AAAAI"),
+    dict(id="tetanus", t="Tetanus", m="A serious infection from bacteria in soil, which enter through wounds. It causes painful muscle spasms.", w="A booster is advised after a deep or dirty wound if the last one was more than 10 years ago.", s="ECDC, WHO"),
+    dict(id="stjohns", t="St John's wort", m="A herbal remedy sold for low mood.", w="It speeds up how the body clears many medicines, so they work less well: some heart and blood-pressure tablets, blood thinners, the pill.", s="NIH NCCIH"),
+    dict(id="tia", t="Mini-stroke (TIA)", m="A short loss of blood flow in the brain: weakness, a drooping face or speech trouble that goes away within minutes or hours.", w="It is a warning: the risk of a full stroke is highest in the next days. It needs same-day checks.", s="NHS, Stroke Association"),
 ]
 
 def ul(*items):
@@ -47,6 +54,9 @@ PAGES = [
     dict(id="antibiotics", t="Antibiotics", tag="Day 2", body="<b>New regional rule: antibiotics only with a confirmed bacterial infection.</b>\n" + ul("Most sore throats, colds and flu are viruses. Antibiotics don't touch them.", "A rapid strep test confirms or rules out strep in 5 minutes.", "Symptom care: fluids, honey, rest, paracetamol if needed.", "Come back if: trouble swallowing or breathing, a high fever, or no better after a week."), src="NICE NG84; WHO"),
     dict(id="risk", t="Absolute and relative risk", tag="Day 2", body="‘Cuts risk by 50%’ is a relative number. Ask: 50% of what?\n" + ul("2 in 1,000 becoming 1 in 1,000 is a 50% cut, but only 1 person in 1,000.", "Ask who was in the trial: age, illness, country.", "Absolute risk, out of 100 people like you, is the number to decide with."), src="Gigerenzer, Risk Savvy; NHS"),
     dict(id="natural", t="‘Natural’ and ‘detox’ claims", tag="Day 2", body=ul("‘Natural’ does not mean safe: licorice raises blood pressure, senna is a laxative.", "Read the ingredients and the warnings, even on tea.", "‘Detox’: your liver and kidneys already do it.", "A personal discount code means someone is paid per sale, even with no #ad."), src="Second Opinion Handbook"),
+    dict(id="panacea", t="App scores and reports", tag="Day 3", body="<b>Panacea pilot: lab tests are capped at 4 a day.</b> Patients bring app reports. Before you trust a score:\n" + ul("What did it measure? Phone habits are not blood tests.", "Who is ‘recommended’ next to it? ‘Partner’ means paid.", "Compare it with measured numbers and the red flags.", "Symptom checkers are not for emergencies: chest pain, sudden weakness or speech trouble mean 112.", "No smartphone? Phone and paper bookings stay open; family can help with proxy access.")),
+    dict(id="interference", t="When a test result misleads", tag="Day 4", body="A number is only as good as the way it was taken.\n" + ul("<b>Biotin</b> (hair gummies) can make thyroid and other tests falsely abnormal: pause it before testing.", "<b>IgG food panels</b> show what you ate, not what harms you.", "<b>Wrist cuffs</b> held below the heart read high; use a validated upper-arm cuff.", "Never change a medicine because of one home reading: phone the clinic.", "Ask: ‘What else are you taking?’ before trusting any result.")),
+    dict(id="ingredients", t="Reading a supplement label", tag="Day 5", body="Read five things on every box:\n" + ul("<b>Who makes it</b>, and where. Different brands can share one factory.", "<b>What's in it</b>, and how much per dose.", "<b>‘Other medicines’</b>: the interaction line in the small print.", "<b>Warnings</b>: who should not take it.", "<b>Who recommends it</b>, and whether they are paid.") + "\n\nHerbal can interact: St John's wort weakens some heart and blood-pressure tablets; ginkgo and turmeric add to the bleeding risk of blood thinners."),
 ]
 
 TIPS = [
@@ -74,6 +84,11 @@ TIPS = [
     ("D2a", "New rule today: antibiotics only with a confirmed bacterial infection. The page is in your Handbook."),
     ("D2b", "Yesterday's lab results come back with the patient. Check what is on the desk."),
     ("D2c", "Some visitors are not patients. Choices outside the visits change your money, and your story."),
+    ("D3a", "The Panacea pilot caps lab tests at four for the whole day. Spend them where a result changes your decision."),
+    ("D3b", "Patients now bring app reports. A score is not a diagnosis: ask what it measured and who is recommended."),
+    ("D4a", "Home kits and supplements can distort results. Ask what the patient takes before you trust a number."),
+    ("D4b", "Calls between patients can cost money or comfort. Your savings carry over to tomorrow."),
+    ("D5a", "Compare labels across patients: the maker's address tells you who is really behind a brand."),
 ]
 
 APPROACHES = [

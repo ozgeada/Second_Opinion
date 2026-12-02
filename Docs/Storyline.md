@@ -1,6 +1,6 @@
 # Second Opinion · Storyline
 
-A short guide to the story and what each part of the game is for. Day-by-day details for the days that are built are in `Day0_Scheme.md`, `Day1_Scheme.md` and `Day2_Scheme.md`.
+A short guide to the story and what each part of the game is for. Day-by-day details for the days that are built are in `Day0_Scheme.md` to `Day5_Scheme.md`.
 
 ## The idea in one line
 
@@ -76,4 +76,4 @@ Nonna arrives as the last patient with dangerous bleeding: her warfarin mixed wi
 
 ## Status
 
-Built and playable: Day 0, Day 1, Day 2. The full plan is 7 days; if that is too long we will shorten it to 5.
+Built and playable: Day 0 to Day 5. Days 6 and 7 (the offer and the finale) come next. If the full week turns out too long, we will shorten it.

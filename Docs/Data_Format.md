@@ -1,6 +1,6 @@
 # Data format · the dialogue banks
 
-Unity reads four JSON files from `Assets/StreamingAssets/Data/`: `common.json`, `day0.json`, `day1.json` and `day2.json`. They are generated from `Tools/content/*.py` by `make_data.py` and checked by `Tools/validate_data.py`.
+Unity reads seven JSON files from `Assets/StreamingAssets/Data/`: `common.json` and `day0.json` to `day5.json`. They are generated from `Tools/content/*.py` by `make_data.py` and checked by `Tools/validate_data.py`.
 
 **Division of labour (GDD §10):**
 
@@ -34,10 +34,11 @@ Unity reads four JSON files from `Assets/StreamingAssets/Data/`: `common.json`, 
 | `day, name, weekday, title, intro, introLine, rule, newPage` | the day card and today's rule page |
 | `open, close` | the shift in minutes after midnight (510 = 08:30) |
 | `startSavings, eveningActions, bills[]` | the economy |
+| `testCap` | lab tests allowed in the whole day (Day 3 onwards: 4; 0 = no cap) |
 | `queue[]`, `waiting[]` | case ids in order, and the look ids seated in the waiting room |
 | `cases[]` | the patients (below) |
 | `cutscenes[]` | `id, kind` (phone / kitchen / browser), `where, thought, note, music, posts[] or bits[]` |
-| `events[]` | visitors who are not patients (Day 2: Marco), with `choices[]` that set flags |
+| `events[]` | visitors who are not patients (Marco on Days 2 and 4), or phone calls when `actor` is empty (Day 4: the boiler), with `choices[]` that set flags and may cost `money` |
 | `town[]` | what each glowing object says: `id, phase` (morning/evening/any), `lines[]`, `alt[]` (conditional lines), `once, clue, spot, evening` (uses an evening action), `effect` (rested / journals / mood), `action` (newspaper / chair / laptop / board / bed) |
 | `board[]` | evening cork-board rules: `need[]` (clues) → `lines`, `result`, `clue` |
 | `laptop` | evening browser page and the forum post that depends on a persona's result |

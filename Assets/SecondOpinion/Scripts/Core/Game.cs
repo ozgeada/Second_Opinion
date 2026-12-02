@@ -1,5 +1,5 @@
 // Second Opinion - the game loop: title, intake, each day's morning walk, the shift at the desk,
-// the report and bills, the evening in town, and bedtime. Days 0-2 are in this build.
+// the report and bills, the evening in town, and bedtime. Days 0-5 are in this build.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -76,7 +76,7 @@ namespace SecondOpinion
         {
             RectTransform b = UI.Modal("The game data could not be loaded", 900, true);
             UIKit.Label(b, msg ?? "Unknown error.", 21, UIKit.Ink, UIKit.Regular);
-            UIKit.Label(b, "Check that Assets/StreamingAssets/Data contains common.json and day0.json to day2.json.", 20, UIKit.Ink2, UIKit.Regular);
+            UIKit.Label(b, "Check that Assets/StreamingAssets/Data contains common.json and day0.json to day5.json.", 20, UIKit.Ink2, UIKit.Regular);
         }
 
         // ---------- helpers used by other systems ----------
@@ -198,6 +198,7 @@ namespace SecondOpinion
             Run = new DayRun { data = data, clock = data.open, close = data.close, eveningLeft = Mathf.Max(1, data.eveningActions) };
             Run.rested = false;
             Run.focus = 3 + (State.restedNext || State.Cozy >= 3 ? 1 : 0);
+            bool cold = State.Flag("cold") && d >= 5; if (cold) Run.focus = Mathf.Max(2, Run.focus - 1);
             Run.journals = State.journalsNext;
             State.restedNext = false; State.journalsNext = false; State.moodNext = false;
             State.day = d;
@@ -210,7 +211,7 @@ namespace SecondOpinion
             if (A.Has(data.introLine)) UIKit.Label(b, data.introLine, 22, UIKit.Ink2, UIKit.Regular);
             if (A.Has(data.rule)) { RectTransform c = UI.Card(b, UIKit.Hex("#eef6f4")); UI.Kicker(c, "Today’s rule"); UIKit.Label(c, data.rule, 22, UIKit.Ink, UIKit.Semi); }
             UI.Pair(b, "Savings", UIKit.Money(State.savings), 22, UIKit.Semi);
-            UI.Pair(b, "Focus today", Run.focus + (Run.focus > 3 ? " (rested)" : ""), 22, UIKit.Semi);
+            UI.Pair(b, "Focus today", Run.focus + (Run.focus > 3 ? " (rested)" : cold ? " (cold flat: −1)" : ""), 22, UIKit.Semi);
             UI.ModalButton("Begin", () =>
             {
                 UI.CloseModal(); phase = "town";
@@ -736,7 +737,7 @@ namespace SecondOpinion
             else
             {
                 UIKit.Label(s, A.Has(Run.data.teaser) ? Run.data.teaser : "The next days are coming.", 22, UIKit.Teal, UIKit.Semi);
-                UIKit.Label(s, "This build covers Day 0 (tutorial), Day 1 and Day 2 of Second Opinion.", 20, UIKit.Ink2, UIKit.Regular);
+                UIKit.Label(s, "This build covers Day 0 (tutorial) to Day 5 of Second Opinion.", 20, UIKit.Ink2, UIKit.Regular);
                 UIKit.Btn(s, "Main menu", BackToTitle, UIKit.Big, 360);
             }
         }

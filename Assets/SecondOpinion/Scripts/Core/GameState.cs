@@ -45,7 +45,7 @@ namespace SecondOpinion
     public class DayRun
     {
         public DayData data;
-        public int clock, close, focus, earned, queue;
+        public int clock, close, focus, earned, queue, testsUsed;
         public bool warned, closingWarned, firstSquare = true, firstClinic = true, shiftStarted, shiftOver;
         public string phase = "town";              // town, shift, report, evening, end
         public int eveningLeft;

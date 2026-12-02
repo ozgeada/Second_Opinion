@@ -97,6 +97,9 @@ namespace SecondOpinion
                 case "landscape": tw = 192; th = 128; return;
                 case "mags": tw = 256; th = 96; return;
                 case "solStand": tw = 192; th = 96; return;
+                case "eyechart": tw = 128; th = 192; return;
+                case "hlposter": tw = 256; th = 352; return;
+                case "watercolor": tw = 192; th = 128; return;
                 default: tw = 128; th = 128; return;
             }
         }
@@ -105,7 +108,7 @@ namespace SecondOpinion
         {
             switch (art)
             {
-                case "board": case "photo": case "laptop": case "crossword": case "tv": case "landscape": case "mags": case "clock": return false;
+                case "board": case "photo": case "laptop": case "crossword": case "tv": case "landscape": case "mags": case "clock": case "watercolor": return false;
                 default: return true;
             }
         }
@@ -218,6 +221,22 @@ namespace SecondOpinion
                     break;
                 case "solStand":
                     f.Rect(0, 0, tw, th, "#f6dbe6"); f.T("SOLÉA", tw / 2, 42, 36, "#b0577c", 0, serif); f.T("Glow from within", tw / 2, 76, 15, "#7a3a56", 0, sans); break;
+                case "eyechart":
+                    f.Rect(0, 0, tw, th, "#fbfaf6"); f.Rect(0, 0, tw, 6, "#1d6d68"); f.Rect(0, th - 6, tw, 6, "#1d6d68");
+                    f.T("E", tw / 2, 34, 44, "#111111", 0, serif); f.T("F P", tw / 2, 76, 26, "#111111", 0, serif); f.T("T O Z", tw / 2, 106, 19, "#111111", 0, serif);
+                    f.T("L P E D", tw / 2, 130, 14, "#111111", 0, serif); f.T("P E C F D", tw / 2, 150, 11, "#111111", 0, serif); f.T("E D F C Z P", tw / 2, 168, 8, "#111111", 0, serif); break;
+                case "hlposter":
+                    f.Rect(0, 0, tw, th, "#fdf6e3"); f.Rect(0, 0, tw, 78, "#1d6d68");
+                    f.T("Before you trust it", tw / 2, 30, 24, "#ffffff", 0, serif); f.T("three quick questions", tw / 2, 58, 14, "#cfe9e6", 0, sans);
+                    f.Disc(38, 120, 18, "#e8a948", 14); f.T("1", 38, 121, 18, "#ffffff", 0, serif); f.T("Who wrote it?", 66, 120, 18, "#2a2a2a", -1, sans);
+                    f.Disc(38, 182, 18, "#d9534f", 14); f.T("2", 38, 183, 18, "#ffffff", 0, serif); f.T("Who pays for it?", 66, 182, 18, "#2a2a2a", -1, sans);
+                    f.Disc(38, 244, 18, "#5b9a4a", 14); f.T("3", 38, 245, 18, "#ffffff", 0, serif); f.T("Is it right for you?", 66, 244, 18, "#2a2a2a", -1, sans);
+                    f.Rect(18, 290, tw - 36, 2, "#c9bfa6"); f.T("Not sure? Ask us. It's free.", tw / 2, 318, 15, "#1d6d68", 0, body); break;
+                case "watercolor":
+                    f.Rect(0, 0, tw, th, "#5a3d27"); f.Rect(7, 7, tw - 14, th - 14, "#f4ecdc");
+                    f.Grad(14, 14, tw - 28, 60, "#f3c9a4", "#bcd3dc"); f.Tri(14, 74, 62, 34, 110, 74, "#8fa3ad"); f.Tri(84, 74, 140, 40, 178, 74, "#7d939e");
+                    f.Rect(14, 74, tw - 28, 26, "#7fa8b8"); f.Lines(22, 82, 140, 3, 6, "#a9c8d4", 3); f.Rect(14, 98, tw - 28, 16, "#7a9a62");
+                    f.Rect(40, 86, 12, 12, "#e2a07a"); f.Tri(38, 86, 46, 79, 54, 86, "#a5503a"); f.Rect(58, 88, 10, 10, "#f0d9a0"); f.Tri(56, 88, 63, 82, 70, 88, "#a5503a"); break;
                 default:
                     f.Rect(0, 0, tw, th, "#cccccc"); break;
             }

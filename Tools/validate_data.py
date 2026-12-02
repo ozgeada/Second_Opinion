@@ -9,7 +9,8 @@ exit code 1 when something is wrong.
 import json, os, re, sys
 
 LOOKS = {"elena", "bruna", "nonna", "pharm", "bruno", "sofia", "daniel", "alex", "paola", "ada", "benassi",
-         "giorgio", "sergio", "marta", "marco", "walkA", "walkB", "walkC"}
+         "giorgio", "sergio", "marta", "marco", "walkA", "walkB", "walkC",
+         "gino", "luca", "davide", "irene", "silvia", "ornella"}
 APPROACH = {"orders", "summary", "visual", "evidence", "teachback", "options", "demo"}
 RATINGS = {"best", "good", "neutral", "poor", "bad"}
 EMOS = {"calm", "anxious", "defensive", "annoyed", "relieved", "curious", ""}
@@ -160,7 +161,7 @@ def main():
     for b in common["blind"]:
         if b["page"] not in pages: err("blind " + b["id"], "page unknown")
     prev_cases = set()
-    for d in range(3):
+    for d in range(6):
         path = os.path.join(folder, "day%d.json" % d)
         day = json.load(open(path, encoding="utf-8"))
         w = "day%d" % d
@@ -201,7 +202,7 @@ def main():
         print("\n".join(errors))
         print("%d problem(s)" % len(errors))
         sys.exit(1)
-    print("Data OK: common + day0..day2, all references resolve.")
+    print("Data OK: common + day0..day5, all references resolve.")
 
 
 if __name__ == "__main__":

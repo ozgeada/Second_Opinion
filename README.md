@@ -18,11 +18,14 @@ This build contains:
 | **Day 0 · Sunday "Handover"** | A ~10-minute tutorial with Dr. Benassi and 2 practice patients |
 | **Day 1 · Monday "First Shift"** | 5 patients, including the three LLM personas Sofia, Daniel and Alex |
 | **Day 2 · Tuesday "Samples"** | 5 patients, yesterday's choices come back, a new antibiotic rule and a Veridane rep's offer |
+| **Day 3 · Wednesday "Pilot"** | The Panacea app goes live: app reports and scores at the desk, 4 lab tests a day, a heart attack the app called reflux, Benassi's torn note |
+| **Day 4 · Thursday "Interference"** | Home kits and supplements that fool tests (biotin, IgG panels, a wrist cuff), Marco's warning, the broken boiler |
+| **Day 5 · Friday "Same address"** | Label reading and interactions, the personas bring the clues, one factory behind every brand, a message in the sisters' code |
 
 ## Open and play
 
 1. Install **Unity 6000.3.12f1** with Unity Hub (Windows Build Support is included for Windows).
-2. In Unity Hub, choose **Add → Add project from disk** and select this folder (`Procject_ada`). Open it with 6000.3.12f1.
+2. In Unity Hub, choose **Add → Add project from disk** and select this folder (`Second_Opinion`, or the folder you cloned). Open it with 6000.3.12f1.
 3. On the first open, Unity imports everything (a few minutes). Then the editor script:
    - creates `Assets/Scenes/Main.unity`;
    - adds that scene to the build;
@@ -32,7 +35,7 @@ This build contains:
 4. Press **Play**. The main menu offers:
    - **New game**: six short intake questions, then Day 0.
    - **New game, skip the tutorial**.
-   - **Play a day**: Day 0, 1 or 2.
+   - **Play a day**: any day from 0 to 5.
    - **Continue**, after a day has been completed.
 
 If anything looks wrong, use the menu **Second Opinion → Set up project (scene, settings)** and press Play again.
@@ -92,8 +95,12 @@ Day schemes with diagrams, patient tables, timings and the economy:
 - `Docs/Day0_Scheme.md`
 - `Docs/Day1_Scheme.md`
 - `Docs/Day2_Scheme.md`
+- `Docs/Day3_Scheme.md`, `Docs/Day4_Scheme.md`, `Docs/Day5_Scheme.md`
 
 ## Content pipeline (the course's LLM part)
+
+The persona LLM code is in **`Tools/llm/`**: Hugging Face model `Qwen/Qwen2.5-1.5B-Instruct`, the system prompt, the sampling settings (temperature, top_p, top_k), example prompts and the review-and-merge step. See `Tools/llm/README.md`.
+
 
 The pipeline runs in this order:
 
