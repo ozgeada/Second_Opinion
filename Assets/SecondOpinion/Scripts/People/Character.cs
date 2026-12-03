@@ -6,22 +6,25 @@ namespace SecondOpinion
 {
     public class Look
     {
-        public string skin, hair, style, top, shirt, legs, shoes, cap, skirt, umbrella;
-        public bool coat, steth, fem, glasses, mous, stubble, earring, grey;
+        public string skin, hair, style, top, shirt, legs, shoes, cap, skirt, umbrella, scarf;
+        public bool coat, jacket, steth, fem, glasses, mous, stubble, earring, grey;
     }
 
     public static class Looks
     {
         public static readonly Dictionary<string, Look> All = new Dictionary<string, Look>
         {
-            { "elena", new Look { skin = "#f0c8a6", hair = "#3a2a22", style = "bun", top = "#f3f5f3", shirt = "#2e7d7a", legs = "#2b3040", shoes = "#1e1e24", coat = true, steth = true, fem = true, umbrella = "#2f5d68" } },
-            { "bruna", new Look { skin = "#e9bf9c", hair = "#d6d3cf", style = "bun", top = "#7a3e5d", legs = "#3c3434", skirt = "#4a3a48", shoes = "#2a2222", fem = true, umbrella = "#2e6f8e" } },
-            { "nonna", new Look { skin = "#eec7aa", hair = "#eeeeee", style = "bun", top = "#7d5a8c", legs = "#5a4a5e", skirt = "#5d4c63", shoes = "#3a2a2a", glasses = true, fem = true } },
+            // Dr. Elena Marini: white coat over a beige jumper, jeans, brown boots (art reference: "Valdrana, warm low-poly")
+            { "elena", new Look { skin = "#efc4a2", hair = "#4a3020", style = "bob", top = "#f4f5f2", shirt = "#cdb79a", legs = "#4d607a", shoes = "#5a3a28", coat = true, steth = true, fem = true, umbrella = "#2f5d68" } },
+            { "bruna", new Look { skin = "#e9bf9c", hair = "#d6d3cf", style = "bun", top = "#7a3e5d", legs = "#3c3434", skirt = "#4a3a48", shoes = "#2a2222", fem = true, umbrella = "#2e6f8e", scarf = "#c96f4a" } },
+            // Nonna Rosa: a knitted cardigan over a cream blouse
+            { "nonna", new Look { skin = "#eec7aa", hair = "#efefef", style = "bun", top = "#8a6a4a", shirt = "#efe6d4", jacket = true, legs = "#5a4636", skirt = "#5a4636", shoes = "#3a2a2a", glasses = true, fem = true } },
             { "pharm", new Look { skin = "#d9a985", hair = "#1f1a17", style = "short", top = "#f4f4f0", shirt = "#3d7f6a", legs = "#3b4048", coat = true } },
             { "bruno", new Look { skin = "#e8b58f", hair = "#d8d8d8", style = "cap", cap = "#6b5b4b", top = "#6b8f5e", legs = "#4a4036", mous = true } },
-            { "sofia", new Look { skin = "#f1c9a8", hair = "#3a2418", style = "long", top = "#5b6fa8", legs = "#2c2f45", earring = true, fem = true } },
+            { "sofia", new Look { skin = "#f1c9a8", hair = "#3a2418", style = "long", top = "#c9a06a", shirt = "#f2e6d8", jacket = true, legs = "#2c2f45", earring = true, fem = true } },
             { "daniel", new Look { skin = "#eec29f", hair = "#6b5a4a", style = "neat", top = "#2f3e57", legs = "#3b3b3b", glasses = true, grey = true } },
-            { "alex", new Look { skin = "#dcae88", hair = "#2b211c", style = "short", top = "#2b2b2b", legs = "#33363d", stubble = true } },
+            // Alex Moretti: a brown work jacket over a red check shirt, jeans
+            { "alex", new Look { skin = "#dcae88", hair = "#3a2a20", style = "short", top = "#8a5a2e", shirt = "#a8432f", jacket = true, legs = "#46597a", shoes = "#5a4030", stubble = true } },
             { "paola", new Look { skin = "#efc6a4", hair = "#8a3b25", style = "bob", top = "#6d5a8a", legs = "#2f2f3a", fem = true } },
             { "ada", new Look { skin = "#efc9ad", hair = "#e6e2dc", style = "bun", top = "#5d6b8a", legs = "#3e4a63", skirt = "#3e4a63", shoes = "#2a2626", glasses = true, fem = true } },
             { "benassi", new Look { skin = "#e2b391", hair = "#cfcac4", style = "neat", top = "#7a6a55", legs = "#4a4440", glasses = true, mous = true, grey = true } },
@@ -29,15 +32,25 @@ namespace SecondOpinion
             { "sergio", new Look { skin = "#dfae88", hair = "#4a3a30", style = "neat", top = "#8a4b3a", legs = "#3a3a40", grey = true } },
             { "marta", new Look { skin = "#f0c6a2", hair = "#5a3322", style = "bob", top = "#c25a4a", legs = "#2f2f3a", earring = true, fem = true } },
             { "marco", new Look { skin = "#e6b894", hair = "#1e1a17", style = "neat", top = "#2b3442", shirt = "#dfe6ee", legs = "#2b3442", coat = true } },
-            { "gino", new Look { skin = "#e6b896", hair = "#e2e0dc", style = "cap", cap = "#3f4a5a", top = "#5a4a3c", legs = "#3a3632", glasses = true, grey = true, umbrella = "#3a3f46" } },
+            { "gino", new Look { skin = "#e6b896", hair = "#e2e0dc", style = "cap", cap = "#3f4a5a", top = "#5a4a3c", legs = "#3a3632", glasses = true, grey = true, umbrella = "#3a3f46", scarf = "#8a3a32" } },
             { "luca", new Look { skin = "#d9a47e", hair = "#3a2e26", style = "short", top = "#3b5a8a", shirt = "#d9e2ec", legs = "#2a2f3a", stubble = true, grey = true } },
             { "davide", new Look { skin = "#d4a07a", hair = "#2a221d", style = "short", top = "#8a5a2e", legs = "#2f3a4a", stubble = true } },
             { "irene", new Look { skin = "#f2ccb0", hair = "#c08a4a", style = "long", top = "#7aa08a", legs = "#3a3a48", fem = true, umbrella = "#d9a441" } },
             { "silvia", new Look { skin = "#ecc2a0", hair = "#5a4030", style = "bob", top = "#4a6a8a", legs = "#2f2f3a", glasses = true, fem = true } },
-            { "ornella", new Look { skin = "#eec7aa", hair = "#dcd6d0", style = "bun", top = "#8a4a5a", legs = "#4a4048", skirt = "#5a4652", shoes = "#2a2222", glasses = true, fem = true, umbrella = "#7a5aa0" } },
-            { "walkA", new Look { skin = "#d7a27c", hair = "#2a2a2a", style = "short", top = "#7a4b2e", legs = "#2f3440", umbrella = "#b8433a" } },
-            { "walkB", new Look { skin = "#f0cdb2", hair = "#a35a2e", style = "long", top = "#3c5a4a", legs = "#2b2b33", umbrella = "#e2b33c", fem = true } },
-            { "walkC", new Look { skin = "#c99572", hair = "#1c1a18", style = "neat", top = "#4a5568", legs = "#2a2c30", umbrella = "#3a3f46" } },
+            { "ornella", new Look { skin = "#eec7aa", hair = "#dcd6d0", style = "bun", top = "#8a4a5a", legs = "#4a4048", skirt = "#5a4652", shoes = "#2a2222", glasses = true, fem = true, umbrella = "#7a5aa0", scarf = "#d9c7a6" } },
+            { "walkA", new Look { skin = "#d7a27c", hair = "#2a2a2a", style = "short", top = "#7a4b2e", shirt = "#d9cdb8", jacket = true, legs = "#2f3440", umbrella = "#b8433a", scarf = "#3f5a7a" } },
+            { "walkB", new Look { skin = "#f0cdb2", hair = "#a35a2e", style = "long", top = "#3c5a4a", legs = "#2b2b33", umbrella = "#e2b33c", fem = true, scarf = "#d9a441" } },
+            { "walkC", new Look { skin = "#c99572", hair = "#1c1a18", style = "neat", top = "#4a5568", legs = "#2a2c30", umbrella = "#3a3f46", scarf = "#8a2b2b" } },
+            { "cafeA", new Look { skin = "#e2b08c", hair = "#d8d4ce", style = "cap", cap = "#4a4036", top = "#6b5a4b", shirt = "#e8dfcf", jacket = true, legs = "#3e3a34", mous = true, grey = true, scarf = "#a8432f" } },
+            { "cafeB", new Look { skin = "#efc6a4", hair = "#6a3a2a", style = "long", top = "#3f6a5a", legs = "#2f2f3a", fem = true, earring = true, scarf = "#e2b33c" } },
+            // Nadia Rinaldi, the barista of Bar Centrale: black shirt, a bottle-green apron (as a coat), hair up
+            { "nadia", new Look { skin = "#e7b994", hair = "#2a1a14", style = "bun", top = "#2f5a4a", shirt = "#1f1f22", coat = true, legs = "#262629", shoes = "#1d1d1d", earring = true, fem = true } },
+            // Signor Aldo, the regular at the first table, sports pages in hand
+            { "regular", new Look { skin = "#dcaa86", hair = "#cfcac4", style = "neat", top = "#5a6a4a", shirt = "#e8dfcf", jacket = true, legs = "#3e3a34", glasses = true, mous = true, grey = true } },
+            // Carla Fumagalli, retired bank clerk, with her smartwatch
+            { "carla", new Look { skin = "#efc6a6", hair = "#b9b3ad", style = "bob", top = "#3f5a7a", shirt = "#efe6d4", jacket = true, legs = "#3a3a44", skirt = "#3a3a44", shoes = "#2a2626", glasses = true, fem = true, scarf = "#c9a06a" } },
+            // Livia Marini ("L. Arden"), 29: a long grey coat, dark hair like her sister's
+            { "livia", new Look { skin = "#efc4a2", hair = "#3a2418", style = "long", top = "#6f7378", shirt = "#1f1f22", coat = true, legs = "#26262a", shoes = "#1d1d1d", fem = true, scarf = "#8a2b3a" } },
         };
         public static Look Get(string id) { Look l; return All.TryGetValue(id ?? "", out l) ? l : All["walkA"]; }
     }
@@ -90,6 +103,7 @@ namespace SecondOpinion
             MB b = new MB();
             b.Box(-0.155f, -0.09f, -0.1f, 0.155f, 0.075f, 0.1f, legs);
             if (lk.coat) b.Box(-0.178f, -0.38f, -0.125f, 0.178f, 0.07f, 0.125f, top);
+            else if (lk.jacket) b.Box(-0.172f, -0.13f, -0.122f, 0.172f, 0.07f, 0.122f, top);
             if (lk.skirt != null) b.Cyl(0, -0.44f, 0, 0.235f, 0.52f, 8, C(lk.skirt), new MB.CylOpt { r2 = 0.168f, a0 = Mathf.PI / 8 });
             P.pelvis = b.Build(id + "_pelvis");
             // torso
@@ -99,6 +113,11 @@ namespace SecondOpinion
             foreach (int[] fc in faces) b.Poly(new[] { Vt[fc[0]], Vt[fc[1]], Vt[fc[2]], Vt[fc[3]] }, top);
             b.Box(-sw + 0.02f, th - 0.03f, -d1 + 0.01f, sw - 0.02f, th + 0.012f, d1 - 0.01f, top);
             System.Func<float, float> zf = y => d0 + (d1 - d0) * y / th + 0.004f;
+            if (lk.jacket && !lk.coat)
+            {
+                b.Quad(V(-0.06f, th, zf(th)), V(0.06f, th, zf(th)), V(0.02f, 0.02f, zf(0.02f)), V(-0.02f, 0.02f, zf(0.02f)), C(lk.shirt ?? "#dfe4e2"));
+                b.Box(-0.006f, 0.02f, zf(0.02f), 0.006f, th - 0.02f, zf(th) + 0.004f, Pal.Mul(lk.top, 0.7f));
+            }
             if (lk.coat)
             {
                 b.Tri(V(-0.075f, th, zf(th)), V(0.075f, th, zf(th)), V(0, th - 0.2f, zf(th - 0.2f)), C(lk.shirt ?? "#dfe4e2"));
@@ -110,8 +129,15 @@ namespace SecondOpinion
                     b.Cyl(0.062f, 0.255f, zf(0.27f) + 0.008f, 0.024f, 0.03f, 8, C("#b9bec4"), new MB.CylOpt { r2 = 0.024f }); b.Box(-0.075f, 0.225f, zf(0.22f) - 0.004f, -0.05f, 0.25f, zf(0.24f) + 0.01f, C("#b9bec4"));
                 }
             }
-            else b.Tri(V(-0.07f, th, zf(th)), V(0.07f, th, zf(th)), V(0, th - 0.06f, zf(th - 0.06f)), skD);
+            else if (!lk.jacket) b.Tri(V(-0.07f, th, zf(th)), V(0.07f, th, zf(th)), V(0, th - 0.06f, zf(th - 0.06f)), skD);
             b.Box(-0.052f, th - 0.02f, -0.048f, 0.052f, th + 0.07f, 0.05f, sk);
+            if (lk.scarf != null)
+            {
+                Color sf = C(lk.scarf);
+                b.BBox(-0.105f, th - 0.035f, -0.085f, 0.105f, th + 0.06f, 0.095f, 0.025f, sf);
+                b.Box(0.025f, th - 0.24f, zf(th - 0.24f) + 0.004f, 0.085f, th - 0.02f, zf(th) + 0.03f, sf);
+                b.Box(0.03f, th - 0.25f, zf(th - 0.25f) + 0.03f, 0.08f, th - 0.23f, zf(th - 0.23f) + 0.034f, Pal.Mul(lk.scarf, 0.8f));
+            }
             P.torso = b.Build(id + "_torso");
             // head
             b = new MB();
@@ -221,7 +247,7 @@ namespace SecondOpinion
         public float? yawT;
         public List<Vector2> route;
         public CharScript script;
-        public float talkToUntil;
+        public float talkToUntil, lieY = 0.74f;
 
         public class CharScript { public float wait, speed; public List<Vector2> pts = new List<Vector2>(); public System.Action done; }
 
@@ -263,13 +289,13 @@ namespace SecondOpinion
         void Init(string look, float px, float pz, float pyaw)
         {
             id = look; x = px; z = pz; yaw = pyaw; lk = Looks.Get(look);
-            hold = lk.umbrella != null ? "umbrella" : null;
+            hold = lk.umbrella != null && Weather.Rain ? "umbrella" : null;
             seed = Random.value * 10f; nextBlink = 1f + Random.value * 3f;
             PeopleMeshes.Parts P = PeopleMeshes.Get(look);
             Transform root = transform;
             pelvis = Part("pelvis", root, P.pelvis);
             torso = Part("torso", pelvis, P.torso); torso.localPosition = new Vector3(0, 0.075f, 0);
-            head = Part("head", torso, P.head); head.localPosition = new Vector3(0, 0.475f, 0);
+            head = Part("head", torso, P.head); head.localPosition = new Vector3(0, 0.475f, 0); head.localScale = Vector3.one * 0.88f;
             eyes = Part("eyes", head, P.eyes); eyes.localPosition = new Vector3(0, 0.145f, 0);
             brows = Part("brows", head, null); browsF = brows.gameObject.AddComponent<MeshFilter>(); brows.gameObject.AddComponent<MeshRenderer>().sharedMaterial = Mat;
             mouth = Part("mouth", head, null); mouth.localPosition = new Vector3(0, 0.075f, 0); mouthF = mouth.gameObject.AddComponent<MeshFilter>(); mouth.gameObject.AddComponent<MeshRenderer>().sharedMaterial = Mat;
@@ -341,8 +367,17 @@ namespace SecondOpinion
             nextBlink -= dt; if (nextBlink <= 0) { blink = 0.14f; nextBlink = 2.2f + Random.value * 3.5f; }
             if (blink > 0) blink = Mathf.Max(0, blink - dt);
 
-            transform.localPosition = new Vector3(x, 0, z);
-            transform.localRotation = Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0);
+            if (state == "lie")
+            {
+                // on her back, head towards yaw: the body's up axis lies flat and the face looks at the ceiling
+                transform.localPosition = new Vector3(x, lieY, z);
+                transform.localRotation = Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0) * Quaternion.Euler(-90f, 0, 0);
+            }
+            else
+            {
+                transform.localPosition = new Vector3(x, 0, z);
+                transform.localRotation = Quaternion.Euler(0, yaw * Mathf.Rad2Deg, 0);
+            }
             pelvis.localPosition = new Vector3(0, j[PY], 0);
             torso.localRotation = E(j[SP], 0, j[SPZ]);
             head.localRotation = E(j[HX], j[HY], j[HZ]);
@@ -374,7 +409,7 @@ namespace SecondOpinion
         public Vector3 HeadPos()
         {
             float py = j != null ? j[PY] : 0.88f;
-            return new Vector3(x + Mathf.Sin(yaw) * 0.02f, py + 0.075f + 0.475f + 0.15f, z + Mathf.Cos(yaw) * 0.02f);
+            return new Vector3(x + Mathf.Sin(yaw) * 0.02f, py + 0.075f + 0.475f + 0.13f, z + Mathf.Cos(yaw) * 0.02f);
         }
     }
 }

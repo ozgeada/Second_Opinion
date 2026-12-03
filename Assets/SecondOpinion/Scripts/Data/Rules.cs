@@ -16,7 +16,8 @@ namespace SecondOpinion
         public readonly List<FeeLine> extra = new List<FeeLine>();
         public string bestRating, emo = "calm", portal, sel, stampKind;
         public int trust, ded;
-        public bool inspect, sticky, walked, left, done, firstLine = true;
+        public int start;   // game clock when the patient sat down (for a timed emergency)
+        public bool inspect, sticky, walked, left, done, firstLine = true, arriving, late;
 
         static readonly Dictionary<string, int> RANK = new Dictionary<string, int> { { "best", 4 }, { "good", 3 }, { "neutral", 2 }, { "poor", 1 }, { "bad", 0 } };
         public void Rate(string r)

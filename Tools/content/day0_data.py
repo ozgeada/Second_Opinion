@@ -146,7 +146,7 @@ def town():
     add("bruna", "morning", [("Signora Bruna", "Welcome, Dottoressa! I'm Bruna, your landlady. Dr. Benassi asked me to drop by the clinic later. I'll see you there.")], once=True)
     add("kiosk", "any", [("La Voce", "Closed on Sundays.")])
     add("window", "any", [("Window", "SOLÉA Wellness. Closed on Sundays, but the posters never sleep.")])
-    add("fountain", "any", [("Elena", "Rain on rain. Valdrana in November.")])
+    add("fountain", "any", [("Elena", "Afternoon sun on the fountain. Valdrana in November, at its kindest.")])
     add("billboard", "any", [("Billboard", "PANACEA is coming. Your health, scored. Free for residents*"), ("Small print", "*With a Panacea account and data sharing switched on."), ("Elena", "Free, if you pay with your data.")], spot="billboard", spotMsg="‘free’ that costs your data", once=True)
     # clinic
     add("benassi", "morning", [("Dr. Benassi", "Dottoressa Marini. Forty years at that desk, and from tomorrow it's yours."), ("Dr. Benassi", "Two of my regulars are waiting. Sit down and show me how you work. I'll watch from here.")])
@@ -167,6 +167,12 @@ def town():
     add("photo", "evening", [("Elena", "Goodnight, Livia.")])
     add("bed", "evening", action="bed")
     add("door:care", "any", [("Sign", "Care home · Visiting hours till 18:00 on Sundays. Tomorrow, then.")])
+    # Bar Centrale
+    add("nadia", "any", [("Nadia", "Benvenuta! You're the new doctor? Dr. Benassi had his ristretto here every morning for forty years. Two sugars, standing up."), ("Nadia", "I'm Nadia. First coffee's on the house; after that one euro, like everybody. And if you want to know what Valdrana is saying, stand at this counter.")])
+    add("bartv", "any", [("TV", "Football: Como–Lecco, nil–nil. Signor Aldo has opinions.")])
+    add("barpaper", "any", [("La Voce", "Closed on Sundays. Saturday's paper, read by half the town.")])
+    add("bacheca", "any", [("Notice", "‘PANACEA is coming · free for residents’, pinned right over the choir rota."), ("Elena", "Over the choir. Bold.")])
+    add("regular", "any", [("Signor Aldo", "The new doctor! Will you also tell me to stop eating salt? Benassi did, for forty years. I never listened. I'm seventy-three."), ("Elena", "Then I'll start with your blood pressure, Signor Aldo. Another day.")])
     return E
 
 def day0():

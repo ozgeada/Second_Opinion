@@ -5,49 +5,48 @@ def C(approach, r, **k):
     d = dict(approach=approach, r=r); d.update(k); return d
 
 PAOLA5 = dict(
-    id="paola5", who="paola", name="Paola Ricci", age=44, job="Accountant", persona="", trust=50,
-    skill="An app that listens",
-    trustIf=[dict(need="prev:paola1:correct", value=65)],
-    enter="Paola Ricci, 44, sits down already holding out her phone, the screen red.",
-    complaint="{{c_stroke|Panacea says my stroke risk is HIGH}}. I checked your red-flags list first, I have none. But it's red, Dottoressa. Red!", complaintEmo="anxious",
-    complaintIf=[dict(need="!prev:paola1:correct", text="{{c_stroke|Panacea says my stroke risk is HIGH}}. Red! I haven't slept again. First a tumour, now this.")],
-    tips=[dict(on="start", id="D5a")],
-    startItems=["report"],
+    # An everyday visit: a flu jab on a heavy day. Paola remembers Monday.
+    id="paola5", who="paola", name="Paola Ricci", age=44, job="Accountant", persona="", trust=55,
+    skill="Everyday visit: the flu jab",
+    trustIf=[dict(need="prev:paola1:correct", value=70)],
+    enter="Paola Ricci, 44, sits down and is already rolling up her left sleeve.",
+    complaint="Just the flu jab today, Dottoressa. Only, I've got a bit of a cold, {{c_cold|so maybe I can't have it today?}}", complaintEmo="calm",
+    complaintIf=[dict(need="prev:paola1:correct", text="No tumours this week, I promise. I slept, I stopped googling at night. I've come for the flu jab. Only, I've got a bit of a cold, {{c_cold|so maybe I can't have it today?}}")],
     chips=[
-        dict(id="inputs", q="What did it base the score on?", a="Age, my steps, and ‘voice stress’. {{c_listen|It listens to help me}}, it says.", items=["perms"], emo="curious"),
-        dict(id="flags", q="Any weakness, numbness, speech or vision trouble?", a="None. I know the list now.", emo="calm"),
-        dict(id="rec", q="What does it suggest?", a="CardioShield, €34 a month. From Veridane.", emo="annoyed"),
+        dict(id="fever", q="Any fever, or do you feel properly ill?", a="No fever. A runny nose since Tuesday, that's all.", emo="calm"),
+        dict(id="allergy", q="Any allergies, or a bad reaction to a vaccine before?", a="Never. I had the jab last year, just a sore arm.", emo="calm"),
+        dict(id="meds", q="Do you take any medicines?", a="Only the pill.", emo="calm"),
+        dict(id="why", q="What made you come for it?", a="My mother is eighty. I see her every Sunday.", emo="relieved", trust=4),
     ],
     items=[
-        dict(id="report", t="Panacea report", b="Stroke risk: HIGH (81/100)\nInputs: age, steps, ‘voice stress markers’ (microphone)\nRecommended: Veridane CardioShield, €34/month"),
-        dict(id="perms", t="Panacea permissions", b="Microphone ✓ (‘to detect stress in your voice’)\nShare with partners ✓ ([[ticked|pre-ticked]])"),
-        dict(id="vitals", t="Vitals", b="[[bp|Blood pressure]] 118/76 · pulse 68, regular\nNon-smoker · cholesterol normal last year"),
-        dict(id="card", t="Visual card: your real risk", b="1 · Your blood pressure and pulse are normal\n2 · Out of 100 women like you, fewer than 1 has a stroke in the next 10 years\n3 · The ‘score’ listened to your voice and sold you a product"),
+        dict(id="temp", t="Temperature and quick check", b="36.7 °C · throat a little red · chest clear\nA mild cold, no fever"),
+        dict(id="card", t="Visual card: after the jab", b="1 · Sore arm or a mild temperature for a day or two is normal\n2 · Paracetamol is fine if you need it\n3 · Call us if you have trouble breathing or a high fever"),
     ],
-    exams=[dict(id="vitals", name="Vitals", min=3, item="vitals", line="Elena checks her blood pressure and pulse: both normal.")],
-    specials=[dict(id="perms", name="Turn off the microphone and partner sharing together", min=3, el="Let's switch off what it doesn't need.", pt="Microphone off. Partners off. It feels quieter already.", line="Paola unticks the boxes. The red banner stays, but she smiles at it.")],
-    links=[
-        dict(claim="c_stroke", items=["vitals", "card"], req=True, el="Your real numbers: normal pressure, regular pulse. Fewer than 1 in 100 women like you has a stroke in ten years.", re="Fewer than one in a hundred. And it said HIGH.", emo="relieved"),
-        dict(claim="c_listen", items=["perms"], req=False, el="It listens to your voice, then sells you CardioShield. That's not help, that's a microphone in a shop.", re="I'm turning that off. Right now.", emo="annoyed"),
-    ],
-    deductions=[dict(think="Red on a screen is not a symptom.", why="Her measured numbers are normal and she has no red flags. The score uses her microphone and recommends a paid product.", hl=["c_stroke", "report"])],
+    exams=[dict(id="temp", name="Temperature and quick check", min=3, item="temp", line="Elena takes her temperature and listens to her chest.")],
+    tests=[dict(id="flutest", name="Flu swab first", min=2, ok=False, line="A flu swab is sent to the lab.")],
+    links=[dict(claim="c_cold", items=["temp"], req=False, el="A runny nose without a fever is no reason to wait. We only postpone the jab if you're properly ill with a temperature.", re="Oh good. I was ready to come back next week.", emo="relieved")],
+    deductions=[dict(think="A cold, or an illness with a fever? Only one of them is a reason to wait.", why="A mild illness without fever is not a reason to postpone a flu vaccine. Moderate or severe illness with a fever is.", hl=["c_cold"])],
     counsel=[
-        C("visual", "best", item="card", re="Fewer than one in a hundred. I'll look at this instead of the red.", emo="relieved"),
-        C("summary", "good", el="Your numbers are normal and you have no warning signs. The score isn't a measurement.", re="Normal. OK. Normal.", emo="relieved"),
-        C("teachback", "good", el="Tell me what you'd check before trusting a score.", re="My own numbers, the red flags, and what it's trying to sell me.", emo="calm"),
-        C("evidence", "good", re="(She reads her vitals and the 1-in-100 line.) Good.", emo="calm"),
-        C("orders", "neutral", el="Delete the app.", re="I would, but the clinic bookings…", emo="anxious"),
-        C("options", "neutral", re="Options for what? I'm fine, apparently.", emo="calm"),
-        C("demo", "neutral", re="A demo of what?", emo="curious"),
+        C("summary", "best", el="Sore arm for a day or two, maybe a slight temperature. Paracetamol is fine. Anything more, you call me.", re="Sore arm, paracetamol, call you. Easy.", emo="relieved"),
+        C("visual", "good", item="card", re="For the fridge. Next to Monday's card.", emo="relieved"),
+        C("teachback", "good", el="Tell me what's normal after the jab, and when you'd call.", re="Sore arm, maybe a bit warm. Call if I can't breathe or the fever's high.", emo="calm"),
+        C("evidence", "neutral", re="(She skims the leaflet.) Fine, fine.", emo="calm"),
+        C("options", "neutral", re="I already chose. That's why I'm here.", emo="calm"),
+        C("orders", "neutral", el="Sleeve up.", re="Already up.", emo="calm"),
+        C("demo", "neutral", re="A demo? Of a needle?", emo="curious"),
     ],
-    treat=[dict(id="shield", label="Start CardioShield, to be safe", o="mistreatment", why="A sponsored product for a low risk, recommended by a score that listens to her microphone.")],
-    refer=[dict(id="neuro", label="Refer her to a stroke clinic", o="acceptable", why="Not needed: no symptoms, normal numbers.")],
+    treat=[
+        dict(id="jab", label="Give the flu vaccine today, and say what to expect", o="", why=""),
+        dict(id="wait", label="Postpone the jab for two weeks, until the cold is gone", o="acceptable", why="Safe, but a cold without fever is no reason to wait, and the flu season won't."),
+    ],
+    refer=[],
     outcomes=[
-        dict(stamp="reassure", need=["exam:vitals", "link:c_stroke", "rating:good"], o="correct", why="Her measured risk over the app's red banner, and a calmer plan."),
-        dict(stamp="reassure", need=[], o="acceptable", prefix="Reassuring, but ", missing=[dict(need="exam:vitals", text="her numbers were never measured."), dict(need="link:c_stroke", text="the score was never put against her real risk."), dict(need="rating:good", text="the fear came home with her.")]),
+        dict(stamp="treat:jab", need=["exam:temp", "rating:good"], o="correct", why="No fever checked first, the jab given, and she knows what a normal reaction looks like."),
+        dict(stamp="treat:jab", need=[], o="acceptable", prefix="Jab given, but ", missing=[dict(need="exam:temp", text="you didn't check for a fever first."), dict(need="rating:good", text="she doesn't know what's normal afterwards.")]),
+        dict(stamp="reassure", need=[], o="acceptable", why="She leaves without the jab she came for."),
     ],
-    check="A score is not a symptom. Check your own numbers and the red flags, and what the app is selling.",
-    hold=["phone", "anxious"],
+    check="A cold without fever doesn't stop a flu jab. A sore arm for a day or two is normal.",
+    hold=["", "calm"],
 )
 
 SOFIA5 = dict(
@@ -272,7 +271,7 @@ def town():
     add("chair", "morning", action="chair")
     add("chair", "evening", [("Elena", "The shift is over.")])
     add("nonna", "evening", [("Nonna", "Look at my arms, cara. I'm bruising like a peach lately."), ("Elena", "Since when, Nonna?"), ("Nonna", "A week? The tablet says it's age. And it sent me something for my memory.")], evening="nonna", effect="mood")
-    add("nightstand", "any", [("Elena", "The jar, opened now: ‘Memory+ · Ginkgo & Turmeric · recommended by Panacea Care’."), ("Elena", "Ginkgo and turmeric, with her warfarin. That's why she bruises."), ("Elena", "No more of these, Nonna. I'm taking the jar. And I'll talk to the nurse about her INR.")], clue="ginkgo", clueMsg="Clue · Nonna's ‘Memory+’: ginkgo with warfarin", once=True)
+    add("nightstand", "any", [("Elena", "The jar, opened now: ‘Memory+ · Ginkgo & Turmeric · recommended by Panacea Care’."), ("Elena", "Ginkgo and turmeric, with her warfarin. That's why she bruises."), ("Elena", "No more of these, Nonna. I'm taking the jar."), ("Elena", "A note for the night nurse: no Panacea supplements, and an INR check on Monday. Monday. I hope that's soon enough.")], clue="ginkgo", clueMsg="Clue · Nonna's ‘Memory+’: ginkgo with warfarin", once=True)
     add("laptop", "evening", action="laptop", evening="laptop")
     add("board", "evening", action="board")
     add("fibo", "evening", [("Elena", "Come here, Fibo."), ("Fibo", "(Purrs, and presses his cold nose into your palm.)")], evening="fibo", effect="rested", sfx="purr")
@@ -281,6 +280,13 @@ def town():
     add("photo", "evening", [("Elena", "My phone buzzes. Unknown number. Letters that look like nonsense."), ("Elena", "No. Not nonsense. The knight's move. Our code, Livia's and mine, from the chessboard on Nonna's kitchen table."), ("Message", "‘Don't sign anything tomorrow. Look after Nonna. — L’")], clue="knight", clueMsg="Clue · A message in the sisters' childhood code", once=True)
     add("photo", "evening", [("Elena", "L. It can't be. It can't.")])
     add("bed", "evening", action="bed")
+    # Bar Centrale
+    add("nadia", "morning", [("Nadia", "A woman paid for everyone's coffee this morning. Grey coat, sunglasses, in the snow."), ("Nadia", "She asked about the care home. And about you, Dottoressa. Whether you were… kind.")], clue="stranger", clueMsg="Clue · A woman in a grey coat asking about you")
+    add("nadia", "evening", [("Nadia", "Snow on a Friday. Signor Aldo has decided it's a holiday.")])
+    add("bartv", "any", [("TV", "TG Lombardia: ‘Mystery benefactor funds the Valdrana care home.’")])
+    add("barpaper", "any", action="newspaper")
+    add("bacheca", "any", [("Notice", "‘Thank you to our anonymous benefactor!’ signed by the care-home residents."), ("Elena", "Nonna's handwriting, third from the top.")])
+    add("regular", "any", [("Signor Aldo", "Natural means no side effects. St John's wort, for everything. My wife takes it with her heart pills."), ("Elena", "Then send your wife to me, Signor Aldo. St John's wort can make heart pills work less well.")], spot="stjohn_bar", spotMsg="‘natural means no side effects’", once=True)
     return E
 
 def day5():
@@ -295,6 +301,7 @@ def day5():
         town=town(),
         board=[
             dict(need=["factory_solea", "vgholding"], lines=[L("Elena", "SOLÉA, Terra Vera, the lab, the app: one address, one owner. VG Holding is Veridane."), L("Board", "Red string: the ‘pharma’ brand and the ‘anti-pharma’ brand are the same company. They sell both sides of the fight.")], result="Clue connected on the board.", clue="one_company"),
+            dict(need=["stranger", "knight"], lines=[L("Elena", "A woman in a grey coat asks Nadia whether I'm kind. The same night, a message in our childhood code, signed ‘L’."), L("Board", "Red string: someone who knows the knight's-move code is here, in Valdrana.")], result="Clue connected on the board.", clue="in_town"),
             dict(need=["factory_solea"], lines=[L("Elena", "Via dell'Industria 14. I need to know who owns that address.")]),
             dict(need=[], lines=[L("Elena", "Nothing new to connect tonight.")]),
         ],

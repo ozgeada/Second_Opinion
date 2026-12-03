@@ -308,7 +308,7 @@ def town():
     add("kiosk", "any", action="newspaper")
     add("window", "any", [("Window", "SOLÉA Gut Reset: ‘Flush out toxins in 3 days!’"), ("Elena", "Your liver and kidneys already do that. For free.")], spot="detox", spotMsg="a ‘detox’ promise your own liver keeps for free", once=True)
     add("billboard", "any", [("Billboard", "PANACEA launches Wednesday. Your health, scored.*"), ("Small print", "*Scores are estimates and not medical advice."), ("Elena", "A score that says it isn't advice. Noted.")], spot="billboard2", spotMsg="a health score that calls itself ‘not medical advice’", once=True)
-    add("fountain", "any", [("Elena", "The rain hasn't stopped since Sunday.")], once=True)
+    add("fountain", "any", [("Elena", "The rain stopped in the night. Puddles everywhere, and a grey lid of cloud.")], once=True)
     add("door:care", "morning", [("Sign", "Care home · Visiting hours from 16:00.")])
     # pharmacy
     add("pharm", "morning", [("Pharmacist", "Detox tea? Sold out by nine. People queue for it, Dottoressa. I've never seen anything like it.")], once=True)
@@ -330,12 +330,19 @@ def town():
     add("books", "evening", [("Elena", "Wednesday's directive, in the journals already: Panacea reports arrive in the clinic, and lab tests are capped.")], evening="books", effect="journals")
     add("photo", "evening", [("Elena", "Five more days to Sunday, Livia.")])
     add("bed", "evening", action="bed")
+    # Bar Centrale
+    add("nadia", "morning", [("Nadia", "Marco from Veridane ordered twelve focacce at eight. ‘For the new doctor,’ he said."), ("Nadia", "Careful, cara. Nobody buys twelve focacce for free.")])
+    add("nadia", "evening", [("Nadia", "The detox tea? Half my customers drank it and the other half queued for my toilet. I'm not joking.")])
+    add("bartv", "any", [("TV", "An ad: ‘SOLÉA Gut Reset. Feel lighter in three days!’"), ("Elena", "Lighter by three days of diarrhoea.")])
+    add("barpaper", "any", action="newspaper")
+    add("bacheca", "any", [("Notice", "‘Lost: grey cat, answers to Pepe. Ask Nadia.’ A photo of a very offended cat.")])
+    add("regular", "any", [("Signor Aldo", "I keep a box of antibiotics in the drawer. Just in case. My wife's, from last winter."), ("Elena", "Antibiotics aren't spares, Signor Aldo. One infection, one person, the right drug. Bring them to the pharmacy.")], spot="abx_drawer", spotMsg="leftover antibiotics kept ‘just in case’")
     return E
 
 def day2():
     return dict(
         day=2, name="Day 2", weekday="Tuesday", title="Samples", open=510, close=675, startSavings=120, eveningActions=2,
-        intro="Tuesday, 8:20. Still raining. A new rule from the region arrived overnight.",
+        intro="Tuesday, 8:20. The rain stopped in the night; the square is still wet. A new rule from the region arrived overnight.",
         introLine="New rule: antibiotics only with a confirmed bacterial infection. Two patients from yesterday come back.",
         startScene="flat", rule="Antibiotics only with a confirmed bacterial infection.", newPage="antibiotics",
         queue=["giorgio2", "sofia2", "alex2", "sergio2", "marta2"], waiting=["giorgio", "sofia", "alex", "sergio", "marta"],

@@ -16,7 +16,8 @@ namespace SecondOpinion
     [Serializable] public class ApproachData { public string id, name, hint; public int min; }
     [Serializable] public class IntakeQ { public string q; public string[] a; }
     [Serializable] public class BlindData { public string id, who, t, b, page; }
-    [Serializable] public class UpgradeData { public string id, label, desc; public int price; }
+    // room: "flat" or "nonna"; gift: a free thank-you after a good day (day = which day), from giver
+    [Serializable] public class UpgradeData { public string id, label, desc, room, giver, need; public int price, day; public bool gift; }
     [Serializable] public class LedgerLine { public string label; public int amount; }
 
     [Serializable]
@@ -39,7 +40,7 @@ namespace SecondOpinion
     [Serializable]
     public class ChipData
     {
-        public string id, q, el, a, emo, unlock, showIf;
+        public string id, q, el, a, emo, unlock, showIf, clue, clueMsg;   // clue: a mystery clue the answer gives (Day 6: Benassi, Daniel)
         public string[] items;
         public int trust;
     }
@@ -133,6 +134,8 @@ namespace SecondOpinion
         public TipHook[] tips;
         public BookItem[] bookItems;
         public string[] hold; // what the patient holds while waiting: [prop, emotion]
+        public int limit;     // minutes for an emergency (Day 7: Nonna, 15); the desk shows a countdown instead of the clock
+        public bool late;     // not in the waiting room: brought in through the door when called (Day 7: Nonna)
     }
 
     // ---------- day-level content ----------
@@ -150,7 +153,8 @@ namespace SecondOpinion
     [Serializable] public class CondLines { public string need; public Line[] lines; }
 
     // A town interaction for one interactable id. phase: "morning", "evening" or "any".
-    // action: "newspaper", "laptop", "board", "bed", "chair", "nonna", "door" or empty (just lines).
+    // action: "newspaper", "laptop", "board", "bed", "chair", "nonna", "door", "cutscene" (plays the cutscene named in effect,
+    // then the lines; Day 6: the livestream on the bar TV) or empty (just lines).
     // evening: the evening-action key (costs 1 action, once per day); effect: "rested", "journals", "mood", "clue:<k>".
     [Serializable]
     public class TownEntry
@@ -215,5 +219,7 @@ namespace SecondOpinion
         public bool shop;           // the cozy shop opens after the ledger
         public string teaser;
         public int testCap;         // max lab tests ordered in the whole day (0 = no cap; Day 3+: 4)
+        public string nightCut;     // a cutscene that must be seen before the day ends (Day 6: the livestream; on the phone if missed at the bar)
+        public string evening;      // a line flashed when the evening starts (Day 6: Nadia waves from the bar)
     }
 }

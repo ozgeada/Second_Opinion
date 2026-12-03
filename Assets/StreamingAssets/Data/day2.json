@@ -7,7 +7,7 @@
  "close": 675,
  "startSavings": 120,
  "eveningActions": 2,
- "intro": "Tuesday, 8:20. Still raining. A new rule from the region arrived overnight.",
+ "intro": "Tuesday, 8:20. The rain stopped in the night; the square is still wet. A new rule from the region arrived overnight.",
  "introLine": "New rule: antibiotics only with a confirmed bacterial infection. Two patients from yesterday come back.",
  "startScene": "flat",
  "rule": "Antibiotics only with a confirmed bacterial infection.",
@@ -1503,7 +1503,7 @@
    "lines": [
     {
      "who": "Elena",
-     "text": "The rain hasn't stopped since Sunday."
+     "text": "The rain stopped in the night. Puddles everywhere, and a grey lid of cloud."
     }
    ],
    "once": true
@@ -1708,6 +1708,75 @@
    "id": "bed",
    "phase": "evening",
    "action": "bed"
+  },
+  {
+   "id": "nadia",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Nadia",
+     "text": "Marco from Veridane ordered twelve focacce at eight. ‘For the new doctor,’ he said."
+    },
+    {
+     "who": "Nadia",
+     "text": "Careful, cara. Nobody buys twelve focacce for free."
+    }
+   ]
+  },
+  {
+   "id": "nadia",
+   "phase": "evening",
+   "lines": [
+    {
+     "who": "Nadia",
+     "text": "The detox tea? Half my customers drank it and the other half queued for my toilet. I'm not joking."
+    }
+   ]
+  },
+  {
+   "id": "bartv",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "TV",
+     "text": "An ad: ‘SOLÉA Gut Reset. Feel lighter in three days!’"
+    },
+    {
+     "who": "Elena",
+     "text": "Lighter by three days of diarrhoea."
+    }
+   ]
+  },
+  {
+   "id": "barpaper",
+   "phase": "any",
+   "action": "newspaper"
+  },
+  {
+   "id": "bacheca",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Notice",
+     "text": "‘Lost: grey cat, answers to Pepe. Ask Nadia.’ A photo of a very offended cat."
+    }
+   ]
+  },
+  {
+   "id": "regular",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Signor Aldo",
+     "text": "I keep a box of antibiotics in the drawer. Just in case. My wife's, from last winter."
+    },
+    {
+     "who": "Elena",
+     "text": "Antibiotics aren't spares, Signor Aldo. One infection, one person, the right drug. Bring them to the pharmacy."
+    }
+   ],
+   "spot": "abx_drawer",
+   "spotMsg": "leftover antibiotics kept ‘just in case’"
   }
  ],
  "board": [

@@ -28,7 +28,7 @@ flowchart TD
     Emarco4 -->|"Promise to ‘think about it’"| Emarco4soft["flag marcoSoft"]
     Emarco4firm --> Jmarco4(( ))
     Emarco4soft --> Jmarco4(( ))
-    Jmarco4 --> P5["5 Sergio Bianchi: Weighing a small risk against a bigger one"]
+    Jmarco4 --> P5["5 Sergio Bianchi: Everyday visit, a small burn"]
     P5 --> Eboiler{"Your landlord calls"}
     Eboiler -->|"Pay €45 for tonight"| Eboilerpay["flag boilerFixed"]
     Eboiler -->|"Wait until Monday (cold flat: −1 Focus on Friday)"| Eboilerwait["flag cold"]
@@ -41,13 +41,16 @@ flowchart TD
 
 ## Patients
 
+Everyday visits (no misinformation, just ordinary care) are mixed in so the clinic feels real; they are quicker and give the day a breather.
+
+
 | # | Patient | Health-literacy skill | Claims to inspect | Best path |
 |---|---|---|---|---|
 | 1 | Bruno Galli | Trusting a reading: how it was measured | my new wrist monitor said 170, so I took double tablets; It came free with the app, it must be good | reassure: Measured properly, the faulty reading explained, and back to the right dose. |
 | 2 | Sofia Romano (persona: sofia) | Evaluating reliability: a home test kit | It says my thyroid is overactive; The app says iodine drops will balance it; It's not an ad, it's a recommendation | order: The biotin found, the gummies paused, and a proper test booked. No iodine for a fake result. |
 | 3 | Irene Lombardi | Judging a test that sounds scientific | The test shows I'm intolerant to 23 foods; It's a real lab test, from Switzerland | refer:diet: The IgG test explained, and a safe way back to a full diet. |
 | 4 | Alex Moretti (persona: alex) | Confirmation bias: only reading what agrees | colloidal silver kills every germ, it's natural; tetanus shots do more harm than good, I've read the data | treat:booster: The wound examined, his search habit shown to him, and the booster by his own choice. |
-| 5 | Sergio Bianchi | Weighing a small risk against a bigger one | statins cause diabetes | treat:continue: A true but small risk weighed against a big one, in absolute numbers, and the statin kept by his choice. |
+| 5 | Sergio Bianchi | Everyday visit: a small burn (no health claim to untangle) | I was going to pop the blister (optional link) | treat:dress: Burn looked at, blister kept, dressing explained, tetanus checked in the file. Antibiotics would be a mistreatment under the Day 2 rule. |
 
 ## Clues and story
 

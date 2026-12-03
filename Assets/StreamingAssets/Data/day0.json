@@ -558,7 +558,7 @@
    "lines": [
     {
      "who": "Elena",
-     "text": "Rain on rain. Valdrana in November."
+     "text": "Afternoon sun on the fountain. Valdrana in November, at its kindest."
     }
    ]
   },
@@ -746,6 +746,68 @@
     {
      "who": "Sign",
      "text": "Care home · Visiting hours till 18:00 on Sundays. Tomorrow, then."
+    }
+   ]
+  },
+  {
+   "id": "nadia",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Nadia",
+     "text": "Benvenuta! You're the new doctor? Dr. Benassi had his ristretto here every morning for forty years. Two sugars, standing up."
+    },
+    {
+     "who": "Nadia",
+     "text": "I'm Nadia. First coffee's on the house; after that one euro, like everybody. And if you want to know what Valdrana is saying, stand at this counter."
+    }
+   ]
+  },
+  {
+   "id": "bartv",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "TV",
+     "text": "Football: Como–Lecco, nil–nil. Signor Aldo has opinions."
+    }
+   ]
+  },
+  {
+   "id": "barpaper",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "La Voce",
+     "text": "Closed on Sundays. Saturday's paper, read by half the town."
+    }
+   ]
+  },
+  {
+   "id": "bacheca",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Notice",
+     "text": "‘PANACEA is coming · free for residents’, pinned right over the choir rota."
+    },
+    {
+     "who": "Elena",
+     "text": "Over the choir. Bold."
+    }
+   ]
+  },
+  {
+   "id": "regular",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Signor Aldo",
+     "text": "The new doctor! Will you also tell me to stop eating salt? Benassi did, for forty years. I never listened. I'm seventy-three."
+    },
+    {
+     "who": "Elena",
+     "text": "Then I'll start with your blood pressure, Signor Aldo. Another day."
     }
    ]
   }

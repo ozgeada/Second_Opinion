@@ -222,6 +222,42 @@
    "s": "NIH NCCIH"
   },
   {
+   "id": "hives",
+   "t": "Hives (urticaria)",
+   "m": "Raised, itchy, pale-red wheals on the skin that come and go.",
+   "w": "A new rash like this during a medicine can be an allergy. Swelling of the lips or tongue, or trouble breathing, is an emergency.",
+   "s": "NHS"
+  },
+  {
+   "id": "finkelstein",
+   "t": "Finkelstein test",
+   "m": "The thumb is tucked into the fist and the wrist tilted towards the little finger.",
+   "w": "Sharp pain at the base of the thumb suggests De Quervain's: irritated thumb tendons.",
+   "s": "NHS"
+  },
+  {
+   "id": "colchicine",
+   "t": "Colchicine",
+   "m": "A tablet for gout flares.",
+   "w": "The gap between a helpful and a harmful dose is small. Diarrhoea, nausea and cramps are the first signs of too much, and weak kidneys raise the risk.",
+   "s": "EMA; NHS"
+  },
+  {
+   "id": "warfarin",
+   "t": "Warfarin",
+   "m": "A blood thinner that prevents clots, for example with an irregular heartbeat.",
+   "w": "Many foods, medicines and supplements change its effect. Ginkgo and turmeric can add to its bleeding risk.",
+   "s": "NHS; NIH NCCIH"
+  },
+  {
+   "id": "inr",
+   "t": "INR",
+   "m": "A blood test of how long blood takes to clot, used to adjust warfarin.",
+   "r": "Most people on warfarin aim for 2 to 3.",
+   "w": "A very high INR with bleeding needs urgent reversal in hospital.",
+   "s": "NICE CKS"
+  },
+  {
    "id": "tia",
    "t": "Mini-stroke (TIA)",
    "m": "A short loss of blood flow in the brain: weakness, a drooping face or speech trouble that goes away within minutes or hours.",
@@ -325,6 +361,20 @@
    "t": "When a test result misleads",
    "tag": "Day 4",
    "body": "A number is only as good as the way it was taken.\n• <b>Biotin</b> (hair gummies) can make thyroid and other tests falsely abnormal: pause it before testing.\n• <b>IgG food panels</b> show what you ate, not what harms you.\n• <b>Wrist cuffs</b> held below the heart read high; use a validated upper-arm cuff.\n• Never change a medicine because of one home reading: phone the clinic.\n• Ask: ‘What else are you taking?’ before trusting any result."
+  },
+  {
+   "id": "devices",
+   "t": "Devices, leftovers and doses",
+   "tag": "Day 6",
+   "body": "• <b>Smartwatches</b> count steps and track your pulse. Most can't measure blood pressure, and a ‘heart score’ is not a diagnosis. Check with a cuff.\n• <b>Antibiotics are never shared</b> or kept ‘for next time’. Return leftovers to the pharmacy.\n• <b>A new rash on an antibiotic:</b> stop it, check for swelling or breathing trouble, and record the allergy.\n• <b>More is not faster.</b> Ask exactly how much, and since when. Colchicine, paracetamol and blood thinners all have a ceiling.",
+   "src": "NHS; EMA; NICE"
+  },
+  {
+   "id": "emergency",
+   "t": "Bleeding on a blood thinner",
+   "tag": "Day 7",
+   "body": "• Warfarin's effect is measured by the <b>INR</b>. Most people aim for 2 to 3.\n• Bruising and a nosebleed that won't stop: <b>check the INR now</b>.\n• Look for anything new: ginkgo and turmeric add to the bleeding risk; St John's wort changes warfarin's level.\n• A very high INR with bleeding: <b>ambulance</b>, for reversal in hospital (vitamin K and clotting factors).\n• Send the medicine list, the supplement and any app log with the patient.",
+   "src": "NICE CKS; BNF"
   },
   {
    "id": "ingredients",
@@ -449,6 +499,14 @@
   {
    "id": "D5a",
    "text": "Compare labels across patients: the maker's address tells you who is really behind a brand."
+  },
+  {
+   "id": "D6a",
+   "text": "A smartwatch number is a hint, not a diagnosis. Check it with a proper measurement before anyone changes a medicine."
+  },
+  {
+   "id": "D7a",
+   "text": "An emergency: the clock becomes a countdown. Ask, examine, decide. Every minute counts."
   }
  ],
  "approaches": [
@@ -571,27 +629,148 @@
  "upgrades": [
   {
    "id": "plant",
-   "label": "A plant for the windowsill",
+   "room": "flat",
+   "label": "A plant for the desk",
    "desc": "Something green in November.",
    "price": 8
   },
   {
    "id": "lights",
+   "room": "flat",
    "label": "String lights over the bed",
-   "desc": "Warm light for rainy evenings.",
+   "desc": "Warm light for long evenings.",
    "price": 12
   },
   {
    "id": "frame",
+   "room": "flat",
    "label": "A frame for the photo",
    "desc": "Livia and Elena, at last behind glass.",
    "price": 6
   },
   {
    "id": "catbed",
+   "room": "flat",
    "label": "A bed for Fibo",
-   "desc": "He will still sleep on the radiator.",
+   "desc": "He will still sleep on yours.",
    "price": 10
+  },
+  {
+   "id": "rug",
+   "room": "flat",
+   "label": "A round rug by the armchair",
+   "desc": "Warm feet, and a new favourite spot for Fibo.",
+   "price": 9
+  },
+  {
+   "id": "quilt",
+   "room": "flat",
+   "label": "A patchwork quilt",
+   "desc": "Mustard and teal squares, from the market under the arcades.",
+   "price": 14
+  },
+  {
+   "id": "radio",
+   "room": "flat",
+   "label": "An old radio",
+   "desc": "Evening jazz from Milan, a little crackly.",
+   "price": 11
+  },
+  {
+   "id": "nonna_flowers",
+   "room": "nonna",
+   "label": "Fresh flowers for Nonna",
+   "desc": "Chrysanthemums for her windowsill.",
+   "price": 5
+  },
+  {
+   "id": "nonna_radio",
+   "room": "nonna",
+   "label": "A radio for Nonna",
+   "desc": "So she can sing along to Mina again.",
+   "price": 10
+  },
+  {
+   "id": "nonna_blanket",
+   "room": "nonna",
+   "label": "A crocheted blanket",
+   "desc": "Bright squares for her armchair.",
+   "price": 9
+  },
+  {
+   "id": "nonna_lamp",
+   "room": "nonna",
+   "label": "A reading lamp",
+   "desc": "For the crosswords, without squinting.",
+   "price": 12
+  },
+  {
+   "id": "nonna_album",
+   "room": "nonna",
+   "label": "A photo album",
+   "desc": "Two girls with maths medals, and a picnic by the lake.",
+   "price": 7
+  },
+  {
+   "id": "nonna_pillbox",
+   "room": "nonna",
+   "label": "A big-print weekly pill box",
+   "desc": "One box a day, letters she can read. The right pill at the right time.",
+   "price": 6
+  },
+  {
+   "id": "gift_basil",
+   "room": "flat",
+   "gift": true,
+   "day": 1,
+   "need": "prev:bruno1:correct",
+   "giver": "Bruno Galli",
+   "label": "A pot of basil",
+   "desc": "Left at your door with a card: ‘One every eight hours. B.’",
+   "price": 0
+  },
+  {
+   "id": "gift_bread",
+   "room": "flat",
+   "gift": true,
+   "day": 2,
+   "giver": "Signora Bruna",
+   "label": "A warm loaf",
+   "desc": "‘From the bakery. You look thin, Dottoressa.’",
+   "price": 0
+  },
+  {
+   "id": "gift_drawing",
+   "room": "flat",
+   "gift": true,
+   "day": 3,
+   "need": "prev:luca3:correct",
+   "giver": "Luca Ferraro's daughter",
+   "label": "A crayon drawing",
+   "desc": "A doctor with a red cape. ‘Thank you for my papà.’",
+   "price": 0
+  },
+  {
+   "id": "gift_honey",
+   "room": "flat",
+   "gift": true,
+   "day": 4,
+   "need": "prev:irene4:correct",
+   "giver": "Irene Lombardi",
+   "label": "A jar of mountain honey",
+   "desc": "‘Back on bread and cheese. Thank you.’",
+   "price": 0
+  },
+  {
+   "id": "gift_flowers",
+   "room": "flat",
+   "gift": true,
+   "day": 5,
+   "need": "prev:silvia5:correct",
+   "giver": "Silvia Galli",
+   "label": "Autumn flowers",
+   "desc": "‘From Papà and me.’",
+   "price": 0
   }
  ]
 }

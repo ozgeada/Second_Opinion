@@ -1,4 +1,4 @@
-// Second Opinion - third-person follow camera, desk framing, title orbit and slow drift.
+// Second Opinion - third-person follow camera (with a bird's-eye view outdoors), Elena's first-person view at the desk, title orbit and slow drift.
 using UnityEngine;
 
 namespace SecondOpinion
@@ -10,7 +10,7 @@ namespace SecondOpinion
         public Camera cam;
         public CamMode mode = CamMode.Title;
         public float yaw = 0.72f, pOff, zoom = 0.42f, mx, my;
-        public Vector3 eye = new Vector3(44, 22, 40), at = new Vector3(18, 1, 14);
+        public Vector3 eye = new Vector3(60, 26, 52), at = new Vector3(27, 1, 21);
         public float fov = 0.78f;
         Vector3? tgt;
         float blend = 1f; bool cut = true;
@@ -23,7 +23,13 @@ namespace SecondOpinion
         public static float Clamp(float v, float a, float b) { return Mathf.Max(a, Mathf.Min(b, v)); }
         static float Ease(float x) { return x < 0.5f ? 4f * x * x * x : 1f - Mathf.Pow(-2f * x + 2f, 3f) / 2f; }
 
-        public Vector2 YawLim(SceneDef sc) { return sc != null && !sc.outdoor ? new Vector2(0.2f, 1.37f) : new Vector2(-0.55f, 2.1f); }
+        /// <summary>Where the bird's-eye view looks: the middle of the piazza and the buildings round it.</summary>
+        public static readonly Vector3 OverviewAt = new Vector3(25f, 0f, 19f);
+        /// <summary>Lowest zoom value: outdoors the wheel can pull back to the whole town.</summary>
+        public static float MinZoom(SceneDef sc) { return sc != null && sc.outdoor ? -1f : 0f; }
+        public float Overview { get; private set; }
+
+        public Vector2 YawLim(SceneDef sc) { return sc != null && !sc.outdoor ? new Vector2(0.2f, 1.37f) : new Vector2(0.05f, 1.5f); }
 
         public void OnEnterScene(SceneDef sc)
         {
@@ -49,17 +55,22 @@ namespace SecondOpinion
             f = 0.78f;
             if (mode == CamMode.Desk && sc != null && sc.desk != null)
             {
+                // Elena's point of view: the camera sits at her eyes and looks across the desk at the patient's face,
+                // with the desk edge, the monitor and the papers at the bottom of the frame; the mouse sways it a little
                 float x = sc.desk.meX, z = sc.desk.meZ, px = sc.desk.ptX, pz = sc.desk.ptZ;
+                Vector3 seat = new Vector3(x, 0, z), pt = new Vector3(px, 0, pz), fwd = pt - seat; fwd.y = 0;
+                if (fwd.sqrMagnitude < 1e-4f) fwd = Vector3.back; fwd.Normalize();
+                Vector3 side = Vector3.Cross(Vector3.up, fwd);
                 float mxx = mx * 0.35f, myy = my * 0.18f;
-                e = new Vector3(x - 0.78f + mxx * 0.5f, 1.82f + myy * 0.3f, z + 1.55f);
-                a = new Vector3(px + 0.12f + mxx * 0.6f, 1.05f, pz + 0.35f + myy * 0.2f);
+                e = seat + fwd * 0.12f + side * (mxx * 0.06f) + Vector3.up * (1.24f + myy * 0.04f);
+                a = pt + side * (mxx * 0.45f) + Vector3.up * (1.0f + myy * 0.25f);
                 float Hh = Screen.height, rh = Mathf.Max(140f, deskGap.height > 0 ? deskGap.height : Hh);
-                f = Mathf.Min(1.7f, 2f * Mathf.Atan(Mathf.Tan(0.3f) * Hh / rh));
+                f = Mathf.Min(1.7f, 2f * Mathf.Atan(Mathf.Tan(0.34f) * Hh / rh));
                 return;
             }
             if (mode == CamMode.Title || sc == null || me == null)
             {
-                float yy = 0.75f + Mathf.Sin(t * 0.045f) * 0.75f, d = 40f, p = 0.5f; Vector3 c = new Vector3(18, 1.5f, 14);
+                float yy = 0.78f + Mathf.Sin(t * 0.045f) * 0.6f, d = 46f, p = 0.48f; Vector3 c = Scenes.SquareCenter;
                 e = c + new Vector3(Mathf.Sin(yy) * Mathf.Cos(p) * d, Mathf.Sin(p) * d, Mathf.Cos(yy) * Mathf.Cos(p) * d); a = c;
                 return;
             }
@@ -72,12 +83,18 @@ namespace SecondOpinion
             float farD = sc.outdoor ? 18f : Mathf.Max(sc.W, sc.H) * 1.2f + 1.6f, nearD = sc.outdoor ? 4.4f : 3.4f;
             float farP = sc.outdoor ? 0.92f : 1.0f, nearP = sc.outdoor ? 0.24f : 0.34f;
             float asp = Screen.width / Mathf.Max(1f, (float)Screen.height);
-            float dist = Mathf.Lerp(farD, nearD, zoom) * (asp < 1 ? Mathf.Pow(1 / asp, 0.55f) : 1f);
-            float pitch = Clamp(Mathf.Lerp(farP, nearP, zoom) + pOff, 0.1f, 1.3f);
+            // outdoors the wheel goes past the normal far view (zoom below 0) into a bird's-eye view of the whole town
+            float over = sc.outdoor ? Clamp(-zoom, 0f, 1f) : 0f, z01 = Mathf.Max(0f, zoom);
+            float dist = (over > 0 ? Mathf.Lerp(farD, 66f, Ease(over)) : Mathf.Lerp(farD, nearD, z01)) * (asp < 1 ? Mathf.Pow(1 / asp, 0.55f) : 1f);
+            float pitch = Clamp((over > 0 ? Mathf.Lerp(farP, 1.2f, over) : Mathf.Lerp(farP, nearP, z01)) + pOff * (1f - over), 0.1f, 1.3f);
             float tx = me.x, tz = me.z;
-            if (!sc.outdoor) { float k = Mathf.Lerp(0.3f, 0.9f, zoom); tx = Mathf.Lerp(sc.W / 2f, me.x, k); tz = Mathf.Lerp(sc.H / 2f + 0.3f, me.z, k); }
-            else { tx += vel.x * 0.3f; tz += vel.y * 0.3f; }
-            Vector3 want = new Vector3(tx, 1.0f + zoom * 0.25f, tz);
+            if (!sc.outdoor) { float k = Mathf.Lerp(0.3f, 0.9f, z01); tx = Mathf.Lerp(sc.W / 2f, me.x, k); tz = Mathf.Lerp(sc.H / 2f + 0.3f, me.z, k); }
+            else
+            {
+                tx += vel.x * 0.3f; tz += vel.y * 0.3f;
+                if (over > 0) { float k = Ease(over); tx = Mathf.Lerp(tx, OverviewAt.x, k); tz = Mathf.Lerp(tz, OverviewAt.z, k); }
+            }
+            Vector3 want = new Vector3(tx, 1.0f + z01 * 0.25f, tz);
             if (!tgt.HasValue) tgt = want; else tgt = Vector3.Lerp(tgt.Value, want, 1f - Mathf.Exp(-dt * 5.5f));
             Vector3 cc = tgt.Value;
             e = cc + new Vector3(Mathf.Sin(yaw) * Mathf.Cos(pitch) * dist, Mathf.Sin(pitch) * dist, Mathf.Cos(yaw) * Mathf.Cos(pitch) * dist);
@@ -95,6 +112,13 @@ namespace SecondOpinion
             }
             else { eye = e; at = a; fov = f; }
             if (dt > 0.001f) cut = false;
+            // in the bird's-eye view, thin the haze and draw shadows further so the whole town reads
+            Overview = (mode == CamMode.Town && sc != null && sc.outdoor) ? Clamp(-zoom, 0f, 1f) : 0f;
+            if (sc != null && sc.outdoor && sc.env != null && mode != CamMode.Desk)
+            {
+                RenderSettings.fogDensity = sc.env.fogD * 1.6f * (1f - 0.6f * Overview);
+                QualitySettings.shadowDistance = Mathf.Lerp(45f, 100f, Overview);
+            }
             cam.transform.position = eye;
             Vector3 fwd = at - eye;
             if (fwd.sqrMagnitude > 1e-6f) cam.transform.rotation = Quaternion.LookRotation(fwd, Vector3.up);

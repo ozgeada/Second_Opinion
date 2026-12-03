@@ -131,7 +131,7 @@ DANIEL = dict(
         C("summary", "good", el="Your sugar is a little high: not diabetes, but a warning. More activity and a recheck in a year.", re="Clear. Thank you.", emo="calm", needsAny=["results", "printed"], needsMsg="He has no results in front of him yet."),
         C("visual", "good", re="Tidy. I'll keep this.", emo="calm", needsAny=["results", "printed"], needsMsg="He has no results in front of him yet."),
         C("teachback", "good", el="Tell me the plan in your own words.", re="More activity, a recheck in a year, and the portal for my results. Correct?", emo="calm", needsAny=["results", "printed"], needsMsg="He has no results in front of him yet."),
-        C("orders", "neutral", el="Just follow my advice.", re="If you say so.", emo="annoyed", needsAny=["results", "printed"], needsMsg="He has no results in front of him yet."),
+        C("orders", "poor", el="Just follow my advice.", re="If you say so. (He does not write it down.)", emo="annoyed", needsAny=["results", "printed"], needsMsg="He has no results in front of him yet."),
         C("demo", "best", minigame="portal", needsChip="portal", needsChipMsg="First find out where he got stuck: ask about the portal.", re="That's all it took? Thank you for not making me install anything.", emo="relieved"),
     ],
     treat=[dict(id="metformin", label="Start metformin today", o="acceptable", why="Safe, but he never got to weigh the options.")],
@@ -295,6 +295,13 @@ def town():
     add("books", "evening", [("Elena", "Tomorrow's directive, in the journals already: antibiotics only for a confirmed bacterial infection.")], evening="books", effect="journals")
     add("photo", "evening", [("Elena", "Livia. On Sunday she would be 29.")])
     add("bed", "evening", action="bed")
+    # Bar Centrale
+    add("nadia", "morning", [("Nadia", "Rain like this, everyone comes in for a coffee and a diagnosis. And they all say the same thing: ‘that Panacea app is coming’.")])
+    add("nadia", "evening", [("Nadia", "First day done? Signor Aldo says you smiled at him. He's telling everyone.")])
+    add("bartv", "any", [("TV", "TG Lombardia: ‘Region to pilot a new e-health app in Valdrana.’")])
+    add("barpaper", "any", action="newspaper")
+    add("bacheca", "any", [("Notice", "Choir practice moved to Thursday. And a blue flyer: ‘PANACEA · Wednesday · your health, scored’.")])
+    add("regular", "any", [("Signor Aldo", "Vitamin C, Dottoressa. Ten grams a day, my cousin swears by it. I haven't had a cold since 1998."), ("Elena", "Ten grams is a stomach ache, not a shield. For most people it barely changes their colds.")], spot="vitc", spotMsg="a mega-dose vitamin that promises more than it does")
     return E
 
 def day1():

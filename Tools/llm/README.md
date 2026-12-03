@@ -1,4 +1,4 @@
-# Second Opinion · persona LLM pipeline
+# Pronto, Dottoressa? · persona LLM pipeline (Group 12)
 
 This folder holds the code that uses an LLM to create the three health-literacy personas (Sofia, Daniel, Alex) for the game. It covers what the course asks for:
 
@@ -7,9 +7,23 @@ This folder holds the code that uses an LLM to create the three health-literacy 
 | Hugging Face model name | `persona_llm.py` → `MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"` |
 | System prompt | `persona_llm.py` → `SYSTEM_TEMPLATE` and `build_system_prompt()`, filled from `personas/*.md` |
 | Model characteristics | `persona_llm.py` → `GEN_CONFIG` (temperature 0.7, top_p 0.9, top_k 50, repetition_penalty 1.1, max_new_tokens 160) and `SPEC_CONFIG` for the interview (temperature 0.4) |
-| Example prompts | `examples/example_prompts.md`, and every prompt in `examples/all_prompts_dry_run.jsonl` (181 prompts) |
+| Example prompts | `examples/example_prompts.md`, and every prompt in `examples/all_prompts_dry_run.jsonl` (235 prompts, Days 1–7) |
 | Data needed to run | `personas/*.md` and the game data in `Assets/StreamingAssets/Data/*.json` |
-| Additional files | `requirements.txt`, this README |
+| Additional files | `requirements.txt`, this README, `requirements_demo.py` (shows all of the above), `Second_Opinion_LLM.ipynb` (Colab) |
+
+## Show it in one command
+
+```bash
+pip install -r requirements.txt
+python requirements_demo.py              # everything the course asks for, then a live run of the model
+python requirements_demo.py --no-model   # the same without the model: offline, a few seconds
+```
+
+`requirements_demo.py` prints, section by section: (1) the Hugging Face model and why it was chosen, (2) the generation settings with what each one does, (3) the system prompt template and the filled prompt for each persona, (4) the output format and the checks, demonstrated on four sample outputs, (5) example prompts from Days 1, 6 and 7, (6) the full prompt list, written to `out/all_prompts.jsonl`, and (7) the model answering three example prompts live, in character, next to the line now in the game. Everything also goes to `out/requirements_report.md`.
+
+`python requirements_demo.py --package --github <repo link> --report <report.pdf> --exe-dir ../../Builds/Windows` also builds `out/Group_12_eHealth2627.zip` for WeBeep: `github.txt`, this code with all the data it needs (same folder layout, so it runs as-is), the prompt list, the report and the game build.
+
+On a laptop without a GPU the live run is slow. The notebook `Second_Opinion_LLM.ipynb` runs the same demo on a free Colab GPU (cell 3).
 
 ## What the LLM does, and what it doesn't
 
@@ -41,7 +55,9 @@ python merge_lines.py --day 3          # writes approved lines into day3.json an
 
 `--dry-run` writes the exact prompts without loading the model, for checking or for the report.
 
-**On Google Colab:**
+**Easiest: the ready notebook.** Open [colab.research.google.com](https://colab.research.google.com), choose *File → Upload notebook*, pick `Tools/llm/Second_Opinion_LLM.ipynb`, and follow its five cells. It asks for `llm_colab.zip` (in the project root: this folder plus the game data) and gives back `llm_out.zip` with the results.
+
+**By hand on Google Colab:**
 1. Upload this folder and `Assets/StreamingAssets/Data`, keeping the same relative paths.
 2. Choose *Runtime → Change runtime type → T4 GPU*.
 3. Run `!pip install -r requirements.txt`.

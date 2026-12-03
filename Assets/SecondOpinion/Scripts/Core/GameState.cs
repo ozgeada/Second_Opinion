@@ -24,6 +24,7 @@ namespace SecondOpinion
     public class GameState
     {
         public int day;
+        public int firstDay;          // the day this playthrough started (0, 1, or a replayed day)
         public int savings = 50;
         public int negEvenings;
         public string nearest = "sofia";
@@ -38,7 +39,9 @@ namespace SecondOpinion
         public bool Flag(string f) { return flags.Contains(f); }
         public void SetFlag(string f) { if (A.Has(f) && !flags.Contains(f)) flags.Add(f); }
         public VisitRecord Record(string id) { for (int i = history.Count - 1; i >= 0; i--) if (history[i].id == id) return history[i]; return null; }
-        public int Cozy { get { return upgrades.Count; } }
+        /// <summary>Comforts in Elena's flat (bought or given); Nonna's room things are counted apart.</summary>
+        public int Cozy { get { int n = 0; foreach (string u in upgrades) if (!u.StartsWith("nonna_")) n++; return n; } }
+        public int NonnaComforts { get { int n = 0; foreach (string u in upgrades) if (u.StartsWith("nonna_")) n++; return n; } }
     }
 
     /// <summary>Today only: the clock, the queue and the evening.</summary>
@@ -52,13 +55,33 @@ namespace SecondOpinion
         public readonly HashSet<string> evDone = new HashSet<string>(), used = new HashSet<string>(), eventsDone = new HashSet<string>();
         public readonly List<VisitRecord> results = new List<VisitRecord>();
         public readonly List<string> checks = new List<string>();
-        public bool rested, journals, mood;
+        public bool rested, journals, mood, weatherChat;
         public int Total { get { return data != null ? A.Of(data.queue).Length : 0; } }
+    }
+
+    /// <summary>
+    /// Which days may be started from the title screen. A day opens only after the day before it
+    /// has been finished (slept through). Day 0 (tutorial) and Day 1 are always open.
+    /// Kept in PlayerPrefs so it survives a new game. Ctrl+Shift+U on the title opens every day
+    /// for testing (this session only). The key carries a version: saves and unlocks from older
+    /// test builds (where any day could be started) are ignored, so a fresh install opens Day 0 and Day 1 only.
+    /// </summary>
+    public static class Progress
+    {
+        public const string Key = "pd_unlocked_v2";
+        public static bool DevUnlock;
+        public static int Unlocked { get { return Mathf.Max(1, PlayerPrefs.GetInt(Key, 1)); } }
+        public static bool CanPlay(int day) { return DevUnlock || day <= Unlocked; }
+        public static void Complete(int day)
+        {
+            if (day + 1 > PlayerPrefs.GetInt(Key, 1)) { PlayerPrefs.SetInt(Key, day + 1); PlayerPrefs.Save(); }
+        }
     }
 
     public static class SaveSystem
     {
-        static string Path0 { get { return Path.Combine(Application.persistentDataPath, "second_opinion_save.json"); } }
+        public const string FileName = "pronto_dottoressa_save_v2.json";   // older "second_opinion_save.json" files are ignored
+        static string Path0 { get { return Path.Combine(Application.persistentDataPath, FileName); } }
         public static bool Exists { get { return File.Exists(Path0); } }
         public static void Save(GameState s)
         {

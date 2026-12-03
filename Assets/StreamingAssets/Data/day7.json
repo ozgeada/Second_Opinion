@@ -1,0 +1,1710 @@
+{
+ "day": 7,
+ "name": "Day 7",
+ "weekday": "Sunday",
+ "title": "Second Opinion",
+ "open": 540,
+ "close": 720,
+ "startSavings": 170,
+ "eveningActions": 1,
+ "testCap": 4,
+ "intro": "Sunday, 8:40. Snow again, and the square is wall-to-wall blue: Panacea Health Day. The region has opened the clinic for a Sunday morning.",
+ "introLine": "Livia would be 29 today. Your patients are coming back to show you what they learned.",
+ "startScene": "flat",
+ "rule": "A short Sunday session. In an emergency, the clock becomes a countdown: ask, examine, decide.",
+ "newPage": "emergency",
+ "queue": [
+  "sofia7",
+  "alex7",
+  "daniel7",
+  "paola7",
+  "nonna7"
+ ],
+ "waiting": [
+  "sofia",
+  "alex",
+  "daniel",
+  "paola",
+  "nonna"
+ ],
+ "cases": [
+  {
+   "id": "sofia7",
+   "who": "sofia",
+   "name": "Sofia Romano",
+   "age": 27,
+   "job": "Marketing specialist",
+   "persona": "sofia",
+   "trust": 70,
+   "skill": "Evaluating reliability: who paid for this?",
+   "domain": {
+    "k": "Evaluating reliability",
+    "from": 10
+   },
+   "cut": "sofia7",
+   "trustIf": [
+    {
+     "need": "prev:sofia5:literacy",
+     "value": 85
+    },
+    {
+     "need": "prev:sofia5:walked",
+     "value": 45
+    }
+   ],
+   "enter": "Sofia Romano sits down and, for once, puts her phone face down on the desk.",
+   "complaint": "Quick one, honestly. My iron's fine, I did the bloods. But look at this post about today: ‘free heart-age check, two minutes’. No #ad. {{c_who|Who paid for this post? Probably nobody, it's just a local page.}} {{c_free|And I should do the check anyway, since it's free.}}",
+   "complaintEmo": "curious",
+   "chips": [
+    {
+     "id": "iron",
+     "q": "How are the iron tablets going?",
+     "a": "Ferritin's up, no more dizzy stairs. I literally take them with orange juice, like you said.",
+     "items": [
+      "iron"
+     ],
+     "emo": "relieved",
+     "trust": 3
+    },
+    {
+     "id": "post",
+     "q": "Show me the post, and the flyer.",
+     "a": "Here. And this flyer was under every windscreen this morning.",
+     "items": [
+      "post",
+      "flyer"
+     ],
+     "emo": "curious"
+    },
+    {
+     "id": "gummies",
+     "q": "Still on the gummies?",
+     "a": "Binned. I told my followers why. Two hundred people asked me which tests to trust now.",
+     "emo": "relieved"
+    },
+    {
+     "id": "report",
+     "q": "What happened with the six creators?",
+     "a": "I reported them. Two added #ad by Thursday. One blocked me. Worth it.",
+     "emo": "calm"
+    }
+   ],
+   "items": [
+    {
+     "id": "iron",
+     "t": "Sofia's bloods",
+     "b": "[[ferritin|Ferritin]] 38 µg/L (was 9) · haemoglobin normal\nIron tablets: three more months, then recheck"
+    },
+    {
+     "id": "post",
+     "t": "The post",
+     "b": "@valdrana.vibes · ‘Free heart-age check today in the square! 2 minutes ❤️’\nNo #ad · link: panacea.app/?ref=BLM-77\nWatermark, bottom corner: Bright Lane Media"
+    },
+    {
+     "id": "flyer",
+     "t": "The Health Day flyer",
+     "b": "‘Free heart-age check · your heart's age in 2 minutes’\n[[smallprint|Small print]]: ‘Requires a Panacea account. Results shared with Veridane partners.’"
+    },
+    {
+     "id": "card",
+     "t": "Visual card: who paid for this post?",
+     "b": "1 · The link: a ref= or discount code means someone pays per click\n2 · The watermark and the account: who made it?\n3 · Search the agency's name\nThirty seconds, before the likes"
+    }
+   ],
+   "links": [
+    {
+     "claim": "c_who",
+     "items": [
+      "post"
+     ],
+     "req": true,
+     "el": "You tell me. Look at the link, and the corner.",
+     "re": "ref=BLM. Bright Lane Media. That's Veridane's agency, from the six posts. So: Veridane paid. Literally the same trick.",
+     "emo": "curious",
+     "el2": "Ten seconds. You did that on your own."
+    },
+    {
+     "claim": "c_free",
+     "items": [
+      "flyer"
+     ],
+     "req": false,
+     "el": "Free, if you pay with an account and your results. And a heart age from a watch isn't a heart check.",
+     "re": "So the price is my data. Pass.",
+     "emo": "calm"
+    }
+   ],
+   "deductions": [
+    {
+     "think": "No #ad. Does that mean nobody paid?",
+     "why": "Payment hides in referral links, codes and agency watermarks. Sofia has learned to look for them; let her find it herself.",
+     "hl": [
+      "c_who",
+      "post"
+     ]
+    }
+   ],
+   "counsel": [
+    {
+     "approach": "visual",
+     "r": "best",
+     "item": "card",
+     "re": "Link, watermark, search. Thirty seconds. I'm posting this card. With credit.",
+     "emo": "relieved"
+    },
+    {
+     "approach": "teachback",
+     "r": "good",
+     "el": "If a follower asks you how to tell, what do you say, in one sentence?",
+     "re": "‘Check the link and the corner before the likes.’ Done. That's the caption.",
+     "emo": "relieved"
+    },
+    {
+     "approach": "summary",
+     "r": "good",
+     "el": "Nobody pays for a post by accident. The link and the watermark say who did.",
+     "re": "And the flyer says what it costs. Got it.",
+     "emo": "calm"
+    },
+    {
+     "approach": "evidence",
+     "r": "good",
+     "el": "Here's the agency's owner in the company register: VG Holding.",
+     "re": "Same as the gummies. I don't even need to finish reading.",
+     "emo": "curious"
+    },
+    {
+     "approach": "options",
+     "r": "neutral",
+     "re": "Options? I already decided: no.",
+     "emo": "calm"
+    },
+    {
+     "approach": "orders",
+     "r": "poor",
+     "el": "Don't do the check.",
+     "re": "I wasn't going to. I wanted to know why.",
+     "emo": "annoyed"
+    },
+    {
+     "approach": "demo",
+     "r": "neutral",
+     "re": "Show me? I just showed you.",
+     "emo": "curious"
+    }
+   ],
+   "treat": [
+    {
+     "id": "iron",
+     "label": "Keep the iron for three months, then recheck ferritin",
+     "o": "",
+     "why": ""
+    }
+   ],
+   "refer": [],
+   "outcomes": [
+    {
+     "stamp": "treat:iron",
+     "need": [
+      "link:c_who",
+      "rating:good"
+     ],
+     "o": "correct",
+     "why": "A warm, quick visit: her iron on track, and she found the payer herself, in ten seconds."
+    },
+    {
+     "stamp": "treat:iron",
+     "need": [],
+     "o": "acceptable",
+     "prefix": "Iron sorted, but ",
+     "missing": [
+      {
+       "need": "link:c_who",
+       "text": "you never let her check who paid."
+      },
+      {
+       "need": "rating:good",
+       "text": "she leaves without a way to explain it to others."
+      }
+     ]
+    },
+    {
+     "stamp": "reassure",
+     "need": [
+      "link:c_who",
+      "rating:good"
+     ],
+     "o": "correct",
+     "why": "A warm, quick visit: she found the payer herself, and she'll teach it to two hundred people."
+    },
+    {
+     "stamp": "reassure",
+     "need": [],
+     "o": "acceptable",
+     "why": "A pleasant chat, but her question stays unanswered."
+    }
+   ],
+   "literacyNeed": [
+    "link:c_who"
+   ],
+   "check": "Who paid for a post? Look at the link, the codes and the watermark before the likes.",
+   "hold": [
+    "phone",
+    "curious"
+   ]
+  },
+  {
+   "id": "alex7",
+   "who": "alex",
+   "name": "Alex Moretti",
+   "age": 38,
+   "job": "Freelance graphic designer",
+   "persona": "alex",
+   "trust": 55,
+   "skill": "Relevance: my own numbers, case by case",
+   "domain": {
+    "k": "Determining relevance",
+    "from": 9
+   },
+   "cut": "alex7",
+   "trustIf": [
+    {
+     "need": "prev:alex5:literacy",
+     "value": 72
+    },
+    {
+     "need": "prev:alex5:walked",
+     "value": 30
+    }
+   ],
+   "enter": "Alex Moretti drops into the chair, unzips his jacket, and hands you a folded sheet of numbers before you ask.",
+   "complaint": "Don't get excited. {{c_trust|I still don't trust any of you.}} But now I check. Two weeks of readings, done properly. And Terra Vera emailed me a ‘loyalty discount’ on Pressure Balance. {{c_back|One cup a day can't hurt, right?}}",
+   "complaintEmo": "defensive",
+   "chips": [
+    {
+     "id": "log",
+     "q": "Walk me through your readings.",
+     "a": "Fourteen days, morning and evening. Average at the bottom. I made a chart, obviously.",
+     "items": [
+      "log"
+     ],
+     "emo": "calm"
+    },
+    {
+     "id": "how",
+     "q": "How did you measure them?",
+     "a": "Back against the chair, feet flat, arm on the table, five minutes, two readings. Your handbook page. I printed it.",
+     "emo": "calm",
+     "trust": 4
+    },
+    {
+     "id": "tablet",
+     "q": "Any trouble with the tablet?",
+     "a": "Ankles a bit puffy in the evening. I looked it up. Both sides, before you ask.",
+     "emo": "calm"
+    },
+    {
+     "id": "tea",
+     "q": "Show me the email.",
+     "a": "Thirty percent off. From the same address as SOLÉA. I noticed. I'm asking anyway.",
+     "items": [
+      "tea"
+     ],
+     "emo": "defensive"
+    }
+   ],
+   "items": [
+    {
+     "id": "log",
+     "t": "Alex's home readings",
+     "b": "14 days, measured properly: average 132/82 (was 158/96 two weeks ago)\nNearly at target on amlodipine"
+    },
+    {
+     "id": "bpnow",
+     "t": "Clinic reading today",
+     "b": "134/84, after 5 minutes' rest · pulse 70\nAnkles: mild swelling in the evenings, a known side effect of amlodipine"
+    },
+    {
+     "id": "tea",
+     "t": "Terra Vera ‘Pressure Balance’",
+     "b": "[[licorice|Licorice root]] 1.2 g per cup\nVia dell'Industria 14, Lugano (VG Holding)\n‘30% loyalty discount’"
+    },
+    {
+     "id": "card",
+     "t": "Visual card: Alex's plan",
+     "b": "1 · Keep the tablet; check your pressure once a week\n2 · No licorice teas, not even one cup\n3 · Puffy ankles: tell me, there are alternatives"
+    }
+   ],
+   "exams": [
+    {
+     "id": "bp",
+     "name": "Blood pressure, measured properly",
+     "min": 4,
+     "item": "bpnow",
+     "line": "Elena lets him rest five minutes, then takes two readings and checks his ankles."
+    }
+   ],
+   "links": [
+    {
+     "claim": "c_back",
+     "items": [
+      "tea"
+     ],
+     "req": true,
+     "el": "One cup is still licorice, and licorice is what pushed you to 158. From the factory you found yourself.",
+     "re": "One cup of the thing that raised it. When you put it like that. No.",
+     "emo": "calm"
+    },
+    {
+     "claim": "c_trust",
+     "items": [
+      "log",
+      "bpnow"
+     ],
+     "req": false,
+     "el": "You don't have to trust me. Trust your own numbers: they say the plan works.",
+     "re": "My numbers I trust. Fine.",
+     "emo": "calm"
+    }
+   ],
+   "deductions": [
+    {
+     "think": "He trusts his numbers now. Does ‘just one cup’ fit them?",
+     "why": "Licorice raises blood pressure even in small regular amounts. Alex responds to labels and his own data: show him both.",
+     "hl": [
+      "c_back",
+      "tea"
+     ]
+    }
+   ],
+   "counsel": [
+    {
+     "approach": "evidence",
+     "r": "best",
+     "el": "Your chart, the label, and the licorice dose side by side. You did half of this yourself.",
+     "re": "Half? Two thirds. But fine: the label wins.",
+     "emo": "relieved"
+    },
+    {
+     "approach": "options",
+     "r": "good",
+     "el": "Keep the tablet and skip the tea, or swap the tablet if the ankles bother you. Your call, with the numbers.",
+     "re": "Keep it. The ankles I can live with. The tea, no.",
+     "emo": "calm"
+    },
+    {
+     "approach": "teachback",
+     "r": "good",
+     "el": "Tell me the plan, the way you'd tell Davide.",
+     "re": "Tablet, weekly readings, no licorice. And check the address before you buy anything.",
+     "emo": "calm"
+    },
+    {
+     "approach": "visual",
+     "r": "neutral",
+     "item": "card",
+     "re": "Three lines. Fine. I'd have used a better font.",
+     "emo": "calm"
+    },
+    {
+     "approach": "summary",
+     "r": "neutral",
+     "el": "Keep going. No tea.",
+     "re": "That's it? OK.",
+     "emo": "calm"
+    },
+    {
+     "approach": "orders",
+     "r": "bad",
+     "el": "No tea. Doctor's orders.",
+     "re": "And we were doing so well.",
+     "emo": "annoyed"
+    },
+    {
+     "approach": "demo",
+     "r": "neutral",
+     "re": "I already know how to use a cuff. Better than the pharmacist.",
+     "emo": "calm"
+    }
+   ],
+   "treat": [
+    {
+     "id": "continue",
+     "label": "Keep amlodipine, weekly home readings, no Pressure Balance; review the ankles in a month",
+     "o": "",
+     "why": ""
+    },
+    {
+     "id": "stop",
+     "label": "Stop the tablet: he's nearly at target",
+     "o": "mistreatment",
+     "why": "He is nearly at target because of the tablet. Stopping it sends him back to 158."
+    }
+   ],
+   "refer": [],
+   "outcomes": [
+    {
+     "stamp": "treat:continue",
+     "need": [
+      "exam:bp",
+      "link:c_back",
+      "rating:good"
+     ],
+     "o": "correct",
+     "why": "His own numbers confirmed, the licorice ruled out from the label, and a plan he chose himself."
+    },
+    {
+     "stamp": "treat:continue",
+     "need": [],
+     "o": "acceptable",
+     "prefix": "The right plan, but ",
+     "missing": [
+      {
+       "need": "exam:bp",
+       "text": "you didn't check his reading today."
+      },
+      {
+       "need": "link:c_back",
+       "text": "he may still try ‘just one cup’."
+      },
+      {
+       "need": "rating:good",
+       "text": "he doesn't feel it's his plan."
+      }
+     ]
+    },
+    {
+     "stamp": "reassure",
+     "need": [],
+     "o": "acceptable",
+     "why": "He leaves without a clear answer about the tea."
+    }
+   ],
+   "literacyNeed": [
+    "link:c_back"
+   ],
+   "check": "Not ‘trust everything’ and not ‘trust nothing’: read the label, and your own measured numbers.",
+   "hold": [
+    "paper",
+    "defensive"
+   ]
+  },
+  {
+   "id": "daniel7",
+   "who": "daniel",
+   "name": "Daniel Conti",
+   "age": 48,
+   "job": "Maths teacher",
+   "persona": "daniel",
+   "trust": 75,
+   "skill": "Navigation: helping others the safe way",
+   "domain": {
+    "k": "Operational and navigation",
+    "from": 9
+   },
+   "trustIf": [
+    {
+     "need": "prev:daniel6:literacy",
+     "value": 85
+    }
+   ],
+   "enter": "Daniel Conti sits down with a printed table. Through the glass, Gino waves from the waiting room in his cap.",
+   "complaint": "No problem of mine today. A proposal. {{c_help|I will help the older patients with the portal: I log in for them and keep their passwords in my notebook, to save time.}} Gino has agreed. Correct?",
+   "complaintEmo": "calm",
+   "chips": [
+    {
+     "id": "who",
+     "q": "Who would you help?",
+     "a": "Gino. Signora Bruna. Three people in my building. The letter says ‘use the app’ and they freeze.",
+     "emo": "calm"
+    },
+    {
+     "id": "how",
+     "q": "How exactly would you do it?",
+     "a": "I log in for them, keep the passwords in this notebook, check their results each week. Efficient.",
+     "items": [
+      "plan"
+     ],
+     "emo": "curious"
+    },
+    {
+     "id": "complaint",
+     "q": "Did the Agency answer your complaint?",
+     "a": "Reference 2026/1187: ‘under review’. And overnight, everyone's score dropped by twenty points. Interesting coincidence.",
+     "emo": "relieved",
+     "trust": 4
+    },
+    {
+     "id": "consent",
+     "q": "Have they agreed in writing?",
+     "a": "Verbally. Is that not enough?",
+     "items": [
+      "proxy"
+     ],
+     "emo": "curious"
+    }
+   ],
+   "items": [
+    {
+     "id": "plan",
+     "t": "Daniel's plan",
+     "b": "Log in for neighbours · keep their passwords in a notebook · check their results weekly"
+    },
+    {
+     "id": "proxy",
+     "t": "[[proxy|Proxy access]]: the official way to help",
+     "b": "• The patient signs a consent form at the clinic\n• The helper gets their own login; the patient keeps theirs\n• They choose what the helper may see, and can withdraw it at any time"
+    }
+   ],
+   "links": [
+    {
+     "claim": "c_help",
+     "items": [
+      "proxy"
+     ],
+     "req": true,
+     "el": "Helping, yes. Keeping their passwords, no. There's an official way: proxy access, with their written consent. You get your own login, they keep theirs.",
+     "re": "A formal procedure, with a form. Better than my notebook, I concede.",
+     "emo": "relieved"
+    }
+   ],
+   "deductions": [
+    {
+     "think": "A kind plan. But whose login is it?",
+     "why": "A shared password hands over someone's whole health record without a trace. Proxy access gives the helper their own login, with the patient's written consent and limits.",
+     "hl": [
+      "c_help"
+     ]
+    }
+   ],
+   "counsel": [
+    {
+     "approach": "options",
+     "r": "best",
+     "el": "Option one: your notebook. Option two: proxy access, a form today, your own login, their consent in writing. Side by side.",
+     "re": "Option two. It even scales. Correct.",
+     "emo": "relieved"
+    },
+    {
+     "approach": "demo",
+     "r": "good",
+     "el": "Let's fill in Gino's proxy form together. He signs here, you sign here.",
+     "re": "Two signatures, one login each. Gino is laughing at my handwriting.",
+     "emo": "relieved"
+    },
+    {
+     "approach": "evidence",
+     "r": "good",
+     "el": "Here's what the portal logs when two people share one password: nothing. That's the problem.",
+     "re": "No audit trail. As a teacher, that offends me.",
+     "emo": "curious"
+    },
+    {
+     "approach": "teachback",
+     "r": "good",
+     "el": "Tell me how you'll set it up for Signora Bruna.",
+     "re": "She signs a consent form, I get my own login, she keeps her code. No notebook.",
+     "emo": "calm"
+    },
+    {
+     "approach": "summary",
+     "r": "neutral",
+     "el": "Use proxy access, not their passwords.",
+     "re": "Proxy access. I'll look it up. Somewhere.",
+     "emo": "calm"
+    },
+    {
+     "approach": "visual",
+     "r": "neutral",
+     "re": "A card. I'd prefer the form itself.",
+     "emo": "calm"
+    },
+    {
+     "approach": "orders",
+     "r": "bad",
+     "el": "Don't do it. Leave it to the clinic.",
+     "re": "The clinic has one doctor, Dottoressa.",
+     "emo": "annoyed"
+    }
+   ],
+   "treat": [
+    {
+     "id": "proxy",
+     "label": "Set up proxy access with Gino's written consent, today",
+     "o": "",
+     "why": ""
+    }
+   ],
+   "refer": [],
+   "outcomes": [
+    {
+     "stamp": "treat:proxy",
+     "need": [
+      "link:c_help",
+      "rating:good"
+     ],
+     "o": "correct",
+     "why": "Valdrana gets its digital buddy, the safe way: consent in writing, one login each."
+    },
+    {
+     "stamp": "treat:proxy",
+     "need": [],
+     "o": "acceptable",
+     "prefix": "Proxy set up, but ",
+     "missing": [
+      {
+       "need": "link:c_help",
+       "text": "he still plans to keep the passwords."
+      },
+      {
+       "need": "rating:good",
+       "text": "he isn't sure how to do it for the others."
+      }
+     ]
+    },
+    {
+     "stamp": "reassure",
+     "need": [],
+     "o": "acceptable",
+     "why": "He leaves to keep everyone's passwords in a notebook."
+    }
+   ],
+   "literacyNeed": [
+    "link:c_help"
+   ],
+   "check": "Helping someone online? Use proxy access with their written consent. Never keep someone else's password.",
+   "hold": [
+    "paper",
+    "calm"
+   ]
+  },
+  {
+   "id": "paola7",
+   "who": "paola",
+   "name": "Paola Ricci",
+   "age": 44,
+   "job": "Accountant",
+   "persona": "",
+   "trust": 70,
+   "skill": "Everyday visit: knowing when no test is the answer",
+   "enter": "Paola Ricci sits down, rolls up her sleeve out of habit, then rolls it back down, laughing.",
+   "complaint": "I deleted Panacea. No more scores at midnight, and the headaches are gone. {{c_scan|But I should get a brain scan, just to be sure, now that they're free at the stand.}}",
+   "complaintEmo": "calm",
+   "chips": [
+    {
+     "id": "headache",
+     "q": "Any headaches this week?",
+     "a": "One, after the inventory on Wednesday. Paracetamol, water, sleep. Gone.",
+     "items": [
+      "flags"
+     ],
+     "emo": "calm"
+    },
+    {
+     "id": "arm",
+     "q": "How was the arm after the jab?",
+     "a": "Sore for a day, like your card said. Then nothing.",
+     "emo": "relieved"
+    },
+    {
+     "id": "stand",
+     "q": "A scan at the stand?",
+     "a": "‘Free brain-health scans’ at the Panacea stand. With an account, of course.",
+     "emo": "curious"
+    },
+    {
+     "id": "sleep",
+     "q": "And sleep?",
+     "a": "Seven hours. The phone sleeps in the kitchen now.",
+     "emo": "relieved"
+    }
+   ],
+   "items": [
+    {
+     "id": "exam",
+     "t": "Quick check",
+     "b": "Neurological exam normal · BP 122/78\nNo [[redflags|red flags]]"
+    },
+    {
+     "id": "flags",
+     "t": "Headache red flags",
+     "b": "Sudden worst-ever · new weakness or numbness · fever with a stiff neck · after a head injury · steadily worse\nPaola: none"
+    },
+    {
+     "id": "card",
+     "t": "Visual card: when to call",
+     "b": "1 · Paracetamol, water, sleep for an ordinary headache\n2 · Any red flag: call us the same day\n3 · No red flags: no scan needed"
+    }
+   ],
+   "exams": [
+    {
+     "id": "exam",
+     "name": "Quick neurological check",
+     "min": 3,
+     "item": "exam",
+     "line": "Elena checks her eyes, her strength and her reflexes."
+    }
+   ],
+   "tests": [
+    {
+     "id": "scan",
+     "name": "Brain scan",
+     "min": 2,
+     "ok": false,
+     "line": "A brain scan is requested."
+    }
+   ],
+   "links": [
+    {
+     "claim": "c_scan",
+     "items": [
+      "flags",
+      "exam"
+     ],
+     "req": true,
+     "el": "No red flags, a normal exam, headaches gone. A scan wouldn't find anything useful, and the ‘free’ one costs an account.",
+     "re": "So the answer is: no scan, and no app. I like this answer.",
+     "emo": "relieved"
+    }
+   ],
+   "deductions": [
+    {
+     "think": "Headaches gone, no red flags. What would a scan add?",
+     "why": "Without red flags, brain imaging for headaches finds nothing useful and can find harmless things that cause worry. Free scans that need an account are a data offer, not care.",
+     "hl": [
+      "c_scan"
+     ]
+    }
+   ],
+   "counsel": [
+    {
+     "approach": "summary",
+     "r": "best",
+     "el": "Your headaches went when the midnight scores went. No red flags, normal exam: no scan.",
+     "re": "When you say it like that, I feel silly. In a good way.",
+     "emo": "relieved"
+    },
+    {
+     "approach": "visual",
+     "r": "good",
+     "item": "card",
+     "re": "For the fridge. Next to the other two.",
+     "emo": "relieved"
+    },
+    {
+     "approach": "teachback",
+     "r": "good",
+     "el": "Tell me when you'd call me about a headache.",
+     "re": "Worst ever, weakness, fever with a stiff neck, after a knock. Otherwise: water and sleep.",
+     "emo": "calm"
+    },
+    {
+     "approach": "evidence",
+     "r": "neutral",
+     "re": "I believe you. I'm an accountant, not a radiologist.",
+     "emo": "calm"
+    },
+    {
+     "approach": "options",
+     "r": "neutral",
+     "re": "I think I already chose. No scan.",
+     "emo": "calm"
+    },
+    {
+     "approach": "orders",
+     "r": "neutral",
+     "el": "No scan.",
+     "re": "OK. That was fast.",
+     "emo": "calm"
+    },
+    {
+     "approach": "demo",
+     "r": "neutral",
+     "re": "A demo of not having a scan?",
+     "emo": "curious"
+    }
+   ],
+   "treat": [],
+   "refer": [],
+   "outcomes": [
+    {
+     "stamp": "reassure",
+     "need": [
+      "exam:exam",
+      "link:c_scan",
+      "rating:good"
+     ],
+     "o": "correct",
+     "why": "Checked, no red flags, no needless scan, and she knows exactly when to call."
+    },
+    {
+     "stamp": "reassure",
+     "need": [],
+     "o": "acceptable",
+     "prefix": "Reassured, but ",
+     "missing": [
+      {
+       "need": "exam:exam",
+       "text": "you didn't check her first."
+      },
+      {
+       "need": "link:c_scan",
+       "text": "she's still thinking about the free scan."
+      },
+      {
+       "need": "rating:good",
+       "text": "she doesn't know when to call."
+      }
+     ]
+    },
+    {
+     "stamp": "order",
+     "need": [],
+     "o": "acceptable",
+     "why": "A scan without red flags: she waits a week for an answer she already had."
+    }
+   ],
+   "bookItems": [
+    {
+     "page": "redflags",
+     "item": "flags"
+    }
+   ],
+   "check": "No red flags, headaches gone: no scan needed. A free scan that needs an account is not free.",
+   "hold": [
+    "",
+    "calm"
+   ]
+  },
+  {
+   "id": "nonna7",
+   "who": "nonna",
+   "name": "Rosa Marini",
+   "age": 84,
+   "job": "Retired cook · Elena's grandmother",
+   "persona": "",
+   "trust": 95,
+   "skill": "Emergency: bleeding on a blood thinner",
+   "limit": 15,
+   "late": true,
+   "noGuide": true,
+   "enter": "The door bangs open. The care-home nurse brings Nonna in: pale, a bloodied handkerchief at her nose, bruises up both arms.",
+   "enterIf": [
+    {
+     "need": "clue:ginkgo",
+     "text": "The door opens. The care-home nurse brings Nonna in on her arm: pale, a handkerchief at her nose, bruises on her arms. ‘You left us a note, Dottoressa. We came straight here.’"
+    }
+   ],
+   "complaint": "Cara… don't make that face. {{c_tablet|The tablet says it's just a nosebleed, the dry air.}} It's been bleeding since breakfast. {{c_memory|And I took my Memory+, like the care plan says. It's for my memory.}}",
+   "complaintEmo": "anxious",
+   "complaintIf": [
+    {
+     "need": "clue:ginkgo",
+     "text": "Cara… don't make that face. {{c_tablet|The tablet says it's just a nosebleed, the dry air.}} Since breakfast. {{c_memory|The tablet sent new Memory+ to the nurses' room, and the care plan says to take it. It's for my memory.}}"
+    }
+   ],
+   "chips": [
+    {
+     "id": "since",
+     "q": "When did the bleeding start? How much?",
+     "a": "Since breakfast, cara. Three handkerchiefs. The room spins when I stand.",
+     "emo": "anxious"
+    },
+    {
+     "id": "meds",
+     "q": "Show me her medicine list.",
+     "a": "The nurse has it. My warfarin, my pressure tablet, and the Memory+ the tablet added.",
+     "items": [
+      "medlist",
+      "bottle"
+     ],
+     "emo": "anxious"
+    },
+    {
+     "id": "app",
+     "q": "What does the care-home tablet say?",
+     "a": "That it's the dry air. And to keep taking my care plan.",
+     "items": [
+      "applog"
+     ],
+     "emo": "calm"
+    },
+    {
+     "id": "bruises",
+     "q": "When did the bruises start?",
+     "a": "A week, two? I told you. Like a peach.",
+     "emo": "calm"
+    }
+   ],
+   "items": [
+    {
+     "id": "medlist",
+     "t": "Medicine list (care home)",
+     "b": "[[warfarin|Warfarin]] 4 mg daily, target [[inr|INR]] 2 to 3 · amlodipine 5 mg\nAdded by ‘Panacea Care plan’: Memory+ 1 capsule daily"
+    },
+    {
+     "id": "bottle",
+     "t": "SOLÉA ‘Memory+’",
+     "b": "Ginkgo biloba 120 mg · turmeric 500 mg per capsule\nVia dell'Industria 14, Lugano\n[[smallprint|Small print]], in grey: ‘Not suitable with anticoagulants.’"
+    },
+    {
+     "id": "applog",
+     "t": "Panacea Care log",
+     "b": "‘Nosebleed: dry air, low risk. Continue care plan.’\n‘Care plan: Memory+ (partner product) · auto-refill every 14 days’"
+    },
+    {
+     "id": "vitals",
+     "t": "Vitals",
+     "b": "BP 102/60 · pulse 112 · pale, dizzy standing\nNose still bleeding · bruises on both forearms"
+    },
+    {
+     "id": "inrhigh",
+     "t": "Point-of-care INR",
+     "b": "[[inr|INR]] 7.2\nTarget 2 to 3: far too high, with active bleeding"
+    },
+    {
+     "id": "inrmild",
+     "t": "Point-of-care INR",
+     "b": "[[inr|INR]] 4.8\nTarget 2 to 3: too high, with active bleeding (fewer doses since the jar was taken)"
+    },
+    {
+     "id": "card",
+     "t": "Card for the nurse and the ambulance",
+     "b": "1 · Ambulance now: urgent reversal in hospital\n2 · Stop Memory+ and every Panacea partner product\n3 · Send the medicine list, the bottle and the app log with her"
+    }
+   ],
+   "exams": [
+    {
+     "id": "vitals",
+     "name": "Vitals",
+     "min": 2,
+     "item": "vitals",
+     "line": "Elena checks Nonna's pulse and pressure, her nose, her arms."
+    },
+    {
+     "id": "inr",
+     "name": "Point-of-care INR (finger prick)",
+     "min": 3,
+     "item": "inrhigh",
+     "showIf": "!clue:ginkgo",
+     "line": "A drop of blood from her finger into the meter. The number makes Elena's stomach drop."
+    },
+    {
+     "id": "inr2",
+     "name": "Point-of-care INR (finger prick)",
+     "min": 3,
+     "item": "inrmild",
+     "showIf": "clue:ginkgo",
+     "line": "A drop of blood from her finger into the meter. High, but not as high as it could have been."
+    }
+   ],
+   "tests": [
+    {
+     "id": "lab",
+     "name": "Bloods to the lab (results tomorrow)",
+     "min": 2,
+     "ok": false,
+     "line": "Bloods go to the lab. Results tomorrow."
+    }
+   ],
+   "links": [
+    {
+     "claim": "c_tablet",
+     "items": [
+      "inrhigh",
+      "inrmild",
+      "vitals"
+     ],
+     "req": true,
+     "el": "It isn't dry air, Nonna. Your blood is too thin: the INR is far above where it should be.",
+     "re": "Too thin… is that why the bruises?",
+     "emo": "anxious"
+    },
+    {
+     "claim": "c_memory",
+     "items": [
+      "bottle"
+     ],
+     "req": true,
+     "el": "Ginkgo and turmeric, with warfarin. Its own label says not with blood thinners. The app put it in your care plan anyway.",
+     "re": "The tablet said it was for my memory…",
+     "emo": "anxious",
+     "el2": "I know, Nonna. It's not your fault. It never was."
+    }
+   ],
+   "deductions": [
+    {
+     "think": "A nosebleed that won't stop, on warfarin. What changed?",
+     "why": "Bleeding and bruising on warfarin mean checking the INR now. Ginkgo and turmeric add to the bleeding risk. With an INR this high and active bleeding, she needs urgent reversal in hospital: call the ambulance, stop the supplement, send the evidence with her.",
+     "hl": [
+      "c_memory",
+      "bottle"
+     ]
+    }
+   ],
+   "counsel": [
+    {
+     "approach": "summary",
+     "r": "best",
+     "el": "Nonna, your blood is too thin, because of the Memory+ with your warfarin. You're going to hospital now, and I'm sending everything with you.",
+     "re": "Now? All right, cara. Hold my hand until they come.",
+     "emo": "anxious"
+    },
+    {
+     "approach": "orders",
+     "r": "good",
+     "el": "Ambulance, now. Nurse: the list, the bottle and the tablet go with her.",
+     "re": "Yes, Dottoressa. Already packing them.",
+     "emo": "anxious"
+    },
+    {
+     "approach": "visual",
+     "r": "good",
+     "item": "card",
+     "re": "(The nurse takes the card and reads it twice.) Understood.",
+     "emo": "calm"
+    },
+    {
+     "approach": "teachback",
+     "r": "neutral",
+     "el": "Nonna, tell me what's happening.",
+     "re": "Cara, I'm bleeding into your handkerchief. Is this the moment?",
+     "emo": "anxious"
+    },
+    {
+     "approach": "evidence",
+     "r": "neutral",
+     "re": "Show me later, cara. Later.",
+     "emo": "anxious"
+    },
+    {
+     "approach": "options",
+     "r": "poor",
+     "re": "Options? Elena, you're frightening me.",
+     "emo": "anxious"
+    },
+    {
+     "approach": "demo",
+     "r": "poor",
+     "re": "Not now, cara.",
+     "emo": "anxious"
+    }
+   ],
+   "treat": [
+    {
+     "id": "vitk",
+     "label": "Vitamin K tablets here, and back to the care home",
+     "o": "mistreatment",
+     "why": "With active bleeding and an INR this high she needs reversal and monitoring in hospital, not a trip back to her room."
+    },
+    {
+     "id": "pinch",
+     "label": "Pinch the nose, ice, and wait an hour",
+     "o": "mistreatment",
+     "why": "Pressure helps a simple nosebleed. This one comes from blood that is far too thin."
+    }
+   ],
+   "refer": [
+    {
+     "id": "ambulance",
+     "label": "Call 112: ambulance for urgent reversal; stop Memory+; send the list, the bottle and the log",
+     "o": "",
+     "why": ""
+    },
+    {
+     "id": "tomorrow",
+     "label": "Anticoagulation clinic, tomorrow morning",
+     "o": "mistreatment",
+     "why": "She is bleeding now. Tomorrow is too late."
+    }
+   ],
+   "outcomes": [
+    {
+     "stamp": "refer:ambulance",
+     "need": [
+      "exam:inr|exam:inr2",
+      "link:c_memory",
+      "link:c_tablet"
+     ],
+     "o": "correct",
+     "why": "INR measured, the interaction found on the label, the ambulance called, and the evidence sent with her. Nonna is safe."
+    },
+    {
+     "stamp": "refer:ambulance",
+     "need": [],
+     "o": "acceptable",
+     "prefix": "Ambulance called: she's safe. But ",
+     "missing": [
+      {
+       "need": "exam:inr|exam:inr2",
+       "text": "nobody measured her INR first."
+      },
+      {
+       "need": "link:c_memory",
+       "text": "nobody found the supplement behind it, so the hospital may send her home to the same jar."
+      },
+      {
+       "need": "link:c_tablet",
+       "text": "the app's ‘dry air’ goes unchallenged."
+      }
+     ]
+    },
+    {
+     "stamp": "reassure",
+     "need": [],
+     "o": "mistreatment",
+     "why": "She goes back to the care home, still bleeding."
+    },
+    {
+     "stamp": "order",
+     "need": [],
+     "o": "mistreatment",
+     "why": "Results tomorrow, for bleeding today."
+    }
+   ],
+   "bookItems": [
+    {
+     "page": "emergency",
+     "item": "card"
+    }
+   ],
+   "check": "Bleeding on a blood thinner: check the INR, look for new supplements, and call the ambulance. An app is not a doctor.",
+   "hold": [
+    "",
+    "anxious"
+   ]
+  }
+ ],
+ "paper": {
+  "mast": "La Voce di Valdrana",
+  "date": "Sunday · late November",
+  "head": "Panacea Health Day in the square today",
+  "body": "Free checks, music, and Veridane's chief executive in person: the Panacea pilot celebrates its first week in Valdrana. The clinic opens for a special Sunday session.",
+  "side": "Also inside: Agency audit ‘inconclusive’ · Weather: snow"
+ },
+ "town": [
+  {
+   "id": "photo",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Happy birthday, Livia. Twenty-nine. Wherever you are. Whoever you are now."
+    }
+   ]
+  },
+  {
+   "id": "board",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "So many strings. One of them ends in this town, today."
+    }
+   ],
+   "alt": [
+    {
+     "need": "clue:livia",
+     "lines": [
+      {
+       "who": "Board",
+       "text": "Red string: L. Arden is Livia. And today she's here."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laptop",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Not today."
+    }
+   ]
+  },
+  {
+   "id": "fibo",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Fibo sits by the door, as if he knows something."
+    }
+   ],
+   "sfx": "purr"
+  },
+  {
+   "id": "books",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Today's journals: bleeding on blood thinners. INR, reversal, the ambulance. I read it twice."
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Coffee. Nonna's recipe card, and today's date circled in her hand: ‘Livia, 29’."
+    }
+   ]
+  },
+  {
+   "id": "bed",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Up. Sunday. Today."
+    }
+   ]
+  },
+  {
+   "id": "bruna",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Signora Bruna",
+     "text": "Blue tents everywhere! They gave me a free tote bag and asked for my phone number. I gave them yours, Dottoressa. I'm joking!"
+    }
+   ],
+   "once": true
+  },
+  {
+   "id": "kiosk",
+   "phase": "any",
+   "action": "newspaper"
+  },
+  {
+   "id": "window",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Window",
+     "text": "SOLÉA · ‘Health Day special: Memory+, two for one’"
+    },
+    {
+     "who": "Elena",
+     "text": "Two for one. Ginkgo and turmeric, for the people most likely to be on blood thinners."
+    }
+   ],
+   "spot": "memoryplus",
+   "spotMsg": "a two-for-one on a supplement that clashes with blood thinners",
+   "once": true
+  },
+  {
+   "id": "billboard",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Billboard",
+     "text": "PANACEA HEALTH DAY · today · free heart-age checks*"
+    },
+    {
+     "who": "Small print",
+     "text": "*With a Panacea account. Results shared with partners."
+    }
+   ],
+   "spot": "heartage",
+   "spotMsg": "a ‘free’ heart check paid for with your data",
+   "once": true
+  },
+  {
+   "id": "stand",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Stand",
+     "text": "‘Your heart's age in two minutes! Just log in with Panacea.’"
+    },
+    {
+     "who": "Volunteer",
+     "text": "It's free, signora! Well, you make an account. And the watch reads you."
+    },
+    {
+     "who": "Elena",
+     "text": "Free, if you pay with your data. Same as Monday."
+    }
+   ],
+   "spot": "standfree",
+   "spotMsg": "a ‘free’ check that costs an account and your data",
+   "once": true
+  },
+  {
+   "id": "fountain",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "Snow on the fountain again. A blue balloon has caught on the statue."
+    }
+   ],
+   "once": true
+  },
+  {
+   "id": "door:care",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Sign",
+     "text": "Care home · Closed to visitors this morning: Panacea Health Day activities."
+    }
+   ]
+  },
+  {
+   "id": "pharm",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Pharmacist",
+     "text": "Busiest Sunday of my life, and they're all at the tents. I've put the Memory+ under the counter. Let them ask."
+    }
+   ],
+   "once": true
+  },
+  {
+   "id": "solea",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Display",
+     "text": "SOLÉA Memory+ · ginkgo 120 mg, turmeric 500 mg"
+    },
+    {
+     "who": "Label",
+     "text": "In grey, on the side: ‘Not suitable with anticoagulants.’"
+    },
+    {
+     "who": "Elena",
+     "text": "Nonna's tablet recommends this."
+    }
+   ],
+   "once": true
+  },
+  {
+   "id": "leaflets",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Leaflet",
+     "text": "Taking a blood thinner? Ask before any supplement, even a ‘natural’ one."
+    },
+    {
+     "who": "Elena",
+     "text": "If only the tablets in the care home printed that."
+    }
+   ],
+   "once": true
+  },
+  {
+   "id": "poster",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Poster",
+     "text": "PANACEA HEALTH DAY · today in the square"
+    }
+   ]
+  },
+  {
+   "id": "drawer",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "The pen, the note, the card, the manual. Everything a doctor needs to say no."
+    }
+   ]
+  },
+  {
+   "id": "chair",
+   "phase": "morning",
+   "action": "chair"
+  },
+  {
+   "id": "chair",
+   "phase": "evening",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "The clinic is closed."
+    }
+   ]
+  },
+  {
+   "id": "nadia",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Nadia",
+     "text": "Sunday, and Veridane's people have taken every table. But listen: a woman in a grey coat came in at seven."
+    },
+    {
+     "who": "Nadia",
+     "text": "She ordered nothing. She looked at your clinic for half an hour, then left."
+    }
+   ]
+  },
+  {
+   "id": "bartv",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "TV",
+     "text": "TG Lombardia, live from Valdrana: ‘Veridane's chief executive is expected in the square at noon.’"
+    }
+   ]
+  },
+  {
+   "id": "barpaper",
+   "phase": "any",
+   "action": "newspaper"
+  },
+  {
+   "id": "bacheca",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Notice",
+     "text": "‘PANACEA HEALTH DAY · today!’ And under it, in pen: ‘Coro parrocchiale sings at 18:00 for whoever is still standing.’"
+    }
+   ]
+  },
+  {
+   "id": "regular",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Signor Aldo",
+     "text": "They gave me a free heart-age check. Fifty-two! I'm seventy-three. Either I'm a miracle or it's a lie, and I'm no miracle."
+    }
+   ]
+  }
+ ],
+ "board": [
+  {
+   "need": [],
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "No time for the board today."
+    }
+   ]
+  }
+ ],
+ "nonna": [],
+ "bills": [
+  {
+   "label": "Rent",
+   "amount": 16
+  },
+  {
+   "label": "Groceries",
+   "amount": 8
+  },
+  {
+   "label": "Heating and electricity",
+   "amount": 5
+  },
+  {
+   "label": "Student loan",
+   "amount": 10
+  },
+  {
+   "label": "Nonna's care-home top-up",
+   "amount": 14
+  },
+  {
+   "label": "Phone and internet",
+   "amount": 1
+  },
+  {
+   "label": "Fibo's food",
+   "amount": 1
+  }
+ ],
+ "cutscenes": [
+  {
+   "id": "sofia7",
+   "kind": "phone",
+   "where": "Sofia's phone · Sunday, 7:40 a.m.",
+   "thought": "Thirty seconds. Link, code, watermark. I can teach that.",
+   "music": "none",
+   "posts": [
+    {
+     "acc": "@valdrana.vibes",
+     "meta": "Sun 07:02",
+     "text": "Free heart-age check today in the square! ❤️ link in bio",
+     "tone": "#c9d8f2"
+    },
+    {
+     "acc": "@sofia.romano",
+     "meta": "Sun 07:31",
+     "text": "Before you queue for a ‘free’ check: who paid for the post? Thread 🧵",
+     "tone": "#f3d7e6"
+    },
+    {
+     "acc": "@giulia_glow",
+     "meta": "Sun 07:38",
+     "text": "ok but HOW do you tell?? 🙏",
+     "tone": "#f6c1a8"
+    }
+   ]
+  },
+  {
+   "id": "alex7",
+   "kind": "browser",
+   "where": "Alex's desk · Saturday night",
+   "note": "His readings, printed, folded twice, in his jacket pocket.",
+   "music": "alex",
+   "bits": [
+    "Inbox: ‘Terra Vera loyalty discount: 30% off Pressure Balance!’",
+    "Search: ‘licorice root blood pressure’ … he adds ‘risks AND benefits’.",
+    "Result 1: ‘Licorice can raise blood pressure.’ (NIH)",
+    "Reply to Terra Vera: ‘Unsubscribe. Also: Via dell'Industria 14.’"
+   ]
+  },
+  {
+   "id": "reunion",
+   "kind": "tv",
+   "where": "Lecco hospital · Sunday evening",
+   "note": "Happy birthday, Livia. Twenty-nine.",
+   "music": "care",
+   "bits": [
+    "Room 12. Vitamin K, clotting factors, a drip. Nonna's colour comes back slowly.",
+    "Livia stands in the doorway, as if she might still leave.",
+    "Nonna opens her eyes and knows her at once: ‘Livia. I kept your place at the table.’",
+    "The letter they showed her at eleven, ‘your family doesn't want you back’, was forged. Nonna kept every birthday card she never got to send.",
+    "Elena takes her sister's hand. Livia taps it: tap-tap… tap. I'm here."
+   ]
+  },
+  {
+   "id": "reunion_close",
+   "kind": "tv",
+   "where": "Lecco hospital · Sunday evening",
+   "note": "Happy birthday, Livia. Twenty-nine.",
+   "music": "care",
+   "bits": [
+    "Livia called the ambulance herself, from the waiting room, the moment she saw Nonna's face.",
+    "Room 12. It was close. Vitamin K, clotting factors, a drip. Nonna's colour comes back slowly.",
+    "Nonna opens her eyes and knows her at once: ‘Livia. I kept your place at the table.’",
+    "The letter they showed her at eleven was forged. Nonna kept every birthday card.",
+    "Elena takes her sister's hand. Livia taps it: tap-tap… tap."
+   ]
+  },
+  {
+   "id": "epilogue_chiaro",
+   "kind": "kitchen",
+   "where": "Six months later",
+   "note": "Pronto, Dottoressa? Always.",
+   "music": "flat",
+   "bits": [
+    "Livia testifies to the Regional Health Agency: the upsell module, the twenty points, the forged letter. Veridane's board resigns.",
+    "Panacea is switched off. In its place: Chiaro, ‘clear’, free and open.",
+    "For people like Sofia: who paid for a post, and how to check a claim in thirty seconds. For people like Alex: the evidence behind a claim, sources first.",
+    "For people like Daniel: it works offline, asks for nothing it doesn't need, and has a large-text, step-by-step mode. For people like Nonna: a medicine check in plain words.",
+    "Sunday lunch at Nonna's. Three places set. Fibo under the table."
+   ]
+  },
+  {
+   "id": "epilogue_silence",
+   "kind": "kitchen",
+   "where": "Six months later",
+   "note": "Some second opinions take time.",
+   "music": "flat",
+   "bits": [
+    "Livia goes back to Lugano and says nothing for a long time.",
+    "In March a parcel reaches the Agency: Benassi's manual, annotated in Livia's hand.",
+    "In the spring, Chiaro launches: free, open, in plain words.",
+    "Sunday lunch at Nonna's. Three places set. Fibo under the table."
+   ]
+  },
+  {
+   "id": "epilogue_dividend",
+   "kind": "tv",
+   "where": "Six months later",
+   "note": "The cheque stub is still in the drawer, next to the Veridane pen.",
+   "music": "none",
+   "bits": [
+    "The €5,000 paid for Nonna's room, and for Valdrana's numbers.",
+    "Livia sends flowers to the hospital, with no name, and goes back to Lugano.",
+    "Panacea goes national in the spring. The scores are high everywhere, and every score sells something.",
+    "Sofia's followers queue for free heart-age checks. Alex stops checking. Daniel's complaint is closed: ‘no irregularities found’."
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "livia",
+   "after": "nonna7",
+   "actor": "livia",
+   "title": "Her emergency contact",
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "The ambulance doors close. The nurse dials the number on Nonna's file: ‘emergency contact: anonymous benefactor’."
+    },
+    {
+     "who": "Elena",
+     "text": "Footsteps in the waiting room. A grey coat. Snow in her hair."
+    },
+    {
+     "who": "Livia",
+     "text": "She asked for me? No. She'd ask for you. She always would."
+    },
+    {
+     "who": "Livia",
+     "text": "(Her fingers tap the door frame: tap-tap… tap.)"
+    },
+    {
+     "who": "Elena",
+     "text": "Livia."
+    },
+    {
+     "who": "Livia",
+     "text": "The recommendation came from my upsell module. My product nearly killed her. I read the log in the car."
+    }
+   ],
+   "choices": [
+    {
+     "id": "evidence",
+     "label": "Show her everything: the bottle, the log, the board",
+     "effect": "confront",
+     "flash": "Elena lays it out, piece by piece.",
+     "lines": [
+      {
+       "who": "Livia",
+       "text": "I built it so nobody would need doctors who don't listen. And it stopped listening. Where is she?"
+      }
+     ]
+    },
+    {
+     "id": "hospital",
+     "label": "“She's on her way to Lecco. Come with me.”",
+     "effect": "together",
+     "flash": "They run for the car together.",
+     "lines": [
+      {
+       "who": "Livia",
+       "text": "Eighteen years. Let's not lose another minute."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "tipsOn": [
+  "G11",
+  "G12",
+  "G13",
+  "G15",
+  "G20",
+  "D7a"
+ ]
+}

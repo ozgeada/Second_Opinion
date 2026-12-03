@@ -34,6 +34,11 @@ TERMS = [
     dict(id="igg", t="IgG food tests", m="Blood tests that measure IgG antibodies to foods.", w="IgG shows that you have eaten a food, not that it harms you. Allergy societies advise against using them to diagnose intolerance.", s="EAACI, AAAAI"),
     dict(id="tetanus", t="Tetanus", m="A serious infection from bacteria in soil, which enter through wounds. It causes painful muscle spasms.", w="A booster is advised after a deep or dirty wound if the last one was more than 10 years ago.", s="ECDC, WHO"),
     dict(id="stjohns", t="St John's wort", m="A herbal remedy sold for low mood.", w="It speeds up how the body clears many medicines, so they work less well: some heart and blood-pressure tablets, blood thinners, the pill.", s="NIH NCCIH"),
+    dict(id="hives", t="Hives (urticaria)", m="Raised, itchy, pale-red wheals on the skin that come and go.", w="A new rash like this during a medicine can be an allergy. Swelling of the lips or tongue, or trouble breathing, is an emergency.", s="NHS"),
+    dict(id="finkelstein", t="Finkelstein test", m="The thumb is tucked into the fist and the wrist tilted towards the little finger.", w="Sharp pain at the base of the thumb suggests De Quervain's: irritated thumb tendons.", s="NHS"),
+    dict(id="colchicine", t="Colchicine", m="A tablet for gout flares.", w="The gap between a helpful and a harmful dose is small. Diarrhoea, nausea and cramps are the first signs of too much, and weak kidneys raise the risk.", s="EMA; NHS"),
+    dict(id="warfarin", t="Warfarin", m="A blood thinner that prevents clots, for example with an irregular heartbeat.", w="Many foods, medicines and supplements change its effect. Ginkgo and turmeric can add to its bleeding risk.", s="NHS; NIH NCCIH"),
+    dict(id="inr", t="INR", m="A blood test of how long blood takes to clot, used to adjust warfarin.", r="Most people on warfarin aim for 2 to 3.", w="A very high INR with bleeding needs urgent reversal in hospital.", s="NICE CKS"),
     dict(id="tia", t="Mini-stroke (TIA)", m="A short loss of blood flow in the brain: weakness, a drooping face or speech trouble that goes away within minutes or hours.", w="It is a warning: the risk of a full stroke is highest in the next days. It needs same-day checks.", s="NHS, Stroke Association"),
 ]
 
@@ -56,6 +61,8 @@ PAGES = [
     dict(id="natural", t="‘Natural’ and ‘detox’ claims", tag="Day 2", body=ul("‘Natural’ does not mean safe: licorice raises blood pressure, senna is a laxative.", "Read the ingredients and the warnings, even on tea.", "‘Detox’: your liver and kidneys already do it.", "A personal discount code means someone is paid per sale, even with no #ad."), src="Second Opinion Handbook"),
     dict(id="panacea", t="App scores and reports", tag="Day 3", body="<b>Panacea pilot: lab tests are capped at 4 a day.</b> Patients bring app reports. Before you trust a score:\n" + ul("What did it measure? Phone habits are not blood tests.", "Who is ‘recommended’ next to it? ‘Partner’ means paid.", "Compare it with measured numbers and the red flags.", "Symptom checkers are not for emergencies: chest pain, sudden weakness or speech trouble mean 112.", "No smartphone? Phone and paper bookings stay open; family can help with proxy access.")),
     dict(id="interference", t="When a test result misleads", tag="Day 4", body="A number is only as good as the way it was taken.\n" + ul("<b>Biotin</b> (hair gummies) can make thyroid and other tests falsely abnormal: pause it before testing.", "<b>IgG food panels</b> show what you ate, not what harms you.", "<b>Wrist cuffs</b> held below the heart read high; use a validated upper-arm cuff.", "Never change a medicine because of one home reading: phone the clinic.", "Ask: ‘What else are you taking?’ before trusting any result.")),
+    dict(id="devices", t="Devices, leftovers and doses", tag="Day 6", body=ul("<b>Smartwatches</b> count steps and track your pulse. Most can't measure blood pressure, and a ‘heart score’ is not a diagnosis. Check with a cuff.", "<b>Antibiotics are never shared</b> or kept ‘for next time’. Return leftovers to the pharmacy.", "<b>A new rash on an antibiotic:</b> stop it, check for swelling or breathing trouble, and record the allergy.", "<b>More is not faster.</b> Ask exactly how much, and since when. Colchicine, paracetamol and blood thinners all have a ceiling."), src="NHS; EMA; NICE"),
+    dict(id="emergency", t="Bleeding on a blood thinner", tag="Day 7", body=ul("Warfarin's effect is measured by the <b>INR</b>. Most people aim for 2 to 3.", "Bruising and a nosebleed that won't stop: <b>check the INR now</b>.", "Look for anything new: ginkgo and turmeric add to the bleeding risk; St John's wort changes warfarin's level.", "A very high INR with bleeding: <b>ambulance</b>, for reversal in hospital (vitamin K and clotting factors).", "Send the medicine list, the supplement and any app log with the patient."), src="NICE CKS; BNF"),
     dict(id="ingredients", t="Reading a supplement label", tag="Day 5", body="Read five things on every box:\n" + ul("<b>Who makes it</b>, and where. Different brands can share one factory.", "<b>What's in it</b>, and how much per dose.", "<b>‘Other medicines’</b>: the interaction line in the small print.", "<b>Warnings</b>: who should not take it.", "<b>Who recommends it</b>, and whether they are paid.") + "\n\nHerbal can interact: St John's wort weakens some heart and blood-pressure tablets; ginkgo and turmeric add to the bleeding risk of blood thinners."),
 ]
 
@@ -89,6 +96,8 @@ TIPS = [
     ("D4a", "Home kits and supplements can distort results. Ask what the patient takes before you trust a number."),
     ("D4b", "Calls between patients can cost money or comfort. Your savings carry over to tomorrow."),
     ("D5a", "Compare labels across patients: the maker's address tells you who is really behind a brand."),
+    ("D6a", "A smartwatch number is a hint, not a diagnosis. Check it with a proper measurement before anyone changes a medicine."),
+    ("D7a", "An emergency: the clock becomes a countdown. Ask, examine, decide. Every minute counts."),
 ]
 
 APPROACHES = [
@@ -117,10 +126,27 @@ BLIND = [
 ]
 
 UPGRADES = [
-    dict(id="plant", label="A plant for the windowsill", desc="Something green in November.", price=8),
-    dict(id="lights", label="String lights over the bed", desc="Warm light for rainy evenings.", price=12),
-    dict(id="frame", label="A frame for the photo", desc="Livia and Elena, at last behind glass.", price=6),
-    dict(id="catbed", label="A bed for Fibo", desc="He will still sleep on the radiator.", price=10),
+    # Elena's flat: bought in the evening shop. Three comforts at home and Elena wakes up rested (+1 Focus).
+    dict(id="plant", room="flat", label="A plant for the desk", desc="Something green in November.", price=8),
+    dict(id="lights", room="flat", label="String lights over the bed", desc="Warm light for long evenings.", price=12),
+    dict(id="frame", room="flat", label="A frame for the photo", desc="Livia and Elena, at last behind glass.", price=6),
+    dict(id="catbed", room="flat", label="A bed for Fibo", desc="He will still sleep on yours.", price=10),
+    dict(id="rug", room="flat", label="A round rug by the armchair", desc="Warm feet, and a new favourite spot for Fibo.", price=9),
+    dict(id="quilt", room="flat", label="A patchwork quilt", desc="Mustard and teal squares, from the market under the arcades.", price=14),
+    dict(id="radio", room="flat", label="An old radio", desc="Evening jazz from Milan, a little crackly.", price=11),
+    # Nonna's room at the care home. Two or more, and an evening with her rests Elena too (+1 Focus).
+    dict(id="nonna_flowers", room="nonna", label="Fresh flowers for Nonna", desc="Chrysanthemums for her windowsill.", price=5),
+    dict(id="nonna_radio", room="nonna", label="A radio for Nonna", desc="So she can sing along to Mina again.", price=10),
+    dict(id="nonna_blanket", room="nonna", label="A crocheted blanket", desc="Bright squares for her armchair.", price=9),
+    dict(id="nonna_lamp", room="nonna", label="A reading lamp", desc="For the crosswords, without squinting.", price=12),
+    dict(id="nonna_album", room="nonna", label="A photo album", desc="Two girls with maths medals, and a picnic by the lake.", price=7),
+    dict(id="nonna_pillbox", room="nonna", label="A big-print weekly pill box", desc="One box a day, letters she can read. The right pill at the right time.", price=6),
+    # Thank-you gifts from patients after a good day (three or more visits handled correctly). Free.
+    dict(id="gift_basil", room="flat", gift=True, day=1, need="prev:bruno1:correct", giver="Bruno Galli", label="A pot of basil", desc="Left at your door with a card: ‘One every eight hours. B.’", price=0),
+    dict(id="gift_bread", room="flat", gift=True, day=2, giver="Signora Bruna", label="A warm loaf", desc="‘From the bakery. You look thin, Dottoressa.’", price=0),
+    dict(id="gift_drawing", room="flat", gift=True, day=3, need="prev:luca3:correct", giver="Luca Ferraro's daughter", label="A crayon drawing", desc="A doctor with a red cape. ‘Thank you for my papà.’", price=0),
+    dict(id="gift_honey", room="flat", gift=True, day=4, need="prev:irene4:correct", giver="Irene Lombardi", label="A jar of mountain honey", desc="‘Back on bread and cheese. Thank you.’", price=0),
+    dict(id="gift_flowers", room="flat", gift=True, day=5, need="prev:silvia5:correct", giver="Silvia Galli", label="Autumn flowers", desc="‘From Papà and me.’", price=0),
 ]
 
 def common():

@@ -47,8 +47,8 @@ namespace SecondOpinion.EditorTools
 
         static void ApplyPlayerSettings()
         {
-            PlayerSettings.productName = "Second Opinion";
-            PlayerSettings.companyName = "eHealth2627 Group";
+            PlayerSettings.productName = "Pronto, Dottoressa";
+            PlayerSettings.companyName = "eHealth2627 Group 12";
             PlayerSettings.colorSpace = ColorSpace.Linear;
             PlayerSettings.defaultScreenWidth = 1920;
             PlayerSettings.defaultScreenHeight = 1080;
@@ -106,7 +106,7 @@ namespace SecondOpinion.EditorTools
         {
             if (!File.Exists(ScenePath)) CreateScene();
             EnsureInBuild();
-            string outPath = Path.Combine("Builds", "Windows", "SecondOpinion.exe");
+            string outPath = Path.Combine("Builds", "Windows", "ProntoDottoressa.exe");
             Directory.CreateDirectory(Path.GetDirectoryName(outPath));
             BuildPlayerOptions o = new BuildPlayerOptions
             {
@@ -123,9 +123,13 @@ namespace SecondOpinion.EditorTools
         [MenuItem("Second Opinion/Delete saved game")]
         public static void DeleteSave()
         {
-            string p = Path.Combine(Application.persistentDataPath, "second_opinion_save.json");
-            if (File.Exists(p)) File.Delete(p);
-            EditorUtility.DisplayDialog("Second Opinion", "Saved game deleted.", "OK");
+            foreach (string f in new[] { SecondOpinion.SaveSystem.FileName, "second_opinion_save.json" })
+            {
+                string p = Path.Combine(Application.persistentDataPath, f);
+                if (File.Exists(p)) File.Delete(p);
+            }
+            PlayerPrefs.DeleteKey(SecondOpinion.Progress.Key); PlayerPrefs.DeleteKey("pd_unlocked_day"); PlayerPrefs.Save();
+            EditorUtility.DisplayDialog("Second Opinion", "Saved game deleted, and the days are locked again (only Day 0 and Day 1 open).", "OK");
         }
     }
 }

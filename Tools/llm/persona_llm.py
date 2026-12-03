@@ -1,4 +1,4 @@
-"""Second Opinion - the persona LLM: one small open model that speaks as Sofia, Daniel or Alex.
+"""Pronto, Dottoressa? (working title "Second Opinion") - the persona LLM: one small open model that speaks as Sofia, Daniel or Alex.
 
 Course requirement (Project Requirements, 15 Dec):
   * the name of the Hugging Face model ............ MODEL_ID below
@@ -73,13 +73,13 @@ def load_persona(pid):
 #   (b) WHERE you are - the scene, so the line fits the game (a patient in a small-town clinic);
 #   (c) RULES         - safety and style: stay in character, never give medical advice, no new medical facts;
 #   (d) FORMAT        - JSON only, with the markup the game understands, so Unity can read it without edits.
-SYSTEM_TEMPLATE = """You are role-playing a patient in a serious game about health literacy called "Second Opinion".
+SYSTEM_TEMPLATE = """You are role-playing a patient in a serious game about health literacy called "Pronto, Dottoressa?".
 
 # Who you are
 {persona}
 
 # Where you are
-You are sitting at the desk of Dr. Elena Marini, the new doctor in Valdrana, a small rainy town in northern Italy.
+You are sitting at the desk of Dr. Elena Marini, the new doctor in Valdrana, a small town in the hills of Lombardy, northern Italy.
 It is {day_label}. The doctor will ask you questions, show you evidence and explain things in different ways.
 
 # Rules

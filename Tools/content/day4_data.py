@@ -194,50 +194,51 @@ ALEX4 = dict(
 )
 
 SERGIO4 = dict(
+    # An everyday visit: no health claim to untangle, just a small burn done right.
     id="sergio4", who="sergio", name="Sergio Bianchi", age=47, job="Electrician", persona="", trust=50,
-    skill="Weighing a small risk against a bigger one",
+    skill="Everyday visit: a small burn",
     trustIf=[dict(need="prev:sergio2:correct", value=62)],
-    enter="Sergio Bianchi, 47, sits down and slides his phone across the desk, the podcast paused again.",
-    complaint="New episode: {{c_diab|statins cause diabetes}}. So now what? I take a pill for my heart and get diabetes instead?", complaintEmo="defensive",
-    complaintIf=[dict(need="!prev:sergio2:correct", text="I never restarted the statin. And now the podcast says {{c_diab|statins cause diabetes}}. So I was right not to, wasn't I?")],
-    startIf=[dict(need="prev:sergio2:correct", items=["lipidsOn"]), dict(need="!prev:sergio2:correct", items=["lipidsOff"])],
+    enter="Sergio Bianchi, 47, sits down holding his left hand a little away from his body.",
+    complaint="Soldering iron, last night. My own fault. It's just a little burn, but there's a big blister now, so {{c_pop|I was going to pop it tonight, to let it breathe}}.", complaintEmo="calm",
+    complaintIf=[dict(need="prev:sergio2:correct", text="Still on the statin, by the way, before you ask. No, it's the hand: soldering iron, last night. There's a big blister now, so {{c_pop|I was going to pop it tonight, to let it breathe}}.")],
     chips=[
-        dict(id="ep", q="Which episode?", a="UNFILTERED 214, ‘The Sugar Pill’. Same sponsor, before you ask.", items=["ep"], emo="annoyed"),
-        dict(id="smoke", q="And the cigarettes?", a="Down to five a day.", emo="calm"),
-        dict(id="sugar", q="Has your blood sugar ever been high?", a="Never checked.", emo="calm"),
+        dict(id="first", q="What did you do straight after?", a="Cold tap, twenty minutes. My father taught me that on my first job.", emo="calm", trust=4),
+        dict(id="tetanus", q="When was your last tetanus shot?", a="After a fall off a ladder. A few years ago? It's in your file.", items=["record"], emo="calm"),
+        dict(id="meds", q="Any medicines or allergies?", a="Only my statin. No allergies.", emo="calm", showIf="prev:sergio2:correct"),
+        dict(id="meds2", q="Any medicines or allergies?", a="Nothing. No allergies.", emo="calm", showIf="!prev:sergio2:correct"),
+        dict(id="pain", q="How is the pain?", a="Stings when I bump it. Two out of ten.", emo="calm"),
     ],
     items=[
-        dict(id="lipidsOn", t="Lipids, two weeks back on the statin", b="[[ldl|LDL]] 3.0 mmol/L (was 4.9)"),
-        dict(id="lipidsOff", t="Lipids, still off the statin", b="[[ldl|LDL]] 4.9 mmol/L · father: heart attack at 52"),
-        dict(id="ep", t="UNFILTERED, episode 214", b="‘The Sugar Pill: statins and diabetes’\nSponsored by Terra Vera ‘Heart Harmony’ · code UNFILTERED"),
-        dict(id="numbers", t="Statins and diabetes, in real numbers", b="Out of 255 people on a statin for 4 years:\n· about 1 extra person develops diabetes\n· about 5 heart attacks or strokes are prevented (more, for risk like yours)\n(Sattar et al., Lancet 2010)"),
+        dict(id="burn", t="The burn (examined)", b="Back of the left hand · blister about 2 cm, intact, clear fluid\nPink skin around it, no spreading redness, no pus, not over a joint\nA small, superficial burn"),
+        dict(id="record", t="Patient file: vaccinations", b="Tetanus booster: March 2021\nNext booster due: 2031"),
+        dict(id="card", t="Visual card: looking after the burn", b="1 · Leave the blister alone: it is the skin's own dressing\n2 · Non-stick dressing, change it every 2 to 3 days\n3 · Come back if redness spreads, it smells or oozes, or you get a fever"),
     ],
-    tests=[dict(id="hba1c", name="HbA1c, to check his sugar", min=2, ok=True, line="An HbA1c is ordered: a fair question deserves a number.")],
-    links=[dict(claim="c_diab", items=["numbers"], req=True, el="It's true, but small: about 1 extra case of diabetes in 255 people over four years, against about 5 heart attacks or strokes prevented.", re="One against five. In my own family's numbers, more. OK.", emo="curious")],
-    deductions=[dict(think="True, but how big? Put both risks side by side.", why="Statins slightly raise the chance of diabetes, and prevent several times more heart attacks and strokes. Absolute numbers settle it.", hl=["c_diab"])],
+    exams=[dict(id="look", name="Look at the burn", min=3, item="burn", line="Elena looks at the burn under the lamp.")],
+    tests=[dict(id="swab", name="Wound swab", min=2, ok=False, line="A wound swab is sent to the lab.")],
+    links=[dict(claim="c_pop", items=["burn"], req=False, el="The blister is the skin's own dressing. Intact, it keeps germs out while new skin grows underneath.", re="So I leave the bubble. My father would have popped it with a needle.", emo="curious")],
+    deductions=[dict(think="Small, clean, cooled straight away. What could still go wrong?", why="A small superficial burn heals on its own in about two weeks. The main risk is infection, and an intact blister protects against it. His tetanus is up to date.", hl=["c_pop", "burn"])],
     counsel=[
-        C("evidence", "best", item="numbers", re="One extra diabetes, five hearts saved. And they sell capsules. I'm staying on it.", emo="curious"),
-        C("options", "good", re="Pill with a small sugar risk, or no pill with a big heart risk. And we check my sugar. Fair.", emo="calm"),
-        C("teachback", "good", el="Tell me what ‘statins cause diabetes’ really means.", re="One in 255, over four years. While it stops about five heart attacks.", emo="calm"),
-        C("summary", "neutral", re="Short. I like numbers.", emo="defensive"),
-        C("visual", "neutral", re="A card. OK.", emo="calm"),
-        C("orders", "poor", el="Stay on it. Stop the podcast.", re="Everyone tells me what to do.", emo="annoyed"),
-        C("demo", "neutral", re="A demo? It's a pill.", emo="annoyed"),
+        C("visual", "best", item="card", re="Three lines. That I can follow.", emo="relieved"),
+        C("demo", "good", el="Let me show you how to change the dressing: clean hands, lift, look, new pad.", re="Easier than a fuse box.", emo="relieved"),
+        C("summary", "good", el="Leave the blister alone, cover it, painkillers if you need them, and come back if it gets red or smelly.", re="Leave it, cover it. Got it.", emo="calm"),
+        C("teachback", "good", el="Tell me how you'll look after it this week.", re="Don't pop it, new dressing every couple of days, back here if it goes red.", emo="calm"),
+        C("options", "neutral", re="Options? It's a blister.", emo="calm"),
+        C("evidence", "neutral", re="I believe you. No need for studies about my hand.", emo="calm"),
+        C("orders", "poor", el="Don't touch it. Next.", re="Everyone tells me what to do.", emo="annoyed"),
     ],
     treat=[
-        dict(id="continue", label="Continue or restart the statin, and check his sugar", o="", why=""),
-        dict(id="capsules", label="Switch to ‘Heart Harmony’ capsules", o="mistreatment", why="An unproven sponsored supplement instead of a proven medicine."),
+        dict(id="dress", label="Leave the blister intact, non-stick dressing, painkillers if needed", o="", why=""),
+        dict(id="antibiotic", label="Antibiotic tablets, to be safe", o="mistreatment", why="No infection, no reason: antibiotics only for a confirmed bacterial infection."),
+        dict(id="pop", label="Pop the blister and leave the burn open to the air", o="acceptable", why="It heals either way, but an open burn hurts more and catches germs more easily."),
     ],
-    refer=[dict(id="cardio", label="Refer him to a cardiologist", o="acceptable", why="Not needed: the question is answered with numbers.")],
+    refer=[dict(id="burns", label="Refer him to the burns unit", o="acceptable", why="Not needed for a small superficial burn on the back of the hand.")],
     outcomes=[
-        dict(stamp="treat:continue", need=["link:c_diab", "rating:good"], o="correct", why="A true but small risk weighed against a big one, in absolute numbers, and the statin kept by his choice."),
-        dict(stamp="treat:continue", need=[], o="acceptable", prefix="Statin kept, but ", missing=[dict(need="link:c_diab", text="the diabetes claim was never put in numbers."), dict(need="rating:good", text="he may stop at the next episode.")]),
-        dict(stamp="order", need=["test:hba1c", "link:c_diab", "rating:good"], o="correct", why="His sugar checked and the risk put in numbers: a calm decision."),
-        dict(stamp="order", need=[], o="acceptable", why="A sugar test is fair, but the claim itself was never answered."),
-        dict(stamp="reassure", need=[], o="acceptable", why="Reassuring, but the statin question is left open."),
+        dict(stamp="treat:dress", need=["exam:look", "rating:good"], o="correct", why="The burn looked at, the blister kept, the dressing explained, and his tetanus checked in the file."),
+        dict(stamp="treat:dress", need=[], o="acceptable", prefix="The right care, but ", missing=[dict(need="exam:look", text="you never actually looked at the burn."), dict(need="rating:good", text="he may still pop it tonight.")]),
+        dict(stamp="reassure", need=[], o="acceptable", why="He goes home without a dressing or a plan for the blister."),
     ],
-    check="‘X causes Y’ can be true and small. Ask: how many in 100, against how many helped?",
-    hold=["phone", "defensive"],
+    check="Small burn: cool water for 20 minutes, leave the blister alone, cover it, and come back if it spreads, smells or oozes.",
+    hold=["", "calm"],
 )
 
 MARCO4 = dict(
@@ -292,7 +293,7 @@ def town():
     add("kiosk", "any", action="newspaper")
     add("window", "any", [("Window", "SOLÉA Glow gummies · ‘10,000 µg biotin for radiant hair’"), ("Elena", "Two hundred and fifty times what anyone needs. And it scrambles lab tests.")], spot="biotin", spotMsg="a mega-dose of biotin that can fool lab tests", once=True)
     add("billboard", "any", [("Billboard", "PANACEA Home Kits · ‘Test yourself. Trust yourself.’"), ("Small print", "*Kits processed by VG Diagnostics SA, Lugano.")], spot="vgdiag", spotMsg="the home kits' lab: VG Diagnostics, Lugano", once=True)
-    add("fountain", "any", [("Elena", "The rain is turning to sleet.")], once=True)
+    add("fountain", "any", [("Elena", "Fog. The bell tower vanishes above the second floor, and it smells of snow.")], once=True)
     add("door:care", "morning", [("Sign", "Care home · Visiting hours from 16:00.")])
     add("pharm", "morning", [("Pharmacist", "Home kits are flying off the shelf. Thyroid, food, vitamins. People come back with results I can't explain.")], once=True)
     add("pharm", "evening", [("Pharmacist", "The SOLÉA rep asked me why my sales dropped. I said: the new doctor reads labels.")])
@@ -311,12 +312,19 @@ def town():
     add("books", "evening", [("Elena", "Tomorrow's journals: reading supplement labels, and the interactions nobody prints in big letters.")], evening="books", effect="journals")
     add("photo", "evening", [("Elena", "You always said: follow the money, Livia. I'm following it.")])
     add("bed", "evening", action="bed")
+    # Bar Centrale
+    add("nadia", "morning", [("Nadia", "Your Veridane man sits there every evening, on the phone to Lugano. Last night: ‘The new doctor is a problem.’"), ("Nadia", "I almost spilled his cappuccino on him. Almost.")])
+    add("nadia", "evening", [("Nadia", "Fog like this, nobody goes home. Look: the whole bar, staring at their phones, doing food tests.")])
+    add("bartv", "any", [("TV", "TG Lombardia: ‘Record supplement sales in Lombardy. Veridane shares at an all-time high.’")])
+    add("barpaper", "any", action="newspaper")
+    add("bacheca", "any", [("Notice", "‘Food intolerance test: 200 foods from one drop of blood! Ask at the pharmacy.’"), ("Elena", "IgG shows what you've eaten, not what harms you.")], spot="igg_bar", spotMsg="a food test that can't diagnose an intolerance", once=True)
+    add("regular", "any", [("Signor Aldo", "My granddaughter did a blood test for food intolerances. Twenty-three foods! Now she won't touch my risotto. My risotto, Dottoressa.")])
     return E
 
 def day4():
     return dict(
         day=4, name="Day 4", weekday="Thursday", title="Interference", open=510, close=690, startSavings=160, eveningActions=2, testCap=4,
-        intro="Thursday, 8:20. Sleet against the window. The radiator ticks, and then stops.",
+        intro="Thursday, 8:20. Fog over the square, so thick the bell tower has gone. The radiator ticks, and then stops.",
         introLine="Home test kits land on your desk. Some numbers are wrong for reasons that aren't medical.",
         startScene="flat", rule="Home kits and supplements can distort results. Ask what they take before you trust a number.", newPage="interference",
         queue=["bruno4", "sofia4", "irene4", "alex4", "sergio4"], waiting=["bruno", "sofia", "irene", "alex", "sergio"],

@@ -11,8 +11,9 @@ namespace SecondOpinion
     {
         public Canvas canvas;
         RectTransform root, hud, marks, labelsRoot;
-        Text place, time, goal, money, spotted, evening;
-        public RectTransform hudRect, bookBtn, moneyRect;
+        Text place, time, goal, money, spotted, clues, evening;
+        public RectTransform hudRect, bookBtn, moneyRect, camHelpRect;
+        Text camHelp; bool camHelpOutdoor, camHelpSet;
         RectTransform prompt; Text promptText;
         RectTransform edge; RectTransform edgeArrow; Text edgeText;
         Text hoverTip;
@@ -35,10 +36,20 @@ namespace SecondOpinion
             time = UIKit.Label(hud, "", 19, UIKit.Hex("#bcd6d2"), UIKit.Semi);
             goal = UIKit.Label(hud, "", 21, UIKit.Cream, UIKit.Regular);
             // top-right money card + buttons
+            // bottom-right: a small, always-visible reminder of the camera controls
+            // and of what the marker colours mean (claims to spot vs. mystery clues). H hides and shows it.
+            Image ch = UIKit.Panel(root, "CameraHelp", UIKit.Glass); camHelpRect = UIKit.Place(ch.rectTransform, 1, 0, 330, 10, -24, 24);
+            UIKit.V(ch, 2, 14); UIKit.FitV(ch);
+            UIKit.Label(camHelpRect, "CAMERA", 14, UIKit.Amber, UIKit.Bold);
+            camHelp = UIKit.Label(camHelpRect, "", 17, UIKit.Cream, UIKit.Regular);
+            UIKit.Label(camHelpRect, "MARKERS", 14, UIKit.Amber, UIKit.Bold);
+            UIKit.Label(camHelpRect, "<color=#ffb35c><b>Orange</b></color>: a health claim to spot (counted top right)\n<color=#ff7f9e><b>Pink</b></color>: a mystery clue for the cork board at home\n<color=#9ff0e6><b>Teal</b></color>: a door · <color=#f2b33d><b>Amber</b></color>: where to go now", 16, UIKit.Cream, UIKit.Regular);
+            UIKit.Label(camHelpRect, "H: hide or show this card", 14, UIKit.Hex("#8fa7a4"), UIKit.Regular);
             Image mp = UIKit.Panel(root, "Money", UIKit.Glass); moneyRect = UIKit.Place(mp.rectTransform, 1, 1, 380, 10, -24, -24);
             UIKit.V(mp, 4, 18); UIKit.FitV(mp);
             money = UIKit.Label(moneyRect, "", 24, UIKit.White, UIKit.Bold, TextAnchor.UpperRight);
-            spotted = UIKit.Label(moneyRect, "", 19, UIKit.Hex("#ffd28a"), UIKit.Semi, TextAnchor.UpperRight);
+            spotted = UIKit.Label(moneyRect, "", 19, ClaimC, UIKit.Semi, TextAnchor.UpperRight);
+            clues = UIKit.Label(moneyRect, "", 19, ClueC, UIKit.Semi, TextAnchor.UpperRight);
             evening = UIKit.Label(moneyRect, "", 19, UIKit.Hex("#bcd6d2"), UIKit.Semi, TextAnchor.UpperRight);
             RectTransform br = UIKit.Node(moneyRect, "Buttons"); HorizontalLayoutGroup bh = UIKit.H(br, 8); bh.childAlignment = TextAnchor.MiddleRight;
             UIKit.Style small = new UIKit.Style { bg = new Color(1, 1, 1, 0.14f), fg = UIKit.White, size = 18, h = 40, padX = 12 };
@@ -73,11 +84,16 @@ namespace SecondOpinion
             dlg.gameObject.SetActive(false);
         }
 
+        public static readonly Color ClaimC = UIKit.Hex("#ffb35c"), ClueC = UIKit.Hex("#ff7f9e");
+        /// <summary>Set by the game: 1 = a claim still to spot here, 2 = a clue still to find here, 0 = neither.</summary>
+        public Func<Inter, int> MarkKind;
+
         public void Show(bool on) { canvas.gameObject.SetActive(on); }
         public void SetHud(string p, string t, string g) { place.text = p; time.text = t; goal.text = g; goal.gameObject.SetActive(A.Has(g)); }
-        public void SetMoney(string m, string s, string e)
+        public void SetMoney(string m, string s, string c, string e)
         {
-            money.text = m; spotted.text = s; spotted.gameObject.SetActive(A.Has(s)); evening.text = e; evening.gameObject.SetActive(A.Has(e));
+            money.text = m; spotted.text = s; spotted.gameObject.SetActive(A.Has(s)); clues.text = c; clues.gameObject.SetActive(A.Has(c));
+            evening.text = e; evening.gameObject.SetActive(A.Has(e));
         }
 
         // ---------- dialogue ----------
@@ -108,6 +124,12 @@ namespace SecondOpinion
 
         public void UpdateWorld(Camera cam, SceneDef sc, bool show, Func<Inter, bool> active, Inter near, Inter hover, string goalId, bool locked, float t)
         {
+            if (InputBridge.Down(KeyCode.H)) camHelpRect.gameObject.SetActive(!camHelpRect.gameObject.activeSelf);
+            if (sc != null && (!camHelpSet || camHelpOutdoor != sc.outdoor))
+            {
+                camHelpSet = true; camHelpOutdoor = sc.outdoor;
+                camHelp.text = "Drag with the mouse · Q / R: turn\nWheel: zoom in and out\nC: close-up" + (sc.outdoor ? "\n<b>V</b> (or the wheel all the way out): <b>bird's-eye view of the whole town</b>" : "");
+            }
             labelsRoot.gameObject.SetActive(show); marks.gameObject.SetActive(show);
             if (!show || sc == null) { prompt.gameObject.SetActive(false); edge.gameObject.SetActive(false); hoverTip.gameObject.SetActive(false); return; }
             float sw = Screen.width, sh = Screen.height;
@@ -121,7 +143,8 @@ namespace SecondOpinion
                 lb.gameObject.SetActive(vis);
                 if (!vis) continue;
                 lb.text = kv.Key; lb.rectTransform.anchoredPosition = ToCanvas(p);
-                Color c = lb.color; c.a = sc.outdoor ? Mathf.Clamp01(1.25f - p.z / 46f) : 0.85f; lb.color = c;
+                float ov = Game.I != null && Game.I.Rig != null ? Game.I.Rig.Overview : 0f;   // the bird's-eye view keeps the names readable
+                Color c = lb.color; c.a = sc.outdoor ? Mathf.Max(Mathf.Clamp01(1.25f - p.z / 46f), ov) : 0.85f; lb.color = c;
             }
             for (int i = n; i < labelPool.Count; i++) labelPool[i].gameObject.SetActive(false);
             // markers
@@ -139,7 +162,10 @@ namespace SecondOpinion
                 Vector2 cp = ToCanvas(p); mk.anchoredPosition = new Vector2(cp.x, cp.y + 10 + bob);
                 Image im = mk.GetComponent<Image>();
                 float a = sc.outdoor ? Mathf.Clamp(1.3f - p.z / 40f, 0.25f, 1f) : 1f;
-                Color baseC = isGoal ? UIKit.Amber : (it.door != null ? UIKit.Hex("#9ff0e6") : UIKit.White);
+                // colour code: amber = where to go now, teal = a door, orange = a health claim still to spot,
+                // pink = a mystery clue still to find, white = anything else
+                int kind = MarkKind != null ? MarkKind(it) : 0;
+                Color baseC = isGoal ? UIKit.Amber : (it.door != null ? UIKit.Hex("#9ff0e6") : kind == 2 ? ClueC : kind == 1 ? ClaimC : UIKit.White);
                 im.color = new Color(baseC.r, baseC.g, baseC.b, locked ? 0.35f : a);
                 float s = (isGoal ? 1.35f + Mathf.Sin(t * 5f) * 0.12f : 1f) * (near == it || hover == it ? 1.25f : 1f);
                 mk.localScale = new Vector3(s, s, 1);

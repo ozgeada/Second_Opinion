@@ -76,7 +76,12 @@ namespace SecondOpinion
         {
             switch (art)
             {
-                case "clinica": case "farmacia": tw = 512; th = 112; return;
+                case "clinica": case "farmacia": case "ambulatorio": tw = 512; th = 112; return;
+                case "municipio": tw = 860; th = 100; return;
+                case "bar": tw = 480; th = 100; return;
+                case "townsign": tw = 460; th = 190; return;
+                case "via": tw = 260; th = 80; return;
+                case "consult": tw = 360; th = 88; return;
                 case "lavoce": tw = 256; th = 64; return;
                 case "news": tw = 256; th = 320; return;
                 case "panacea": tw = 512; th = 336; return;
@@ -92,6 +97,10 @@ namespace SecondOpinion
                 case "calendar": tw = 128; th = 160; return;
                 case "leaflet": tw = 128; th = 192; return;
                 case "tv": tw = 160; th = 96; return;
+                case "bartv": tw = 256; th = 150; return;
+                case "healthday": tw = 384; th = 128; return;
+                case "bacheca": tw = 320; th = 192; return;
+                case "barmenu": tw = 192; th = 240; return;
                 case "recipe": tw = 128; th = 96; return;
                 case "diploma": tw = 160; th = 120; return;
                 case "landscape": tw = 192; th = 128; return;
@@ -138,6 +147,23 @@ namespace SecondOpinion
                 case "clinica":
                     f.Rect(0, 0, tw, th, "#1d6d68"); f.Rect(0, th - 8, tw, 8, "#16524e"); f.Rect(46, 28, 20, 56, "#ffffff"); f.Rect(28, 46, 56, 20, "#ffffff");
                     f.T("CLINICA", tw / 2 + 40, th / 2, 66, "#f1fbf8"); break;
+                case "ambulatorio":
+                    f.Rect(0, 0, tw, th, "#1d6d68"); f.Rect(0, th - 8, tw, 8, "#16524e"); f.Rect(40, 30, 18, 52, "#ffffff"); f.Rect(23, 47, 52, 18, "#ffffff");
+                    f.T("AMBULATORIO", tw / 2 + 40, th / 2, 54, "#f1fbf8"); break;
+                case "municipio":
+                    f.Rect(0, 0, tw, th, "#d9cfbf"); f.Rect(6, 6, tw - 12, 4, "#8a7a62"); f.Rect(6, th - 10, tw - 12, 4, "#8a7a62");
+                    f.T("MUNICIPIO  DI  VALDRANA", tw / 2, th / 2 + 2, 52, "#3a3226", 0, serif); break;
+                case "bar":
+                    f.Rect(0, 0, tw, th, "#24382d"); f.Rect(8, 8, tw - 16, 3, "#d9b56a"); f.Rect(8, th - 11, tw - 16, 3, "#d9b56a");
+                    f.T("BAR  CENTRALE", tw / 2, th / 2 + 2, 50, "#f3e3b5", 0, serif); break;
+                case "townsign":
+                    f.Rect(0, 0, tw, th, "#f7f7f2"); f.Rect(10, 10, tw - 20, 6, "#1b1b1b"); f.Rect(10, th - 16, tw - 20, 6, "#1b1b1b"); f.Rect(10, 10, 6, th - 20, "#1b1b1b"); f.Rect(tw - 16, 10, 6, th - 20, "#1b1b1b");
+                    f.T("VALDRANA", tw / 2, 82, 80, "#1b1b1b", 0, serif); f.T("Comune · Provincia di Lecco", tw / 2, 146, 22, "#3a3a3a", 0, sans); break;
+                case "via":
+                    f.Rect(0, 0, tw, th, "#f2efe8"); f.Rect(5, 5, tw - 10, th - 10, "#9a9286"); f.Rect(9, 9, tw - 18, th - 18, "#f2efe8");
+                    f.T("Via del Duomo", tw / 2, th / 2 + 2, 30, "#2a2a2a", 0, serif); break;
+                case "consult":
+                    f.Rect(0, 0, tw, th, "#2a7f7a"); f.T("Studio medico", tw / 2, th / 2 + 2, 40, "#ffffff", 0, sans); break;
                 case "farmacia":
                     f.Rect(0, 0, tw, th, "#1e6b46"); f.Rect(8, 8, tw - 16, 4, "#e8f5ec"); f.Rect(8, th - 12, tw - 16, 4, "#e8f5ec"); f.Rect(8, 8, 4, th - 16, "#e8f5ec"); f.Rect(tw - 12, 8, 4, th - 16, "#e8f5ec");
                     f.T("FARMACIA", tw / 2, th / 2 + 2, 64, "#f4fbf6"); break;
@@ -208,6 +234,25 @@ namespace SecondOpinion
                     break;
                 case "tv":
                     f.Grad(0, 0, tw, th, "#1b2e4a", "#0b1422"); break;
+                case "bartv":
+                    f.Grad(0, 0, tw, th, "#24466e", "#0f1d33"); f.Rect(0, 0, tw, 26, "#b8322a"); f.T("TG LOMBARDIA", 12, 13, 15, "#ffffff", -1, sans);
+                    f.Disc(92, 66, 17, "#e2b48f"); f.Rect(66, 84, 52, 44, "#2d3a4f"); f.Rect(150, 40, 86, 60, "#3c6fa8"); f.T("LIVE", 193, 70, 16, "#ffffff", 0, sans);
+                    f.Rect(0, th - 24, tw, 24, "#e3a33a"); f.T("PANACEA PILOT · VALDRANA", 10, th - 12, 13, "#1d1d1d", -1, sans); break;
+                case "healthday":
+                    f.Grad(0, 0, tw, th, "#1f4fbf", "#4a8ae6"); f.T("PANACEA HEALTH DAY", tw / 2, 44, 34, "#ffffff", 0, serif);
+                    f.T("Free checks · your heart age in 2 minutes*", tw / 2, 84, 18, "#dbe8ff", 0, sans); f.T("*with a Panacea account · a Veridane initiative", tw / 2, 110, 12, "#b8cdf5", 0, sans); break;
+                case "bacheca":
+                    f.Rect(0, 0, tw, th, "#6b4a30"); f.Rect(8, 8, tw - 16, th - 16, "#b98b5a");
+                    f.Rect(18, 18, 128, 92, "#f6f3ea"); f.Rect(18, 18, 128, 22, "#1f4fbf"); f.T("PANACEA HEALTH DAY", 82, 29, 11, "#ffffff", 0, sans);
+                    f.T("Sunday · the square", 82, 56, 12, "#1d2a3a", 0, sans); f.T("Free checks for all!", 82, 78, 12, "#1d2a3a", 0, sans); f.Disc(82, 20, 4, "#c0392b", 8);
+                    f.Rect(162, 22, 128, 70, "#f4d86a"); f.T("Coro parrocchiale", 226, 44, 12, "#3a2e12", 0, serif); f.T("Thursday 20:30", 226, 66, 12, "#3a2e12", 0, sans); f.Disc(226, 24, 4, "#2a7f7a", 8);
+                    f.Rect(40, 122, 110, 54, "#f2c4d0"); f.T("Lost: grey cat", 95, 140, 12, "#4a2030", 0, sans); f.T("'Pepe' · ask Nadia", 95, 160, 11, "#4a2030", 0, sans); f.Disc(95, 124, 4, "#1f4fbf", 8);
+                    f.Rect(170, 108, 122, 66, "#cfe6c8"); f.T("Tombola", 231, 128, 13, "#1f3a1f", 0, serif); f.T("Saturday · Sala civica", 231, 150, 11, "#1f3a1f", 0, sans); f.Disc(231, 110, 4, "#e3a33a", 8); break;
+                case "barmenu":
+                    f.Rect(0, 0, tw, th, "#5a3f2a"); f.Rect(8, 8, tw - 16, th - 16, "#26302b");
+                    f.T("Listino", tw / 2, 34, 26, "#f2ead8", 0, serif); f.Rect(30, 54, tw - 60, 2, "#cfc6b0");
+                    f.T("Caffè ........ 1,00", 22, 82, 17, "#f2ead8", -1, sans); f.T("Cappuccino .. 1,50", 22, 112, 17, "#f2ead8", -1, sans);
+                    f.T("Cornetto ..... 1,20", 22, 142, 17, "#f2ead8", -1, sans); f.T("Spremuta ..... 3,00", 22, 172, 17, "#f2ead8", -1, sans); f.T("Focaccia ..... 2,50", 22, 202, 17, "#f2ead8", -1, sans); break;
                 case "recipe":
                     f.Rect(0, 0, tw, th, "#fbf4e2"); f.T("Risotto", 14, 22, 20, "#6b3a2a", -1, serif); f.Lines(14, 44, 96, 4, 11, "#a08a70", 2); break;
                 case "diploma":

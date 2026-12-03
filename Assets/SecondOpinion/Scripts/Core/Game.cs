@@ -62,13 +62,14 @@ namespace SecondOpinion
             UIKit.EnsureEventSystem();
             Data = new DataStore();
             UI = new Overlay();
-            TownUI = new TownUI(); TownUI.onSpeak = who => Ctl.Speak(who); TownUI.Show(false);
+            TownUI = new TownUI(); TownUI.onSpeak = who => Ctl.Speak(who); TownUI.Show(false); TownUI.MarkKind = MarkKind;
             Desk = new Desk(); Desk.Build();
             if (!Data.Load()) { ShowError(Data.error); return; }
-            Ctl.Enter("square", new Vector2Int(9, 6), new SceneOpts { night = false, day = 1 });
+            Weather.Now = "sun";
+            Ctl.Enter("square", Scenes.SquareSpawn, new SceneOpts { night = false, day = 0 });
             Rig.SetMode(CamMode.Title); Rig.Snap();
             Ctl.locked = true;
-            Synth.Music("square"); Synth.Rain(0.3f, false);
+            Synth.Music("square"); Synth.Rain(0f, false);
             Title();
         }
 
@@ -76,7 +77,7 @@ namespace SecondOpinion
         {
             RectTransform b = UI.Modal("The game data could not be loaded", 900, true);
             UIKit.Label(b, msg ?? "Unknown error.", 21, UIKit.Ink, UIKit.Regular);
-            UIKit.Label(b, "Check that Assets/StreamingAssets/Data contains common.json and day0.json to day5.json.", 20, UIKit.Ink2, UIKit.Regular);
+            UIKit.Label(b, "Check that Assets/StreamingAssets/Data contains common.json and day0.json to day7.json.", 20, UIKit.Ink2, UIKit.Regular);
         }
 
         // ---------- helpers used by other systems ----------
@@ -119,9 +120,14 @@ namespace SecondOpinion
             RectTransform s = UI.Sheet(); UI.SheetTransparent(true); UI.SheetPadding(120);
             RectTransform card = UI.Card(s, new Color(0.08f, 0.12f, 0.15f, 0.84f), 40);
             UIKit.LE(card, 760);
-            UIKit.Label(card, "VALDRANA · NOVEMBER", 18, UIKit.Amber, UIKit.Bold);
-            UIKit.Label(card, "Second Opinion", 76, UIKit.White, UIKit.Bold);
-            UIKit.Label(card, "A cozy clinic game about health claims, trust and the small print. You are Dr. Elena Marini, the new doctor in a rainy Italian town.", 23, UIKit.Hex("#d7e4e1"), UIKit.Regular);
+            // course badges: the course, the academic year and the group, in solid pills so they read at a glance
+            RectTransform badgeRow = UI.Row(card, 10);
+            Pill(badgeRow, "E-HEALTH METHODS AND APPLICATIONS", new Color(0.13f, 0.47f, 0.45f, 0.95f), UIKit.White, 19);
+            Pill(badgeRow, "A.Y. 2026/2027", new Color(0.96f, 0.93f, 0.86f, 0.97f), UIKit.Hex("#1f2f33"), 22);
+            Pill(badgeRow, "GROUP 12", UIKit.Amber, UIKit.Hex("#1f1a12"), 22);
+            UIKit.Label(card, "VALDRANA · LOMBARDY · NOVEMBER", 18, UIKit.Amber, UIKit.Bold);
+            UIKit.Label(card, "Pronto, Dottoressa?", 80, UIKit.White, UIKit.Bold);
+            UIKit.Label(card, "A cozy week as the new doctor of a little Italian town, where the trickiest thing to cure is a convincing wrong claim.", 24, UIKit.Hex("#d7e4e1"), UIKit.Regular);
             RectTransform col = UIKit.Node(card, "Buttons"); VerticalLayoutGroup v = UIKit.V(col, 10); v.childForceExpandWidth = false;
             UIKit.Btn(col, "New game (with the Day 0 handover)", () => NewGame(true), UIKit.Big, 520);
             UIKit.Btn(col, "New game, skip the tutorial", () => NewGame(false), new UIKit.Style { bg = UIKit.Hex("#3d6f6b"), fg = UIKit.White, size = 22, h = 54, padX = 24 }, 520);
@@ -130,13 +136,25 @@ namespace SecondOpinion
                 GameState sv = SaveSystem.Load();
                 if (sv != null && Data.Day(sv.day) != null) UIKit.Btn(col, "Continue: Day " + sv.day, () => { State = sv; StartDay(sv.day, false); }, new UIKit.Style { bg = UIKit.Hex("#3d6f6b"), fg = UIKit.White, size = 22, h = 54, padX = 24 }, 520);
             }
-            RectTransform row = UI.Row(col, 10);
-            UIKit.Label(row, "Play a day:", 20, UIKit.Hex("#bcd6d2"), UIKit.Semi).horizontalOverflow = HorizontalWrapMode.Overflow;
-            for (int d = 0; d <= DataStore.LastDay; d++) { int dd = d; if (Data.Day(d) != null) UIKit.Btn(row, "Day " + d, () => QuickDay(dd), new UIKit.Style { bg = new Color(1, 1, 1, 0.14f), fg = UIKit.White, size = 20, h = 46, padX = 16 }); }
+            UIKit.Label(col, "Play a day:", 20, UIKit.Hex("#bcd6d2"), UIKit.Semi).horizontalOverflow = HorizontalWrapMode.Overflow;
+            RectTransform row = UI.Row(col, 8);
+            for (int d = 0; d <= DataStore.LastDay; d++)
+            {
+                int dd = d; if (Data.Day(d) == null) continue;
+                bool open = Progress.CanPlay(d);
+                Button db = UIKit.Btn(row, "Day " + d, () => QuickDay(dd), new UIKit.Style { bg = new Color(1, 1, 1, open ? 0.14f : 0.05f), fg = open ? UIKit.White : UIKit.Hex("#6c8380"), size = 19, h = 44, padX = 12 });
+                db.interactable = open;
+            }
+            UIKit.Label(col, Progress.DevUnlock ? "Test mode: every day is open (Ctrl+Shift+U to lock again)." : "Dimmed days are locked: a day opens once you have finished the day before it.", 17, UIKit.Hex("#8fa7a4"), UIKit.Regular);
             RectTransform row2 = UI.Row(col, 10);
             Button snd = null; snd = UIKit.Btn(row2, "Sound: " + (Synth.On ? "on" : "off"), () => { bool on = Synth.Toggle(); UIKit.SetBtnLabel(snd, "Sound: " + (on ? "on" : "off")); }, new UIKit.Style { bg = new Color(1, 1, 1, 0.14f), fg = UIKit.White, size = 20, h = 46, padX = 16 });
             UIKit.Btn(row2, "Quit", Quit, new UIKit.Style { bg = new Color(1, 1, 1, 0.14f), fg = UIKit.White, size = 20, h = 46, padX = 16 });
-            UIKit.Label(card, "Group project · E-Health Methods and Applications · Politecnico di Milano. Medical content is simplified for a game.", 16, UIKit.Hex("#8fa7a4"), UIKit.Regular);
+            UIKit.Label(card, "Politecnico di Milano · E-Health Methods and Applications (054301) · A.Y. 2026/2027 · Group 12. Medical content is simplified for a game.", 16, UIKit.Hex("#8fa7a4"), UIKit.Regular);
+        }
+        static void Pill(Transform row, string text, Color bg, Color fg, int size)
+        {
+            Image p = UIKit.Panel(row, "Pill", bg); HorizontalLayoutGroup g = UIKit.H(p, 0, 0); g.padding = new RectOffset(18, 18, 9, 9);
+            Text t = UIKit.Label(p.transform, text, size, fg, UIKit.Bold); t.horizontalOverflow = HorizontalWrapMode.Overflow;
         }
         void Quit()
         {
@@ -149,14 +167,15 @@ namespace SecondOpinion
 
         void NewGame(bool tutorial)
         {
-            State = new GameState();
+            State = new GameState(); State.firstDay = tutorial ? 0 : 1;
             DayData d0 = Data.Day(tutorial ? 0 : 1);
             State.savings = d0 != null ? d0.startSavings : 50;
             Intake(() => StartDay(tutorial ? 0 : 1, true));
         }
         void QuickDay(int d)
         {
-            State = new GameState(); DayData dd = Data.Day(d); State.savings = dd != null ? dd.startSavings : 80;
+            if (!Progress.CanPlay(d)) { UI.Flash("Finish Day " + (d - 1) + " first."); return; }
+            State = new GameState(); State.firstDay = d; DayData dd = Data.Day(d); State.savings = dd != null ? dd.startSavings : 80;
             StartDay(d, true);
         }
 
@@ -202,6 +221,7 @@ namespace SecondOpinion
             Run.journals = State.journalsNext;
             State.restedNext = false; State.journalsNext = false; State.moodNext = false;
             State.day = d;
+            Weather.Now = Weather.For(d);
             if (fresh && State.history.Count == 0) State.savings = data.startSavings;
             Ctl.used.Clear();
             phase = "intro";
@@ -210,6 +230,8 @@ namespace SecondOpinion
             UIKit.Label(b, data.intro, 24, UIKit.Ink, UIKit.Regular);
             if (A.Has(data.introLine)) UIKit.Label(b, data.introLine, 22, UIKit.Ink2, UIKit.Regular);
             if (A.Has(data.rule)) { RectTransform c = UI.Card(b, UIKit.Hex("#eef6f4")); UI.Kicker(c, "Today’s rule"); UIKit.Label(c, data.rule, 22, UIKit.Ink, UIKit.Semi); }
+            int newSpots = Data.NewSpots(d, Mathf.Min(State.firstDay, d));
+            if (newSpots > 0) { RectTransform sc = UI.Card(b, UIKit.Hex("#fff3dc")); UI.Kicker(sc, "Claims in town", UIKit.Claim); UIKit.Label(sc, newSpots + " new health claim" + (newSpots > 1 ? "s are" : " is") + " hiding in Valdrana today: on signs, windows, labels, and in the gossip at Bar Centrale. Spot them on your way.", 21, UIKit.Ink, UIKit.Regular); }
             UI.Pair(b, "Savings", UIKit.Money(State.savings), 22, UIKit.Semi);
             UI.Pair(b, "Focus today", Run.focus + (Run.focus > 3 ? " (rested)" : cold ? " (cold flat: −1)" : ""), 22, UIKit.Semi);
             UI.ModalButton("Begin", () =>
@@ -227,14 +249,14 @@ namespace SecondOpinion
         SceneOpts Opts(string name)
         {
             bool night = phase == "evening" || phase == "end";
-            SceneOpts o = new SceneOpts { night = night, day = Run != null ? Run.data.day : 1 };
+            SceneOpts o = new SceneOpts { night = night, day = Run != null ? Run.data.day : 1, weather = Weather.Now };
             foreach (string u in State.upgrades) o.upgrades.Add(u);
             if (name == "clinic" && Run != null && !night && !Run.shiftOver)
             {
                 string[] q = A.Of(Run.data.queue);
                 for (int i = Run.queue; i < q.Length; i++)
                 {
-                    CaseData c = Data.Case(Run.data, q[i]); if (c == null) continue;
+                    CaseData c = Data.Case(Run.data, q[i]); if (c == null || c.late) continue;   // a late patient is not in the waiting room yet
                     string[] h = A.Of(c.hold);
                     string hold = h.Length > 0 ? h[0] : "", emo = h.Length > 1 && A.Has(h[1]) ? h[1] : "calm";
                     o.waiting.Add(new ActorDef { look = c.who, seatK = i, hold = hold == "temple" ? "" : hold, temple = hold == "temple", emo = emo, holdSet = true });
@@ -252,13 +274,13 @@ namespace SecondOpinion
                 Rig.SetMode(CamMode.Town); Rig.Snap();
                 TownUI.Show(phase == "town" || phase == "evening");
                 bool outd = name == "square", eve = phase == "evening";
-                Synth.Rain(outd ? 0.32f : 0.07f, !outd);
+                Synth.Rain(Weather.Rain ? (outd ? 0.32f : 0.07f) : 0f, !outd);
                 string mus;
-                if (eve) mus = name == "care" ? "care" : name == "pharmacy" ? "pharmacy" : "evening";
-                else mus = name == "flat" ? "flat" : name == "square" ? "square" : name == "pharmacy" ? "pharmacy" : name == "care" ? "care" : "none";
+                if (eve) mus = name == "care" ? "care" : name == "pharmacy" ? "pharmacy" : name == "bar" ? "flat" : "evening";
+                else mus = name == "flat" || name == "bar" ? "flat" : name == "square" ? "square" : name == "pharmacy" ? "pharmacy" : name == "care" ? "care" : "none";
                 Synth.Music(mus);
                 if (outd && phase == "town" && Run != null && Run.firstSquare) { Run.firstSquare = false; RunAfter(0.4f, () => Synth.Sfx("bell")); }
-                if (outd && eve && UnityEngine.Random.value < 0.5f) RunAfter(2.5f, () => Synth.Sfx("thunder"));
+                if (outd && eve && Weather.Rain && UnityEngine.Random.value < 0.5f) RunAfter(2.5f, () => Synth.Sfx("thunder"));
                 if (name == "clinic" && phase == "town" && Run != null && Run.firstClinic) { Run.firstClinic = false; Guide("G2"); }
                 RefreshHud();
                 Tut.Fire("scene:" + name);
@@ -300,6 +322,8 @@ namespace SecondOpinion
                 foreach (CaseData c in A.Of(Run.data.cases)) if (c.who == look) line = UIKit.Plain(c.enter);
                 Say("Waiting room", line); return;
             }
+            if (id == "fibo" && Ctl.view != null) Ctl.view.CatPet();
+            if (id == "espresso") { Espresso(); return; }
             TownEntry e = Entry(id);
             if (e == null) { Say("Elena", Fallback(id), () => Tut.Fire("used:" + id)); return; }
             if (A.Has(e.action))
@@ -307,10 +331,23 @@ namespace SecondOpinion
                 switch (e.action)
                 {
                     case "newspaper": Newspaper(); Tut.Fire("used:" + id); return;
+                    case "barpaper": Newspaper(); return;
                     case "chair": Tut.Fire("used:chair"); Guide("G3"); Desk.StartShift(); return;
                     case "laptop": Evening(e, () => Laptop(e)); return;
                     case "board": Board(); return;
                     case "bed": Bed(); return;
+                    case "cutscene":
+                        {
+                            CutsceneData cs = FindCut(e.effect);
+                            if (cs == null || State.Flag("seen:" + cs.id)) break;   // seen already: fall through to the lines
+                            TownUI.Show(false);
+                            Cutscene(cs, () =>
+                            {
+                                State.SetFlag("seen:" + cs.id); TownUI.Show(true); Synth.Music(phase == "evening" ? "evening" : "flat");
+                                Say(e.lines, () => { if (A.Has(e.clue)) FoundClue(e.clue, e.clueMsg); Tut.Fire("used:" + id); RefreshHud(); });
+                            });
+                            return;
+                        }
                 }
             }
             if (A.Has(e.evening))
@@ -320,14 +357,56 @@ namespace SecondOpinion
             }
             Line[] lines = e.lines;
             foreach (CondLines alt in A.Of(e.alt)) if (Rules.Token(alt.need, null, State)) { lines = alt.lines; break; }
+            Line[] chat = WeatherChat(id);
+            if (chat != null) { List<Line> all = new List<Line>(chat); all.AddRange(A.Of(lines)); lines = all.ToArray(); }
             if (A.Has(e.sfx)) Synth.Sfx(e.sfx);
             Say(lines, () =>
             {
                 if (e.once) Ctl.used.Add(id);
-                if (A.Has(e.clue) && !State.Clue(e.clue)) { State.AddClue(e.clue); UI.Flash(A.Has(e.clueMsg) ? e.clueMsg : "Clue found."); Synth.Sfx("chime"); }
+                if (A.Has(e.clue) && !State.Clue(e.clue)) FoundClue(e.clue, e.clueMsg);
                 if (A.Has(e.spot)) Spot(e.spot, e.spotMsg);
                 if (A.Has(e.evening)) UseAction(e.evening, e.effect);
                 Tut.Fire("used:" + id);
+                RefreshHud();
+            });
+        }
+
+        /// <summary>Now and then (not every day) someone in town talks about the weather first.</summary>
+        Line[] WeatherChat(string id)
+        {
+            if (Run == null || Run.weatherChat) return null;
+            int d = Run.data.day; string who = null, text = null;
+            if (d == 1 && id == "bruna") { who = "Signora Bruna"; text = "Madonna, che pioggia! My knees told me on Saturday. Mind the steps by the fountain, Dottoressa, they're slippery."; }
+            else if (d == 3 && id == "nonna") { who = "Nonna"; text = "Did you see the sun today, cara? The nurse wheeled us all out onto the terrace. Twenty minutes, like lizards on a wall."; }
+            else if (d == 4 && id == "pharm") { who = "Pharmacist"; text = "Fog like this and the whole valley disappears. People stay home and order things online instead. Then they come here to ask what they ordered."; }
+            else if (d == 5 && id == "bruna") { who = "Signora Bruna"; text = "Snow! The first of the year. The church steps are like glass, so I put salt on ours for you."; }
+            else if (d == 6 && id == "nadia") { who = "Nadia"; text = "Sun on the snow! Sit outside if you're brave, Dottoressa. Signor Aldo did. For four minutes."; }
+            else if (d == 7 && id == "pharm") { who = "Pharmacist"; text = "Snow on a Sunday, and still they queue at the tents. In the cold, for a free tote bag."; }
+            if (who == null) return null;
+            Run.weatherChat = true;
+            return new[] { new Line { who = who, text = text } };
+        }
+
+        CutsceneData FindCut(string id)
+        {
+            if (Run == null || !A.Has(id)) return null;
+            foreach (CutsceneData c in A.Of(Run.data.cutscenes)) if (c.id == id) return c;
+            return null;
+        }
+
+        /// <summary>An espresso at Bar Centrale: €1, and in the morning +1 Focus for today's shift. Once a day.</summary>
+        void Espresso()
+        {
+            if (Run.used.Contains("espresso")) { Say("Nadia", "Another one? Your hands will shake at the desk, Dottoressa. A glass of water, on the house."); return; }
+            Run.used.Add("espresso"); State.savings -= 1; Synth.Sfx("coin");
+            bool focus = phase == "town" && !Run.shiftOver;
+            if (focus) Run.focus += 1;
+            string[] lines = { "Un caffè for the Dottoressa. Ristretto, like Dr. Benassi. He'd stand right where you are.", "Espresso. You look like you need it more than the man from the Agency.", "Here. The machine is older than me and it's never once been wrong.", "Caffè. Drink it standing up, like a local." };
+            string nl = lines[Mathf.Abs(Run.data.day) % lines.Length];
+            if (!focus) nl = "Last one of the day. Decaf would be a crime, so: half a cup.";
+            Say(new[] { new Line { who = "Nadia", text = nl }, new Line { who = "Elena", text = focus ? "Grazie. (One euro on the zinc.)" : "Grazie, Nadia." } }, () =>
+            {
+                UI.Flash(focus ? "Espresso: +1 Focus for today's shift (€1)." : "A small espresso (€1). Too late in the day for Focus.");
                 RefreshHud();
             });
         }
@@ -336,7 +415,12 @@ namespace SecondOpinion
         {
             switch (id)
             {
-                case "fountain": return "Rain on rain.";
+                case "nadia": return "Nadia is busy with the machine. She waves.";
+                case "bartv": return "The weather, then football.";
+                case "bacheca": return "Choir practice, a lost cat, the tombola.";
+                case "barpaper": return "Today's La Voce, already read by half the town.";
+                case "regular": return "Signor Aldo is deep in the sports pages.";
+                case "fountain": return Weather.Rain ? "Rain on rain." : "Water, and pigeons.";
                 case "photo": return "Livia.";
                 case "bed": return "Not yet.";
                 default: return "Nothing new here.";
@@ -357,7 +441,11 @@ namespace SecondOpinion
             string msg = "Done.";
             if (effect == "rested") { Run.rested = true; msg = "Rested: +1 Focus tomorrow."; }
             else if (effect == "journals") { Run.journals = true; msg = "Tomorrow’s Handbook page unlocked early."; }
-            else if (effect == "mood") { Run.mood = true; msg = "Nonna’s company lifts your mood."; }
+            else if (effect == "mood")
+            {
+                Run.mood = true; msg = "Nonna’s company lifts your mood.";
+                if (State.NonnaComforts >= 2) { Run.rested = true; msg = "An evening in Nonna’s cosy room: your mood lifts, and +1 Focus tomorrow."; }
+            }
             else if (key == "laptop") msg = "New clue on the laptop.";
             UI.Flash(msg); Synth.Sfx("chime");
             if (Run.eveningLeft == 0) RunAfter(3.3f, () => UI.Flash("No evening actions left. Time for bed."));
@@ -367,7 +455,57 @@ namespace SecondOpinion
         void Spot(string key, string msg)
         {
             if (State.spotted.Contains(key)) return;
-            State.spotted.Add(key); RefreshHud(); UI.Flash("Spotted · " + msg); Synth.Sfx("chime");
+            State.spotted.Add(key); RefreshHud();
+            int f, tot; SpotCounts(out f, out tot);
+            UI.Flash("Spotted · " + msg + (tot > 0 ? "  (" + f + " / " + tot + ")" : "")); Synth.Sfx("chime");
+            ExplainFinds();
+        }
+        void FoundClue(string clue, string msg)
+        {
+            if (!A.Has(clue) || State.Clue(clue)) return;
+            State.AddClue(clue); UI.Flash(A.Has(msg) ? msg : "Clue found."); Synth.Sfx("chime");
+            RefreshHud(); ExplainFinds();
+        }
+        /// <summary>The first time the player finds either kind of thing, say what the two kinds are for.</summary>
+        void ExplainFinds()
+        {
+            if (State.Flag("explainedFinds")) return;
+            State.SetFlag("explainedFinds");
+            RunAfter(3.4f, () => UI.Toast("<b>Two kinds of finds.</b> <color=#ffb35c>Spotted claims</color> (orange markers) are misleading health claims around town: billboards, windows, gossip. Spotting them trains your eye for the clinic, and the counter shows how many you have found.\n<color=#ff7f9e>Mystery clues</color> (pink markers) are pieces of the story about Livia and Veridane. They go on your cork board at home, where you connect them in the evening.", null, null));
+        }
+        /// <summary>Clues the player has found in this playthrough (board connections are not counted).</summary>
+        int FoundClues()
+        {
+            int n = 0; foreach (string c in State.clues) if (!BoardResults.Contains(c)) n++;
+            return n;
+        }
+        HashSet<string> boardResults;
+        HashSet<string> BoardResults
+        {
+            get
+            {
+                if (boardResults != null) return boardResults;
+                boardResults = new HashSet<string>();
+                for (int d = 0; d <= DataStore.LastDay; d++) { DayData dd = Data.Day(d); if (dd == null) continue; foreach (BoardRule r in A.Of(dd.board)) if (A.Has(r.clue)) boardResults.Add(r.clue); }
+                return boardResults;
+            }
+        }
+        /// <summary>Marker colour for a town interactable: 2 = a clue still to find, 1 = a claim still to spot.</summary>
+        int MarkKind(Inter it)
+        {
+            if (Run == null || Run.data == null || it == null || it.door != null) return 0;
+            TownEntry e = Entry(it.id); if (e == null || Ctl.used.Contains(it.id)) return 0;
+            if (A.Has(e.clue) && !State.Clue(e.clue) && (!A.Has(e.need) || Rules.Token(e.need, null, State))) return 2;
+            if (A.Has(e.spot) && !State.spotted.Contains(e.spot)) return 1;
+            return 0;
+        }
+        /// <summary>Claims spotted so far against every claim placed in town since this playthrough began.</summary>
+        public void SpotCounts(out int found, out int total)
+        {
+            found = 0; total = 0; if (Run == null || Run.data == null) return;
+            HashSet<string> keys = Data.SpotKeys(Mathf.Min(State.firstDay, Run.data.day), Run.data.day);
+            total = keys.Count;
+            foreach (string k in State.spotted) if (keys.Contains(k)) found++;
         }
 
         void Newspaper()
@@ -417,7 +555,11 @@ namespace SecondOpinion
 
         void Board()
         {
-            foreach (BoardRule r in A.Of(Run.data.board))
+            // a connection not made yet comes first, so a day can hold more than one red string
+            List<BoardRule> order = new List<BoardRule>();
+            foreach (BoardRule r in A.Of(Run.data.board)) if (A.Has(r.clue) && !State.connected.Contains(r.clue)) order.Add(r);
+            foreach (BoardRule r in A.Of(Run.data.board)) if (!order.Contains(r)) order.Add(r);
+            foreach (BoardRule r in order)
             {
                 bool ok = true; foreach (string n in A.Of(r.need)) if (!State.Clue(n)) ok = false;
                 if (!ok) continue;
@@ -442,11 +584,29 @@ namespace SecondOpinion
             {
                 RectTransform b = UI.Modal("Go to bed?");
                 UIKit.Label(b, "You still have " + Run.eveningLeft + " evening action" + (Run.eveningLeft > 1 ? "s" : "") + " left.", 22, UIKit.Ink, UIKit.Regular);
-                UI.ModalButton("Sleep", () => { UI.CloseModal(); EndDay(); });
+                UI.ModalButton("Sleep", () => { UI.CloseModal(); Sleep(); });
                 UI.ModalButton("Not yet", () => UI.CloseModal(), UIKit.Ghost);
                 return;
             }
-            EndDay();
+            Sleep();
+        }
+
+        /// <summary>Lights out: Elena lies down, Fibo jumps up and curls at her feet, then the day's summary.</summary>
+        void Sleep()
+        {
+            phase = "sleeping"; TownUI.Show(false); Tut.Fire("bed");
+            UI.FadeThrough(() =>
+            {
+                if (Ctl.Scene != null && Ctl.Scene.name == "flat")
+                {
+                    Ctl.LieInBed();
+                    if (Ctl.view != null) Ctl.view.CatToBed();
+                    Rig.at = new Vector3(7.0f, 0.7f, 5.2f); Rig.SetMode(CamMode.Drift); Rig.Snap();
+                }
+                Synth.Music("flat");
+            }, 0.15f);
+            RunAfter(1.6f, () => Synth.Sfx("purr"));
+            RunAfter(3.6f, EndDay);
         }
 
         // ---------- handbook and menu ----------
@@ -518,9 +678,10 @@ namespace SecondOpinion
             Desk.Show(false); Tut.Stop(); UI.CloseSheet(); Run = null;
             UI.FadeThrough(() =>
             {
-                Ctl.Enter("square", new Vector2Int(9, 6), new SceneOpts { night = false, day = 1 });
+                Weather.Now = "sun";
+                Ctl.Enter("square", Scenes.SquareSpawn, new SceneOpts { night = false, day = 0 });
                 Rig.SetMode(CamMode.Title); Rig.Snap(); Ctl.locked = true;
-                Synth.Music("square"); Synth.Rain(0.3f, false);
+                Synth.Music("square"); Synth.Rain(0f, false);
                 Title();
             });
         }
@@ -549,8 +710,10 @@ namespace SecondOpinion
                 if (phone)
                 {
                     RectTransform ph = UI.Card(stage, UIKit.Hex("#1c242c"), 22);
-                    UIKit.Label(ph, "· · ·", 18, UIKit.Hex("#5a6a78"), UIKit.Regular, TextAnchor.UpperCenter);
-                    for (int i = 0; i <= n && i < total; i++)
+                    // only the last three posts fit on the phone; older ones scroll away (a feed)
+                    int first = Mathf.Max(0, Mathf.Min(n, total - 1) - 2);
+                    UIKit.Label(ph, first > 0 ? "↑ " + first + " earlier post" + (first > 1 ? "s" : "") : "· · ·", 18, UIKit.Hex("#5a6a78"), UIKit.Regular, TextAnchor.UpperCenter);
+                    for (int i = first; i <= n && i < total; i++)
                     {
                         PostData p = cs.posts[i];
                         RectTransform post = UI.Card(ph, Pal.Hex(A.Has(p.tone) ? p.tone : "#c9d8f2"), 16);
@@ -583,7 +746,7 @@ namespace SecondOpinion
         {
             phase = "report"; Run.phase = "report";
             Rig.SetMode(CamMode.Drift); TownUI.Show(false);
-            Synth.Music("none"); Synth.Rain(0.05f, true);
+            Synth.Music("none"); Synth.Rain(Weather.Rain ? 0.05f : 0f, true);
             int good = 0, stamped = 0; foreach (VisitRecord r in Run.results) { if (r.o == "correct") good++; if (r.o != "unseen" && r.o != "walked") stamped++; }
             Synth.Sfx(good * 2 >= Mathf.Max(1, Run.results.Count) ? "good" : "bad");
             RectTransform s = UI.Sheet(); UI.SheetTransparent(false); UI.SheetPadding(300);
@@ -643,6 +806,7 @@ namespace SecondOpinion
             UI.Rule(b);
             UIKit.Label(b, "Savings: " + UIKit.Money(before) + " + " + UIKit.Money(Run.earned) + " − €" + total + " = <b>" + UIKit.Money(State.savings) + "</b>" + (State.savings < 0 ? ". In debt: two evenings below zero means eviction." : "."), 22, UIKit.Ink, UIKit.Regular);
             if (State.negEvenings >= 2) { UI.ModalButton("…", () => { UI.CloseModal(); Evicted(); }); return; }
+            if (Run.data.day >= DataStore.LastDay) { UI.ModalButton("Continue", () => { UI.CloseModal(); Finale(); }); return; }
             if (Run.data.shop) UI.ModalButton("Visit the shop", () => { UI.CloseModal(); Shop(); });
             else
             {
@@ -651,17 +815,33 @@ namespace SecondOpinion
             }
         }
 
+        int shopTab;   // 0 = Elena's flat, 1 = Nonna's room
         void Shop()
         {
-            RectTransform b = UI.Modal("Small comforts", 820, true);
-            UIKit.Label(b, "Savings: <b>" + UIKit.Money(State.savings) + "</b>. With three comforts at home, Elena wakes up rested (+1 Focus). Or save the money.", 21, UIKit.Ink, UIKit.Regular);
+            RectTransform b = UI.Modal("Small comforts", 900, true);
+            UIKit.Label(b, "Savings: <b>" + UIKit.Money(State.savings) + "</b>. Make the flat yours, or Nonna's room brighter. Or save the money: rent comes every evening.", 21, UIKit.Ink, UIKit.Regular);
+            RectTransform tabs = UI.Row(b, 10);
+            UIKit.Btn(tabs, "Elena’s flat · " + State.Cozy + " comfort" + (State.Cozy == 1 ? "" : "s"), () => { shopTab = 0; Shop(); }, new UIKit.Style { bg = shopTab == 0 ? UIKit.Teal : UIKit.Hex("#eef3f2"), fg = shopTab == 0 ? UIKit.White : UIKit.Ink, size = 19, h = 44, padX = 16 });
+            UIKit.Btn(tabs, "Nonna’s room · " + State.NonnaComforts, () => { shopTab = 1; Shop(); }, new UIKit.Style { bg = shopTab == 1 ? UIKit.Teal : UIKit.Hex("#eef3f2"), fg = shopTab == 1 ? UIKit.White : UIKit.Ink, size = 19, h = 44, padX = 16 });
+            UIKit.Label(b, shopTab == 0 ? "With three comforts at home (gifts from patients count too), Elena wakes up rested: +1 Focus." : "With two or more things in her room, an evening with Nonna rests Elena too: +1 Focus tomorrow.", 18, UIKit.Teal, UIKit.Semi);
+            RectTransform listC; ScrollRect sr = UIKit.Scroll(b, out listC, 8, 2); UIKit.LE(sr, -1, 430);
             foreach (UpgradeData u in A.Of(Data.common.upgrades))
             {
-                bool own = State.upgrades.Contains(u.id), can = !own && State.savings >= u.price;
-                RectTransform row = UI.Row(b, 14);
-                Text tx = UIKit.Label(row, "<b>" + u.label + "</b>\n<size=18>" + u.desc + "</size>", 21, UIKit.Ink, UIKit.Regular); UIKit.LE(tx, -1, -1, 1);
+                bool nonna = u.room == "nonna";
+                if (nonna != (shopTab == 1)) continue;
+                bool own = State.upgrades.Contains(u.id);
+                if (u.gift && !own) continue;   // gifts are earned, not bought
+                bool can = !own && State.savings >= u.price;
+                RectTransform row = UI.Row(listC, 14);
+                string sub = u.gift ? "<size=18><i>A thank-you from " + u.giver + ".</i> " + u.desc + "</size>" : "<size=18>" + u.desc + "</size>";
+                Text tx = UIKit.Label(row, "<b>" + u.label + "</b>\n" + sub, 21, UIKit.Ink, UIKit.Regular); UIKit.LE(tx, -1, -1, 1);
                 UpgradeData uu = u;
-                Button bb = UIKit.Btn(row, own ? "Bought" : "Buy · €" + u.price, () => { State.savings -= uu.price; State.upgrades.Add(uu.id); Synth.Sfx("coin"); UI.Flash("Bought: " + uu.label); Shop(); }, own ? UIKit.Ghost : UIKit.Primary, 150);
+                Button bb = UIKit.Btn(row, u.gift ? "Gift" : own ? "Bought" : "Buy · €" + u.price, () =>
+                {
+                    State.savings -= uu.price; State.upgrades.Add(uu.id);
+                    if (uu.id == "nonna_pillbox") State.SetFlag("nonna_pillbox");
+                    Synth.Sfx("coin"); UI.Flash("Bought: " + uu.label + (uu.room == "nonna" ? " (for Nonna’s room)" : "")); Shop();
+                }, own ? UIKit.Ghost : UIKit.Primary, 150);
                 bb.interactable = can;
             }
             UI.ModalButton("Done", () => { UI.CloseModal(); Tut.Fire("shop"); StartEvening(); });
@@ -672,17 +852,17 @@ namespace SecondOpinion
             UI.CloseSheet();
             phase = "evening"; Run.phase = "evening";
             Ctl.used.Clear();
-            EnterScene("square", new Vector2Int(9, 5), () =>
+            EnterScene("square", Scenes.ClinicDoorSpawn, () =>
             {
-                Synth.Rain(0.3f, false);
+                Synth.Rain(Weather.Rain ? 0.3f : 0f, false);
                 RunAfter(0.4f, () => Guide("G21"));
-                RunAfter(0.9f, () => UI.Flash("Evening actions wait at home and at the care home."));
+                RunAfter(0.9f, () => UI.Flash(A.Has(Run.data.evening) ? Run.data.evening : "Evening actions wait at home and at the care home."));
             });
         }
 
         void Evicted()
         {
-            phase = "end";
+            phase = "evicted";   // not "end": the start-of-day snapshot must survive for "Restart"
             RectTransform s = UI.Sheet(); UI.SheetTransparent(false); UI.SheetPadding(360);
             UIKit.Label(s, "Evicted", 64, UIKit.Red, UIKit.Bold);
             UIKit.Label(s, "Two evenings in debt. Signora Bruna is kind, but the rent is the rent. Elena packs her journals and Fibo into a taxi.", 24, UIKit.Ink, UIKit.Regular);
@@ -691,26 +871,124 @@ namespace SecondOpinion
             UIKit.Btn(s, "Main menu", BackToTitle, UIKit.Ghost, 260);
         }
 
+        void Suspended()
+        {
+            phase = "suspended"; TownUI.Show(false); Rig.SetMode(CamMode.Drift);
+            Synth.Music("none"); Synth.Sfx("bad");
+            RectTransform s = UI.Sheet(); UI.SheetTransparent(false); UI.SheetPadding(360);
+            UIKit.Label(s, "ENDING · SUSPENDED", 18, UIKit.Red, UIKit.Bold);
+            UIKit.Label(s, "Suspended", 64, UIKit.Red, UIKit.Bold);
+            UIKit.Label(s, "Three mistreatments in one week. The Regional Health Agency suspends Elena's licence pending a review, and the clinic closes. On Sunday, in a square full of Veridane stands, the Panacea pilot is declared a success.", 24, UIKit.Ink, UIKit.Regular);
+            UIKit.Label(s, "A mistreatment is a decision that could harm the patient. Check the warning signs, link each claim to the evidence against it, and refer when in doubt.", 22, UIKit.Ink2, UIKit.Regular);
+            UIKit.Btn(s, "Restart " + Run.data.name, () => { int d = Run.data.day; RestoreDayStart(); StartDay(d, false); }, UIKit.Big, 360);
+            UIKit.Btn(s, "Main menu", BackToTitle, UIKit.Ghost, 260);
+        }
+
+        // ---------- Day 7: Nonna's case, the reveal, and the endings ----------
+        /// <summary>
+        /// After the last ledger of the week. The reunion depends on how Nonna's emergency went, the epilogue on
+        /// whether Elena took Marco's €5,000 (flag "dividend") and on how much of the clue board she connected.
+        /// </summary>
+        void Finale()
+        {
+            phase = "finale"; Run.phase = "end";
+            Progress.Complete(Run.data.day);
+            TownUI.Show(false); Rig.SetMode(CamMode.Drift);
+            bool dividend = State.Flag("dividend"), full = State.connected.Count >= 5;
+            VisitRecord nr = State.Record("nonna7"); bool saved = nr != null && (nr.o == "correct" || nr.o == "acceptable");
+            CutsceneData reunion = FindCut(saved ? "reunion" : "reunion_close");
+            CutsceneData epi = FindCut(dividend ? "epilogue_dividend" : full ? "epilogue_chiaro" : "epilogue_silence");
+            Action end = () => Ending(dividend, full, saved);
+            Action playEpi = () => { if (epi != null) Cutscene(epi, end); else end(); };
+            if (reunion != null) Cutscene(reunion, playEpi); else playEpi();
+        }
+
+        void Ending(bool dividend, bool full, bool saved)
+        {
+            Synth.Music(dividend ? "none" : "flat"); Synth.Sfx(dividend ? "bad" : "good");
+            RectTransform s = UI.Sheet(); UI.SheetTransparent(false); UI.SheetPadding(300);
+            UIKit.Label(s, dividend ? "ENDING · THE DIVIDEND" : "ENDING · CHIARO" + (full ? "" : " (A LONG SILENCE)"), 18, dividend ? UIKit.Red : UIKit.Teal, UIKit.Bold);
+            UIKit.Label(s, dividend ? "The Dividend" : "Chiaro", 64, UIKit.Ink, UIKit.Bold);
+            string txt = dividend
+                ? "Nonna recovers. Livia never does. The €5,000 bought Valdrana's numbers, the pilot goes national, and in six months the town's scores are high again and its questions are fewer."
+                : full
+                    ? "Sunday lunch at Nonna's, six months later: three places set, Fibo under the table. Livia has stepped down in public, told the Agency how the upsell module worked, and launched Chiaro, a free app that shows who paid for a claim."
+                    : "Sunday lunch at Nonna's, six months later: three places set, Fibo under the table. It took Livia a long silence to face what Panacea did, but Chiaro launches in the spring: a free app that shows who paid for a claim.";
+            UIKit.Label(s, txt, 24, UIKit.Ink, UIKit.Regular);
+            if (!saved) UIKit.Label(s, "<i>Nonna's emergency was not handled in time at the desk. Livia called the ambulance herself. Nonna pulled through, but it was close.</i>", 20, UIKit.Ink2, UIKit.Regular);
+            // the three personas, Monday to Sunday
+            UIKit.Label(s, "Your three patients, Monday to Sunday", 30, UIKit.Ink, UIKit.Bold);
+            foreach (string p in new[] { "sofia", "daniel", "alex" })
+            {
+                int from = -1, to = -1; string dom = null, name = null;
+                foreach (VisitRecord r in State.history)
+                {
+                    if (r.persona != p || !A.Has(r.domainK)) continue;
+                    if (from < 0) { from = r.domainFrom; dom = r.domainK; name = r.name.Split(' ')[0]; }
+                    to = Mathf.Max(to, r.domainFrom + (r.literacy ? 1 : 0));
+                }
+                if (from < 0) continue;
+                if (dividend) to = Mathf.Max(from, to - 2);
+                RectTransform row = UI.Row(s, 14);
+                Text nm = UIKit.Label(row, name + " · " + dom, 20, UIKit.Ink, UIKit.Semi); UIKit.LE(nm, 420);
+                Image bar = UIKit.Panel(row, "Bar", UIKit.Hex("#e4ddd0")); UIKit.LE(bar, 420, 20);
+                Image fill = UIKit.Panel(bar.transform, "Fill", dividend ? UIKit.Red : UIKit.Green); RectTransform fr = fill.rectTransform; fr.anchorMin = Vector2.zero; fr.anchorMax = new Vector2(to / 12f, 1); fr.offsetMin = fr.offsetMax = Vector2.zero;
+                UIKit.Label(row, from + " → " + to + " / 12" + (dividend ? "  (six months on)" : ""), 20, UIKit.Ink2, UIKit.Semi);
+            }
+            RectTransform stats = UI.Row(s, 16);
+            int good = 0, seen = 0; foreach (VisitRecord r in State.history) { if (r.o == "correct") good++; if (r.o != "unseen") seen++; }
+            int spF, spT; SpotCounts(out spF, out spT);
+            Stat(stats, good + " / " + seen, "visits handled correctly");
+            Stat(stats, spT > 0 ? spF + " / " + spT : "0", "claims spotted in town");
+            Stat(stats, FoundClues().ToString(), "mystery clues found");
+            Stat(stats, State.connected.Count.ToString(), "red strings on the board");
+            UIKit.Label(s, "Pronto, Dottoressa? · E-Health Methods and Applications (054301) · Politecnico di Milano · A.Y. 2026/2027 · Group 12. Medical content is simplified for a game.", 18, UIKit.Ink2, UIKit.Regular);
+            UIKit.Btn(s, "Main menu", BackToTitle, UIKit.Big, 360);
+        }
+
+        /// <summary>Mistreatments over the whole week: three mean the licence is suspended.</summary>
+        public int Strikes() { int n = 0; foreach (VisitRecord r in State.history) if (r.o == "mistreatment") n++; return n; }
+
         void EndDay()
         {
+            CutsceneData must = FindCut(Run.data.nightCut);
+            if (must != null && !State.Flag("seen:" + must.id))
+            {
+                // missed at the bar: the replay finds Elena on her phone before she sleeps
+                State.SetFlag("seen:" + must.id);
+                CutsceneData replay = new CutsceneData { id = must.id, kind = must.kind, where = "Elena's phone, in bed · the replay everyone is sharing", note = must.note, music = must.music, bits = must.bits, posts = must.posts };
+                TownUI.Show(false);
+                Cutscene(replay, () =>
+                {
+                    foreach (TownEntry te in A.Of(Run.data.town)) if (te.action == "cutscene" && te.effect == must.id && A.Has(te.clue)) { State.AddClue(te.clue); break; }
+                    EndDay();
+                });
+                return;
+            }
+            if (Strikes() >= 3) { Suspended(); return; }
             phase = "end"; Run.phase = "end"; Tut.Fire("bed");
             Rig.SetMode(CamMode.Drift); TownUI.Show(false);
-            Synth.Music("flat"); Synth.Rain(0.06f, true);
+            Synth.Music("flat"); Synth.Rain(Weather.Rain ? 0.06f : 0f, true);
             bool rested = Run.rested || State.Cozy >= 3;
             State.restedNext = Run.rested; State.journalsNext = Run.journals; State.moodNext = Run.mood;
             int next = Run.data.day + 1;
+            Progress.Complete(Run.data.day);
             bool more = Data.Day(next) != null;
             BlindData B = Data.Blind(State.nearest);
             RectTransform s = UI.Sheet(); UI.SheetTransparent(false); UI.SheetPadding(320);
             UIKit.Label(s, Run.data.weekday.ToUpperInvariant() + " NIGHT", 18, UIKit.Teal, UIKit.Bold);
             UIKit.Label(s, "End of " + Run.data.name, 52, UIKit.Ink, UIKit.Bold);
-            UIKit.Label(s, "Elena falls asleep to the rain. Fibo takes the warm side of the pillow.", 24, UIKit.Ink, UIKit.Regular);
+            string sleepLine = Weather.Rain ? "Elena falls asleep to the rain." : Weather.Snow ? "Snow settles on the skylight. Elena falls asleep almost at once." : Weather.Now == "fog" ? "The fog presses against the window. Elena falls asleep under two blankets." : "A clear, cold night over Valdrana. Elena falls asleep at once.";
+            UIKit.Label(s, sleepLine + " Fibo jumps up and takes the warm side of the pillow.", 24, UIKit.Ink, UIKit.Regular);
             RectTransform stats = UI.Row(s, 16);
             int raised = 0; foreach (VisitRecord r in Run.results) if (r.literacy) raised++;
             Stat(stats, UIKit.Money(State.savings), "savings");
             Stat(stats, (rested ? 4 : 3).ToString(), "Focus tomorrow" + (rested ? " (rested)" : ""));
             Stat(stats, raised.ToString(), "persona skills raised");
-            Stat(stats, State.spotted.Count.ToString(), "claims spotted in town");
+            int spF, spT; SpotCounts(out spF, out spT);
+            Stat(stats, spT > 0 ? spF + " / " + spT : "0", "claims spotted in town");
+            int strikes = Strikes();
+            if (strikes > 0) UIKit.Label(s, "<b>Licence strikes: " + strikes + " / 3.</b> Each mistreatment is a strike; at three the Agency suspends you.", 20, UIKit.Red, UIKit.Regular);
             if (B != null && Run.data.day >= 1)
             {
                 RectTransform bc = UI.Card(s, UIKit.Hex("#fff3dc"), 22);
@@ -719,8 +997,23 @@ namespace SecondOpinion
                 UIKit.Label(bc, B.b, 22, UIKit.Ink, UIKit.Regular);
                 UIKit.Label(bc, "From your intake answers, closest to " + B.who + ". In the full game the same questions run again after Day 7.", 18, UIKit.Ink2, UIKit.Regular);
             }
+            if (spT > spF) UIKit.Label(s, "<b>" + (spT - spF) + " claim" + (spT - spF > 1 ? "s" : "") + " still unspotted in town.</b> Tomorrow, read signs, shop windows and labels a little more closely.", 20, UIKit.Claim, UIKit.Regular);
             List<string> cl = new List<string>(); foreach (string c in State.clues) cl.Add(ClueName(c));
             UIKit.Label(s, "<b>Clue board:</b> " + (cl.Count > 0 ? string.Join(" · ", cl.ToArray()) : "nothing yet"), 21, UIKit.Ink, UIKit.Regular);
+            int correctToday = 0; foreach (VisitRecord r in Run.results) if (r.o == "correct") correctToday++;
+            foreach (UpgradeData g in A.Of(Data.common.upgrades))
+            {
+                if (!g.gift || g.day != Run.data.day || State.upgrades.Contains(g.id)) continue;
+                if (correctToday >= 3 && (!A.Has(g.need) || Rules.Token(g.need, null, State)))
+                {
+                    State.upgrades.Add(g.id);
+                    RectTransform gc = UI.Card(s, UIKit.Hex("#eef6ef"), 22);
+                    UI.Kicker(gc, "A thank-you from " + g.giver, UIKit.Green);
+                    UIKit.Label(gc, g.label, 28, UIKit.Ink, UIKit.Bold);
+                    UIKit.Label(gc, g.desc + " It will be in the flat tomorrow morning.", 21, UIKit.Ink, UIKit.Regular);
+                }
+                else UIKit.Label(s, "<i>Good care earns small thank-yous: handle three visits well in a day, and someone may leave something at your door.</i>", 19, UIKit.Ink2, UIKit.Regular);
+            }
             PaperData tm = Run.data.tomorrow;
             if (tm != null && A.Has(tm.head))
             {
@@ -737,7 +1030,7 @@ namespace SecondOpinion
             else
             {
                 UIKit.Label(s, A.Has(Run.data.teaser) ? Run.data.teaser : "The next days are coming.", 22, UIKit.Teal, UIKit.Semi);
-                UIKit.Label(s, "This build covers Day 0 (tutorial) to Day 5 of Second Opinion.", 20, UIKit.Ink2, UIKit.Regular);
+                UIKit.Label(s, "This build covers Day 0 (tutorial) to Day " + DataStore.LastDay + " of Pronto, Dottoressa?", 20, UIKit.Ink2, UIKit.Regular);
                 UIKit.Btn(s, "Main menu", BackToTitle, UIKit.Big, 360);
             }
         }
@@ -745,6 +1038,26 @@ namespace SecondOpinion
         {
             RectTransform c = UI.Card(row, UIKit.White, 18); UIKit.LE(c, 260);
             UIKit.Label(c, big, 38, UIKit.Teal, UIKit.Bold); UIKit.Label(c, small, 18, UIKit.Ink2, UIKit.Semi);
+        }
+        static Dictionary<string, string> clueNames;
+        /// <summary>A readable name for any other clue, taken from the "Clue · …" messages in the day files.</summary>
+        static string DataClueName(string c)
+        {
+            if (clueNames == null)
+            {
+                clueNames = new Dictionary<string, string>();
+                System.Action<string, string> add = (k, m) => { if (A.Has(k) && A.Has(m) && !clueNames.ContainsKey(k)) clueNames[k] = m.StartsWith("Clue · ") ? m.Substring(7) : m; };
+                for (int d = 0; d <= DataStore.LastDay; d++)
+                {
+                    DayData dd = I.Data.Day(d); if (dd == null) continue;
+                    foreach (TownEntry e in A.Of(dd.town)) add(e.clue, e.clueMsg);
+                    foreach (EventData e in A.Of(dd.events)) add(e.clue, e.clueMsg);
+                    if (dd.laptop != null) add(dd.laptop.clue, dd.laptop.clueMsg);
+                    foreach (CaseData cd in A.Of(dd.cases)) foreach (ChipData ch in A.Of(cd.chips)) add(ch.clue, ch.clueMsg);
+                    foreach (BoardRule r in A.Of(dd.board)) if (A.Has(r.clue) && A.Of(r.lines).Length > 0) add(r.clue, "red string: " + UIKit.Plain(r.lines[r.lines.Length - 1].text).Replace("Red string: ", ""));
+                }
+            }
+            string n; return clueNames.TryGetValue(c, out n) ? n : c.Replace('_', ' ');
         }
         static string ClueName(string c)
         {
@@ -761,13 +1074,13 @@ namespace SecondOpinion
                 case "vghp": return "VG Health Partners, Lugano";
                 case "vg_question": return "why would pharma give away detox tea?";
                 case "tablet": return "Panacea on Nonna's tablet";
-                default: return c;
+                default: return DataClueName(c);
             }
         }
 
         // ---------- HUD ----------
-        static readonly Dictionary<string, string> GOAL = new Dictionary<string, string> { { "flat", "Go out to the square" }, { "square", "Walk to the clinic" }, { "clinic", "Sit at your desk" }, { "pharmacy", "Back to the square, then the clinic" }, { "care", "Back to the square" } };
-        static readonly Dictionary<string, string> GOALID = new Dictionary<string, string> { { "flat", "door:out" }, { "square", "door:clinic" }, { "clinic", "chair" }, { "pharmacy", "door:out" }, { "care", "door:out" } };
+        static readonly Dictionary<string, string> GOAL = new Dictionary<string, string> { { "flat", "Go out to the square" }, { "square", "Walk to the clinic" }, { "clinic", "Sit at your desk" }, { "pharmacy", "Back to the square, then the clinic" }, { "care", "Back to the square" }, { "bar", "Back to the square, then the clinic" } };
+        static readonly Dictionary<string, string> GOALID = new Dictionary<string, string> { { "flat", "door:out" }, { "square", "door:clinic" }, { "clinic", "chair" }, { "pharmacy", "door:out" }, { "care", "door:out" }, { "bar", "door:out" } };
         string GoalId()
         {
             SceneDef sc = Ctl.Scene; if (sc == null || Run == null) return null;
@@ -779,13 +1092,15 @@ namespace SecondOpinion
         public void RefreshHud()
         {
             SceneDef sc = Ctl.Scene; if (sc == null || Run == null) return;
-            string time = Run.data.weekday + " " + (phase == "evening" ? "evening" : UIKit.Clock(Run.clock - (Run.shiftStarted ? 0 : 10))) + " · rain";
+            string time = Run.data.weekday + " " + (phase == "evening" ? "evening" : UIKit.Clock(Run.clock - (Run.shiftStarted ? 0 : 10))) + " · " + Weather.Label(Weather.Now);
             string goal = "";
             if (Tut.Active && Tut.Step != null && A.Has(Tut.Step.objective)) { Inter gi = sc.Find(Tut.Objective(sc) ?? ""); goal = gi != null ? gi.label : ""; }
             else if (phase == "town" && !Run.shiftStarted) { string g; goal = GOAL.TryGetValue(sc.name, out g) ? g : ""; }
             else if (phase == "evening") goal = Run.eveningLeft > 0 ? "Evening: go home, or visit Nonna at the care home" : "Go home to bed";
             TownUI.SetHud(sc.title, time, goal);
-            TownUI.SetMoney("Savings " + UIKit.Money(State.savings), State.spotted.Count > 0 ? "Spotted claims: " + State.spotted.Count : "", phase == "evening" ? "Evening actions left: " + Run.eveningLeft : "");
+            int sf, st; SpotCounts(out sf, out st);
+            int nc = FoundClues();
+            TownUI.SetMoney("Savings " + UIKit.Money(State.savings), st > 0 ? "Spotted claims: " + sf + " / " + st : "", nc > 0 ? "Mystery clues: " + nc + " (cork board at home)" : "", phase == "evening" ? "Evening actions left: " + Run.eveningLeft : "");
         }
 
         RectTransform HighlightRect(string key)
@@ -804,6 +1119,11 @@ namespace SecondOpinion
             float dt = Mathf.Min(Time.deltaTime, 0.05f); t += dt;
             if (UI == null) return;
             UI.Tick(); Desk.Tick();
+            if (phase == "title" && !UI.ModalOpen && InputBridge.AnyKey(KeyCode.LeftControl, KeyCode.RightControl) && InputBridge.AnyKey(KeyCode.LeftShift, KeyCode.RightShift) && InputBridge.Down(KeyCode.U))
+            {
+                Progress.DevUnlock = !Progress.DevUnlock; Title();
+                UI.Flash(Progress.DevUnlock ? "Test mode: every day is open." : "Days locked again.");
+            }
             if (InputBridge.Down(KeyCode.Escape))
             {
                 if (UI.ModalOpen && !UI.ModalSticky) UI.CloseModal();

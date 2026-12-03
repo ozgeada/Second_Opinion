@@ -718,9 +718,9 @@
     },
     {
      "approach": "orders",
-     "r": "neutral",
+     "r": "poor",
      "el": "Just follow my advice.",
-     "re": "If you say so.",
+     "re": "If you say so. (He does not write it down.)",
      "emo": "annoyed",
      "needsAny": [
       "results",
@@ -1688,6 +1688,67 @@
    "id": "bed",
    "phase": "evening",
    "action": "bed"
+  },
+  {
+   "id": "nadia",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Nadia",
+     "text": "Rain like this, everyone comes in for a coffee and a diagnosis. And they all say the same thing: ‘that Panacea app is coming’."
+    }
+   ]
+  },
+  {
+   "id": "nadia",
+   "phase": "evening",
+   "lines": [
+    {
+     "who": "Nadia",
+     "text": "First day done? Signor Aldo says you smiled at him. He's telling everyone."
+    }
+   ]
+  },
+  {
+   "id": "bartv",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "TV",
+     "text": "TG Lombardia: ‘Region to pilot a new e-health app in Valdrana.’"
+    }
+   ]
+  },
+  {
+   "id": "barpaper",
+   "phase": "any",
+   "action": "newspaper"
+  },
+  {
+   "id": "bacheca",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Notice",
+     "text": "Choir practice moved to Thursday. And a blue flyer: ‘PANACEA · Wednesday · your health, scored’."
+    }
+   ]
+  },
+  {
+   "id": "regular",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Signor Aldo",
+     "text": "Vitamin C, Dottoressa. Ten grams a day, my cousin swears by it. I haven't had a cold since 1998."
+    },
+    {
+     "who": "Elena",
+     "text": "Ten grams is a stomach ache, not a shield. For most people it barely changes their colds."
+    }
+   ],
+   "spot": "vitc",
+   "spotMsg": "a mega-dose vitamin that promises more than it does"
   }
  ],
  "board": [

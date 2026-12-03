@@ -7,7 +7,7 @@ def C(approach, r, **k):
 GINO = dict(
     id="gino3", who="gino", name="Gino Ferri", age=81, job="Retired postman", persona="", trust=55,
     skill="Accessing care without an app",
-    enter="Gino Ferri, 81, takes off a wet cap and lays a folded letter on the desk like a parcel.",
+    enter="Gino Ferri, 81, takes off his cap and lays a folded letter on the desk like a parcel.",
     complaint="Dottoressa, {{c_app|the letter says I need the app, or I can't see a doctor}}. I ran out of my pressure tablets on Sunday.", complaintEmo="anxious",
     tips=[dict(on="start", id="D3a")],
     startItems=["letter"],
@@ -106,7 +106,7 @@ SOFIA3 = dict(
 LUCA = dict(
     id="luca3", who="luca", name="Luca Ferraro", age=52, job="Bus driver", persona="", trust=50,
     skill="Knowing when an app is the wrong tool",
-    enter="Luca Ferraro, 52, sits down carefully. He is grey and damp, and not from the rain.",
+    enter="Luca Ferraro, 52, sits down carefully. He is grey and sweating, on a cold morning.",
     complaint="Pressure in my chest since the depot stairs. {{c_reflux|Panacea says it's reflux, low risk}}. {{c_antacid|I just need something for the heartburn}}, I've got the 11:40 run.", complaintEmo="calm",
     chips=[
         dict(id="describe", q="Describe the pressure.", a="Like a belt round my chest. It goes into my left arm. I was sweating at the top of the stairs.", emo="anxious"),
@@ -269,7 +269,7 @@ def town():
     add("kiosk", "any", action="newspaper")
     add("window", "any", [("Window", "SOLÉA Calm gummies · ‘Recommended by Panacea’"), ("Elena", "The app recommends its partner, and the partner advertises the app.")], spot="loop", spotMsg="an app and a shop window recommending each other", once=True)
     add("billboard", "any", [("Billboard", "PANACEA · Live in Valdrana today! Your health, scored.*"), ("Small print", "*In partnership with the Regional Health Agency and Veridane Group.")], spot="partner3", spotMsg="the public pilot's private partner, in the small print", once=True)
-    add("fountain", "any", [("Elena", "Someone has taped a Panacea flyer to the fountain. It's already soaked.")], once=True)
+    add("fountain", "any", [("Elena", "Someone has taped a Panacea flyer to the fountain. It curls in the sun.")], once=True)
     add("door:care", "morning", [("Sign", "Care home · Visiting hours from 16:00.")])
     add("pharm", "morning", [("Pharmacist", "Three people this morning asked for ‘the gummies Panacea said’. I sold them, Dottoressa. What else could I do?")], once=True)
     add("pharm", "evening", [("Pharmacist", "The app sends them here with a code. Twenty percent off. The shop takes the hit, Veridane takes the data.")])
@@ -289,12 +289,19 @@ def town():
     add("books", "evening", [("Elena", "Tomorrow's journals: home test kits, and the supplements that skew lab results.")], evening="books", effect="journals")
     add("photo", "evening", [("Elena", "You'd have taken this app apart in an afternoon, Livia.")])
     add("bed", "evening", action="bed")
+    # Bar Centrale
+    add("nadia", "morning", [("Nadia", "Dr. Benassi stood right there on his last morning, arguing on the phone. ‘Scores don't make patients,’ he said."), ("Nadia", "Then he paid for everyone's coffee and left. Forty years, and no goodbye.")])
+    add("nadia", "evening", [("Nadia", "Half the town couldn't book the doctor without the app today. They came here to complain instead. I should charge.")])
+    add("bartv", "any", [("TV", "An ad: ‘PANACEA · 9 out of 10 users feel healthier!’"), ("Elena", "Feel. Not are. A survey of its own users.")], spot="survey", spotMsg="a satisfaction survey dressed up as proof", once=True)
+    add("barpaper", "any", action="newspaper")
+    add("bacheca", "any", [("Notice", "‘Can't use the app? Ask at your clinic.’ In tiny print, at the very bottom of a big blue flyer.")])
+    add("regular", "any", [("Signor Aldo", "The app says my stress score is HIGH. I'm retired! What stress? The only stress I have is the app.")])
     return E
 
 def day3():
     return dict(
         day=3, name="Day 3", weekday="Wednesday", title="Pilot", open=510, close=690, startSavings=140, eveningActions=2, testCap=4,
-        intro="Wednesday, 8:20. Grey light. Panacea went live at midnight.",
+        intro="Wednesday, 8:20. Cold, bright sun on the square. Panacea went live at midnight.",
         introLine="Patients now arrive with app reports, and the lab takes only four tests from you today.",
         startScene="flat", rule="Panacea pilot: lab tests capped at 4 a day. An app report is not a diagnosis.", newPage="panacea",
         queue=["gino3", "sofia3", "luca3", "daniel3", "davide3"], waiting=["gino", "sofia", "luca", "daniel", "davide"],

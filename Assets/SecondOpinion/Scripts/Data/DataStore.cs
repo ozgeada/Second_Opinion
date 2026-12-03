@@ -20,7 +20,7 @@ namespace SecondOpinion
         public readonly Dictionary<string, PageData> pages = new Dictionary<string, PageData>();
         public readonly Dictionary<string, string> tips = new Dictionary<string, string>();
         public string error;
-        public const int LastDay = 5;
+        public const int LastDay = 7;
 
         public static string Folder { get { return Path.Combine(Application.streamingAssetsPath, "Data"); } }
 
@@ -58,6 +58,26 @@ namespace SecondOpinion
         public TermData Term(string id) { TermData t; return terms.TryGetValue(id, out t) ? t : null; }
         public PageData Page(string id) { PageData p; return pages.TryGetValue(id, out p) ? p : null; }
         public UpgradeData Upgrade(string id) { foreach (UpgradeData u in A.Of(common.upgrades)) if (u.id == id) return u; return null; }
+
+        /// <summary>Claims to spot in town ("spot" keys in the town entries) from day a to day b.</summary>
+        public HashSet<string> SpotKeys(int a, int b)
+        {
+            HashSet<string> s = new HashSet<string>();
+            for (int d = Mathf.Max(0, a); d <= b; d++)
+            {
+                DayData dd = Day(d); if (dd == null) continue;
+                foreach (TownEntry e in A.Of(dd.town)) if (A.Has(e.spot)) s.Add(e.spot);
+            }
+            return s;
+        }
+        /// <summary>How many claims first appear in town on this day.</summary>
+        public int NewSpots(int day, int firstDay)
+        {
+            HashSet<string> before = day > firstDay ? SpotKeys(firstDay, day - 1) : new HashSet<string>();
+            HashSet<string> today = SpotKeys(day, day); int n = 0;
+            foreach (string k in today) if (!before.Contains(k)) n++;
+            return n;
+        }
 
         /// <summary>Handbook pages open on a day: untagged ones, and those tagged up to that day.</summary>
         public List<PageData> PagesFor(int day, bool journals)

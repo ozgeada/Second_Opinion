@@ -19,7 +19,7 @@
 flowchart TD
     A["08:20 Flat"] --> B["Square: newspaper, shop window, billboard"]
     B --> D["Clinic: sit at the desk"]
-    D --> P1["1 Paola Ricci: An app that listens"]
+    D --> P1["1 Paola Ricci: Everyday visit, the flu jab"]
     P1 --> P2["2 Sofia Romano: Evaluating reliability: spotting a campaign"]
     P2 --> P3["3 Silvia Galli: Reading a supplement label: interactions"]
     P3 --> P4["4 Alex Moretti: Judging case by case, not all-or-nothing"]
@@ -31,9 +31,12 @@ flowchart TD
 
 ## Patients
 
+Everyday visits (no misinformation, just ordinary care) are mixed in so the clinic feels real; they are quicker and give the day a breather.
+
+
 | # | Patient | Health-literacy skill | Claims to inspect | Best path |
 |---|---|---|---|---|
-| 1 | Paola Ricci | An app that listens | Panacea says my stroke risk is HIGH; It listens to help me | reassure: Her measured risk over the app's red banner, and a calmer plan. |
+| 1 | Paola Ricci | Everyday visit: the flu jab (no health claim to untangle) | maybe I can't have it with a cold (optional link) | treat:jab: No fever checked first, jab given, normal side effects explained. |
 | 2 | Sofia Romano (persona: sofia) | Evaluating reliability: spotting a campaign | Maybe it's just a trend?; the gummies are great for my hair | reassure: She brought the clue, and left knowing exactly how to read the next campaign. |
 | 3 | Silvia Galli | Reading a supplement label: interactions | It's herbal, so it can't interact; The app checked it against his medicines | treat:stop: The interaction read off the label and proven by her own diary, the supplement stopped, and his loneliness taken seriously. |
 | 4 | Alex Moretti (persona: alex) | Judging case by case, not all-or-nothing | Terra Vera was supposed to be the anti-pharma one; everything is fake: doctors, pharma, naturals, all of it. Nothing can be trusted | reassure: From ‘everything is fake’ to a method: his own measured numbers, case by case. |
@@ -42,7 +45,7 @@ flowchart TD
 ## Clues and story
 
 - **factory_solea** (solea): The same street as Terra Vera. Alex was right.
-- **ginkgo** (nightstand): No more of these, Nonna. I'm taking the jar. And I'll talk to the nurse about her INR.
+- **ginkgo** (nightstand, optional): Elena takes the Memory+ jar and leaves the night nurse a note asking for an INR check on Monday. Panacea's auto-refill sends a new jar on Day 6, so Nonna still bleeds on Day 7; with this clue she arrives milder (see `Storyline.md`, "The Memory+ thread").
 - **knight** (photo): ‘Don't sign anything tomorrow. Look after Nonna. — L’
 - **arden** (laptop): Registered office: VG Holding SA (Veridane Group)
 - Board: factory_solea + vgholding → **one_company**

@@ -40,7 +40,7 @@ namespace SecondOpinion
             me = Character.Make("elena", 0, 0, 0, view.root.transform);
             me.role = "me";
             view.actors.Add(me);
-            me.state = "stand"; me.hold = sc.outdoor ? "umbrella" : null; me.visible = true; me.talk = 0;
+            me.state = "stand"; me.hold = sc.outdoor && Weather.Rain ? "umbrella" : null; me.visible = true; me.talk = 0;
             me.x = (spawn.x + 0.5f) * sc.S; me.z = (spawn.y + 0.5f) * sc.S;
             Inter d = NearestDoor(me.x, me.z);
             me.yaw = d != null ? Mathf.Atan2(-d.door.face.x, -d.door.face.y) : 0.6f;
@@ -161,7 +161,7 @@ namespace SecondOpinion
             if (InputBridge.MouseUp(0) && down) { down = false; if (!drag && !overUI) ClickAt(mouse); }
             lastMouse = mouse;
             float sc2 = InputBridge.Scroll;
-            if (Mathf.Abs(sc2) > 0.01f && !overUI) rig.zoom = CameraRig.Clamp(rig.zoom + Mathf.Sign(sc2) * 0.07f, 0, 1);
+            if (Mathf.Abs(sc2) > 0.01f && !overUI) rig.zoom = CameraRig.Clamp(rig.zoom + Mathf.Sign(sc2) * (rig.zoom < 0 || (rig.zoom < 0.01f && sc2 < 0) ? 0.25f : 0.07f), CameraRig.MinZoom(sc), 1);
             // hover
             hover = (!locked && !overUI && !down) ? Pick(mouse) : null;
             if (locked) return;
@@ -169,6 +169,7 @@ namespace SecondOpinion
             if (InputBridge.Down(KeyCode.Q)) { Vector2 L = rig.YawLim(sc); rig.yaw = CameraRig.Clamp(rig.yaw - 0.3f, L.x, L.y); }
             if (InputBridge.Down(KeyCode.R)) { Vector2 L = rig.YawLim(sc); rig.yaw = CameraRig.Clamp(rig.yaw + 0.3f, L.x, L.y); }
             if (InputBridge.Down(KeyCode.C)) rig.zoom = rig.zoom > 0.6f ? (sc.outdoor ? 0.46f : 0.16f) : 0.9f;
+            if (InputBridge.Down(KeyCode.V) && sc.outdoor) rig.zoom = rig.zoom < -0.5f ? 0.46f : -1f;   // V: bird's-eye view of the town and back
         }
         Vector2 lastMouse;
         Vector2 InputMouseDelta { get { return InputBridge.Mouse - lastMouse; } }
@@ -317,6 +318,8 @@ namespace SecondOpinion
                     if (a.talkTo && me != null) { FaceAt(a, new Vector3(me.x, 0, me.z)); if (Time.time > a.talkToUntil) a.talkTo = false; }
                     if (a.yawT.HasValue && a.state != "walk") a.yaw = AngLerp(a.yaw, a.yawT.Value, 1f - Mathf.Exp(-dt * 6f));
                 }
+                // at the desk the camera sits behind Elena's eyes: hide her once it is inside her head
+                if (a == me) a.visible = rig.mode != CamMode.Desk || Vector3.Distance(rig.cam.transform.position, me.HeadPos()) > 0.7f;
                 a.Apply(dt, t);
             }
         }
@@ -339,9 +342,19 @@ namespace SecondOpinion
         {
             if (view == null) return;
             string n = who;
-            switch (who) { case "Signora Bruna": n = "bruna"; break; case "Pharmacist": n = "pharm"; break; case "Nonna": n = "nonna"; break; case "Elena": n = "elena"; break; case "Dr. Benassi": n = "benassi"; break; case "Marco Sala": n = "marco"; break; }
+            switch (who) { case "Signora Bruna": n = "bruna"; break; case "Pharmacist": n = "pharm"; break; case "Nonna": n = "nonna"; break; case "Elena": n = "elena"; break; case "Dr. Benassi": n = "benassi"; break; case "Marco Sala": n = "marco"; break; case "Nadia": n = "nadia"; break; case "Signor Aldo": n = "regular"; break; case "Livia": n = "livia"; break; }
             if (n == "elena") { if (me != null) { me.talk = 1.4f; me.gest = 0.6f; } return; }
             foreach (Character a in view.actors) if (a != null && a.id == n) { a.talk = 1.6f; if (!a.Sitting) { a.talkTo = true; a.talkToUntil = Time.time + 4f; } }
+        }
+
+        /// <summary>Bedtime in the flat: Elena lies down, head on the pillows (east), feet towards the foot of the bed.</summary>
+        public void LieInBed()
+        {
+            if (me == null) return;
+            path.Clear(); onArrive = null; vel = Vector2.zero;
+            me.state = "lie"; me.hold = null; me.yawT = null; me.talk = 0;
+            me.yaw = -Mathf.PI / 2f;      // head towards +x, where the headboard is
+            me.x = 7.95f - 1.55f; me.z = 5.0f; me.lieY = 0.74f;
         }
 
         // ---------- consult room ----------
@@ -366,11 +379,18 @@ namespace SecondOpinion
             Vector2 standAt = new Vector2(1.5f, a.z);
             a.state = "stand"; a.hold = a.hold == "phone" ? "phone" : null; a.temple = false; a.emo = "calm";
             List<Vector2> p = view.nav.PathFor(standAt.x, standAt.y, new List<Vector2Int> { d.approach }) ?? new List<Vector2>();
-            Character.CharScript s = new Character.CharScript { wait = 0.35f, speed = 1.6f };
+            Character.CharScript s = new Character.CharScript { wait = 0.08f, speed = 3.0f };
             s.pts.Add(standAt); s.pts.AddRange(p); s.pts.Add(new Vector2(d.ptX - 0.55f, d.ptZ + 0.05f)); s.pts.Add(new Vector2(d.ptX, d.ptZ));
             s.done = () => { a.state = "sit"; a.yawT = 0; a.consult = true; if (arrived != null) arrived(); };
             a.script = s;
             used.Add("pt_" + look);
+        }
+        /// <summary>Puts a called patient straight into the consult chair (if the walk took too long).</summary>
+        public void SnapSeat(string look)
+        {
+            Character a = Patient(look); if (a == null || a.consult) return;
+            DeskDef d = Scene.desk;
+            a.script = null; a.x = d.ptX; a.z = d.ptZ; a.yaw = 0; a.yawT = 0; a.state = "sit"; a.consult = true;
         }
         public void Emote(string look, string emo)
         {
@@ -391,12 +411,26 @@ namespace SecondOpinion
             SceneDef sc = Scene; DeskDef d = sc.desk;
             Vector2 from = new Vector2(d.ptX - 0.6f, d.ptZ + 0.05f);
             List<Vector2> p = view.nav.PathFor(from.x, from.y, new List<Vector2Int> { d.door }) ?? new List<Vector2>();
-            Character.CharScript s = new Character.CharScript { wait = fast ? 0.1f : 0.4f, speed = fast ? 2.4f : 1.6f };
+            Character.CharScript s = new Character.CharScript { wait = fast ? 0.1f : 0.25f, speed = fast ? 3.2f : 2.6f };
             s.pts.Add(from); s.pts.AddRange(p); s.pts.Add(new Vector2((d.door.x + 0.5f) * sc.S, (d.door.y + 1.2f) * sc.S));
             s.done = () => { a.visible = false; view.actors.Remove(a); UnityEngine.Object.Destroy(a.gameObject); };
             a.script = s;
         }
         /// <summary>A visitor walks in from the door to the patient's side of the desk.</summary>
+        /// <summary>A patient who was not in the waiting room (Nonna on Day 7): comes in through the door and sits down.</summary>
+        public void Arrive(string look, Action arrived)
+        {
+            SceneDef sc = Scene; DeskDef d = sc.desk;
+            Character a = view.Spawn(new ActorDef { look = look, x = (d.door.x + 0.5f) * sc.S, z = (d.door.y + 1.1f) * sc.S, yaw = Mathf.PI, role = "patient" });
+            a.hold = null;
+            List<Vector2> p = view.nav.PathFor(a.x, (d.door.y + 0.5f) * sc.S, new List<Vector2Int> { d.approach }) ?? new List<Vector2>();
+            Character.CharScript s = new Character.CharScript { wait = 0.15f, speed = 2.0f };
+            s.pts.Add(new Vector2(a.x, (d.door.y + 0.5f) * sc.S)); s.pts.AddRange(p); s.pts.Add(new Vector2(d.ptX - 0.55f, d.ptZ + 0.05f)); s.pts.Add(new Vector2(d.ptX, d.ptZ));
+            s.done = () => { a.state = "sit"; a.yawT = 0; a.consult = true; if (arrived != null) arrived(); };
+            a.script = s;
+            used.Add("pt_" + look);
+        }
+
         public Character Visitor(string look, Action arrived)
         {
             SceneDef sc = Scene; DeskDef d = sc.desk;

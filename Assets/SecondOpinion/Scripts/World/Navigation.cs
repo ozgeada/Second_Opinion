@@ -30,7 +30,7 @@ namespace SecondOpinion
 
         public bool Walkable(int x, int z, bool target)
         {
-            return x >= 0 && z >= 0 && x < sc.W && z < sc.H && !block.Contains(Key(x, z)) && (!doorTiles.Contains(Key(x, z)) || target);
+            return x >= 0 && z >= 0 && x < sc.W && z < sc.H && !block.Contains(Key(x, z));
         }
 
         List<Vector2Int> Bfs(int sx, int sz, List<Vector2Int> goals)
@@ -81,9 +81,7 @@ namespace SecondOpinion
             for (int k = 1; k < n; k++)
             {
                 float x = a.x + (b.x - a.x) * k / n, z = a.y + (b.y - a.y) * k / n;
-                if (Hits(x, z, 0.3f) || OutOfBounds(x, z, 0.05f)) return false;
-                int tk = Key(Mathf.FloorToInt(x / S), Mathf.FloorToInt(z / S));
-                if (doorTiles.Contains(tk) && tk != goalKey) return false;
+                if (Hits(x, z, 0.28f) || OutOfBounds(x, z, 0.05f)) return false;
             }
             return true;
         }

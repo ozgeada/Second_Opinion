@@ -8,7 +8,7 @@
  "startSavings": 140,
  "eveningActions": 2,
  "testCap": 4,
- "intro": "Wednesday, 8:20. Grey light. Panacea went live at midnight.",
+ "intro": "Wednesday, 8:20. Cold, bright sun on the square. Panacea went live at midnight.",
  "introLine": "Patients now arrive with app reports, and the lab takes only four tests from you today.",
  "startScene": "flat",
  "rule": "Panacea pilot: lab tests capped at 4 a day. An app report is not a diagnosis.",
@@ -37,7 +37,7 @@
    "persona": "",
    "trust": 55,
    "skill": "Accessing care without an app",
-   "enter": "Gino Ferri, 81, takes off a wet cap and lays a folded letter on the desk like a parcel.",
+   "enter": "Gino Ferri, 81, takes off his cap and lays a folded letter on the desk like a parcel.",
    "complaint": "Dottoressa, {{c_app|the letter says I need the app, or I can't see a doctor}}. I ran out of my pressure tablets on Sunday.",
    "complaintEmo": "anxious",
    "tips": [
@@ -537,7 +537,7 @@
    "persona": "",
    "trust": 50,
    "skill": "Knowing when an app is the wrong tool",
-   "enter": "Luca Ferraro, 52, sits down carefully. He is grey and damp, and not from the rain.",
+   "enter": "Luca Ferraro, 52, sits down carefully. He is grey and sweating, on a cold morning.",
    "complaint": "Pressure in my chest since the depot stairs. {{c_reflux|Panacea says it's reflux, low risk}}. {{c_antacid|I just need something for the heartburn}}, I've got the 11:40 run.",
    "complaintEmo": "calm",
    "chips": [
@@ -1353,7 +1353,7 @@
    "lines": [
     {
      "who": "Elena",
-     "text": "Someone has taped a Panacea flyer to the fountain. It's already soaked."
+     "text": "Someone has taped a Panacea flyer to the fountain. It curls in the sun."
     }
    ],
    "once": true
@@ -1567,6 +1567,72 @@
    "id": "bed",
    "phase": "evening",
    "action": "bed"
+  },
+  {
+   "id": "nadia",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Nadia",
+     "text": "Dr. Benassi stood right there on his last morning, arguing on the phone. ‘Scores don't make patients,’ he said."
+    },
+    {
+     "who": "Nadia",
+     "text": "Then he paid for everyone's coffee and left. Forty years, and no goodbye."
+    }
+   ]
+  },
+  {
+   "id": "nadia",
+   "phase": "evening",
+   "lines": [
+    {
+     "who": "Nadia",
+     "text": "Half the town couldn't book the doctor without the app today. They came here to complain instead. I should charge."
+    }
+   ]
+  },
+  {
+   "id": "bartv",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "TV",
+     "text": "An ad: ‘PANACEA · 9 out of 10 users feel healthier!’"
+    },
+    {
+     "who": "Elena",
+     "text": "Feel. Not are. A survey of its own users."
+    }
+   ],
+   "spot": "survey",
+   "spotMsg": "a satisfaction survey dressed up as proof",
+   "once": true
+  },
+  {
+   "id": "barpaper",
+   "phase": "any",
+   "action": "newspaper"
+  },
+  {
+   "id": "bacheca",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Notice",
+     "text": "‘Can't use the app? Ask at your clinic.’ In tiny print, at the very bottom of a big blue flyer."
+    }
+   ]
+  },
+  {
+   "id": "regular",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Signor Aldo",
+     "text": "The app says my stress score is HIGH. I'm retired! What stress? The only stress I have is the app."
+    }
+   ]
   }
  ],
  "board": [

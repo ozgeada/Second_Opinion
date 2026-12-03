@@ -16,6 +16,10 @@ namespace SecondOpinion
         ScrollRect logScroll, itemsScroll, actScroll;
         Text dayT, clockT, focusT, earnedT, queueT, ptName, ptMeta, ptSkill, trustVal, avatarT, inspectHint, flashT;
         Image avatar, trustFill; RectTransform trustBox, trustBar;
+        RectTransform bubble; Text bubbleWho, bubbleText;
+        static readonly Color DeskPaper = new Color(0.965f, 0.94f, 0.894f, 0.97f);
+        // layout (reference pixels at 1920x1080): side panels, the actions strip and the speech bubble
+        const float LeftW = 480f, RightW = 440f, ActH = 340f, TopH = 100f, BubbleH = 118f;
         float flashUntil, inspectSince, glowUntil;
         readonly HashSet<string> glowIds = new HashSet<string>();
         readonly List<KeyValuePair<string, Button>> claimPills = new List<KeyValuePair<string, Button>>();
@@ -46,8 +50,8 @@ namespace SecondOpinion
             UIKit.Btn(top, "Menu", () => G.OpenMenu(), small);
             hl["hud"] = top;
             // left: patient + notes
-            Image lp = UIKit.Panel(root, "Left", UIKit.Paper); left = lp.rectTransform;
-            left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(0, 1); left.pivot = new Vector2(0, 0.5f); left.offsetMin = new Vector2(20, 20); left.offsetMax = new Vector2(560, -100);
+            Image lp = UIKit.Panel(root, "Left", DeskPaper); left = lp.rectTransform;
+            left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(0, 1); left.pivot = new Vector2(0, 0.5f); left.offsetMin = new Vector2(20, 20); left.offsetMax = new Vector2(20 + LeftW, -TopH);
             VerticalLayoutGroup lv = UIKit.V(lp, 10, 18); lv.childForceExpandHeight = false;
             RectTransform head = UIKit.Node(left, "Patient"); HorizontalLayoutGroup hh = UIKit.H(head, 14); hh.childAlignment = TextAnchor.MiddleLeft;
             avatar = UIKit.Panel(head, "Avatar", UIKit.Teal); avatar.sprite = UIKit.Circle; UIKit.LE(avatar, 72, 72);
@@ -67,19 +71,27 @@ namespace SecondOpinion
             logScroll = UIKit.Scroll(left, out logContent, 12, 4); UIKit.LE(logScroll, -1, -1, -1, 1);
             nh.raycastTarget = false;
             // right: items on the desk
-            Image rp = UIKit.Panel(root, "Right", UIKit.Paper); right = rp.rectTransform;
-            right.anchorMin = new Vector2(1, 0); right.anchorMax = new Vector2(1, 1); right.pivot = new Vector2(1, 0.5f); right.offsetMin = new Vector2(-540, 20); right.offsetMax = new Vector2(-20, -100);
+            Image rp = UIKit.Panel(root, "Right", DeskPaper); right = rp.rectTransform;
+            right.anchorMin = new Vector2(1, 0); right.anchorMax = new Vector2(1, 1); right.pivot = new Vector2(1, 0.5f); right.offsetMin = new Vector2(-20 - RightW, 20); right.offsetMax = new Vector2(-20, -TopH);
             VerticalLayoutGroup rv = UIKit.V(rp, 10, 18); rv.childForceExpandHeight = false;
             UIKit.Label(right, "ON THE DESK", 17, UIKit.Teal, UIKit.Bold);
             inspectHint = UIKit.Label(right, "", 19, UIKit.Claim, UIKit.Semi);
             itemsScroll = UIKit.Scroll(right, out itemsContent, 12, 2); UIKit.LE(itemsScroll, -1, -1, -1, 1);
             // bottom: actions
-            Image bp = UIKit.Panel(root, "Actions", UIKit.Hex("#fbf8f1f2")); bottom = bp.rectTransform;
-            bottom.anchorMin = new Vector2(0, 0); bottom.anchorMax = new Vector2(1, 0); bottom.pivot = new Vector2(0.5f, 0); bottom.offsetMin = new Vector2(580, 20); bottom.offsetMax = new Vector2(-560, 450);
+            Image bp = UIKit.Panel(root, "Actions", DeskPaper); bottom = bp.rectTransform;
+            bottom.anchorMin = new Vector2(0, 0); bottom.anchorMax = new Vector2(1, 0); bottom.pivot = new Vector2(0.5f, 0); bottom.offsetMin = new Vector2(40 + LeftW, 20); bottom.offsetMax = new Vector2(-40 - RightW, 20 + ActH);
             actScroll = UIKit.Scroll(bottom, out actContent, 10, 16); UIKit.Stretch(actScroll.GetComponent<RectTransform>());
             flashT = UIKit.Label(root, "", 23, UIKit.White, UIKit.Semi, TextAnchor.MiddleCenter);
-            RectTransform fr = flashT.rectTransform; fr.anchorMin = new Vector2(0, 0); fr.anchorMax = new Vector2(1, 0); fr.pivot = new Vector2(0.5f, 0); fr.offsetMin = new Vector2(580, 460); fr.offsetMax = new Vector2(-560, 510);
+            RectTransform fr = flashT.rectTransform; fr.anchorMin = new Vector2(0, 0); fr.anchorMax = new Vector2(1, 0); fr.pivot = new Vector2(0.5f, 0); fr.offsetMin = new Vector2(40 + LeftW, 30 + ActH); fr.offsetMax = new Vector2(-40 - RightW, 80 + ActH);
             Outline o = flashT.gameObject.AddComponent<Outline>(); o.effectColor = new Color(0, 0, 0, 0.85f); o.effectDistance = new Vector2(2, -2);
+            // the patient's latest words and mood, above their head in the 3D view
+            Image bub = UIKit.Panel(root, "Bubble", new Color(0.08f, 0.12f, 0.15f, 0.86f)); bubble = bub.rectTransform;
+            bubble.anchorMin = new Vector2(0, 1); bubble.anchorMax = new Vector2(1, 1); bubble.pivot = new Vector2(0.5f, 1);
+            bubble.offsetMin = new Vector2(60 + LeftW, -TopH - 8 - BubbleH); bubble.offsetMax = new Vector2(-60 - RightW, -TopH - 8);
+            VerticalLayoutGroup bv2 = UIKit.V(bub, 4, 16); bv2.childForceExpandHeight = false;
+            bubbleWho = UIKit.Label(bubble, "", 18, UIKit.Amber, UIKit.Bold);
+            bubbleText = UIKit.Label(bubble, "", 22, UIKit.White, UIKit.Regular);
+            bubble.gameObject.SetActive(false);
             root.gameObject.SetActive(false);
         }
 
@@ -87,12 +99,31 @@ namespace SecondOpinion
         public Rect Gap()
         {
             float s = canvas.scaleFactor > 0 ? canvas.scaleFactor : 1f;
-            float x0 = 580 * s, x1 = Screen.width - 560 * s, y0 = 470 * s, y1 = Screen.height - 100 * s;
+            float x0 = (40 + LeftW) * s, x1 = Screen.width - (40 + RightW) * s, y0 = (90 + ActH) * s, y1 = Screen.height - (TopH + 16 + BubbleH) * s;
             if (x1 - x0 < 120) { x0 = 0; x1 = Screen.width; }
             return new Rect(x0, y0, Mathf.Max(1, x1 - x0), Mathf.Max(1, y1 - y0));
         }
 
-        public void Show(bool on) { root.gameObject.SetActive(on); }
+        public void Show(bool on) { root.gameObject.SetActive(on); if (!on && bubble != null) bubble.gameObject.SetActive(false); }
+
+        static readonly Dictionary<string, string> FEEL = new Dictionary<string, string> {
+            { "calm", "calm" }, { "anxious", "worried" }, { "defensive", "defensive" }, { "annoyed", "annoyed" }, { "relieved", "relieved" }, { "curious", "curious" } };
+        static readonly Dictionary<string, string> FEELC = new Dictionary<string, string> {
+            { "calm", "#bcd6d2" }, { "anxious", "#ffcf7a" }, { "defensive", "#ffb08a" }, { "annoyed", "#ff9a8a" }, { "relieved", "#9fe0b0" }, { "curious", "#a9c8ff" } };
+        /// <summary>The speech bubble over the 3D view: what the patient just said, and how they feel.</summary>
+        void Bubble(string text, string emo)
+        {
+            if (bubble == null) return;
+            if (!A.Has(text)) { bubble.gameObject.SetActive(false); return; }
+            string plain = UIKit.Plain(text);
+            if (plain.Length > 170) { int cut = plain.LastIndexOf(' ', 165); plain = plain.Substring(0, cut > 60 ? cut : 165) + "…"; }
+            string name = v != null ? v.c.name.Split(' ')[0] : "";
+            string f, fc;
+            if (A.Has(emo) && FEEL.TryGetValue(emo, out f)) { FEELC.TryGetValue(emo, out fc); bubbleWho.text = name + "  <color=" + fc + ">· " + f + "</color>"; }
+            else bubbleWho.text = name;
+            bubbleText.text = A.Has(emo) ? "“" + plain + "”" : "<i>" + plain + "</i>";
+            bubble.gameObject.SetActive(true);
+        }
 
         public void Tick()
         {
@@ -112,7 +143,7 @@ namespace SecondOpinion
             G.Town.Ctl.DeskBegin();
             G.Rig.SetMode(CamMode.Desk);
             Show(true); G.TownUI.Show(false);
-            Synth.Music("desk"); Synth.Rain(0.04f, true);
+            Synth.Music("desk"); Synth.Rain(Weather.Rain ? 0.04f : 0f, true);
             v = null; UIKit.Clear(logContent); claimPills.Clear();
             Sys(UIKit.Clock(R.clock) + " · The clinic opens. " + R.Total + " patient" + (R.Total == 1 ? "" : "s") + " wait outside.");
             RenderAll();
@@ -127,6 +158,12 @@ namespace SecondOpinion
             DayData d = R.data;
             dayT.text = d.name + " · " + d.weekday + "\n<size=17>" + d.title + "</size>";
             clockT.text = UIKit.Clock(R.clock); clockT.color = R.clock >= R.close && !G.IsTutorialDay ? UIKit.Hex("#ff9a8a") : UIKit.White;
+            if (v != null && v.c.limit > 0 && !v.arriving && !v.done)
+            {
+                // a timed emergency: the clock becomes a countdown
+                int left = v.c.limit - (R.clock - v.start);
+                clockT.text = Mathf.Max(0, left) + " min left"; clockT.color = left <= 5 ? UIKit.Hex("#ff6b5a") : UIKit.Amber;
+            }
             int maxF = Mathf.Max(3, R.focus);
             focusT.text = "Focus " + R.focus + " / " + maxF;
             earnedT.text = "Earned " + UIKit.Money(R.earned);
@@ -138,6 +175,7 @@ namespace SecondOpinion
         {
             if (v == null)
             {
+                if (bubble != null) bubble.gameObject.SetActive(false);
                 bool more = R.queue < R.Total;
                 CaseData nx = more ? NextCase() : null;
                 avatar.color = more ? UIKit.Hex("#9aa8a6") : UIKit.Teal; avatarT.text = more ? Initials(nx.name) : "OK";
@@ -149,7 +187,7 @@ namespace SecondOpinion
             CaseData c = v.c;
             avatar.color = Pal.Hex(Looks.Get(c.who).top); avatarT.text = Initials(c.name);
             ptName.text = c.name; ptMeta.text = c.age + " · " + c.job + (A.Has(c.persona) ? " · persona" : "");
-            ptSkill.text = "Skill: " + c.skill; trustBox.gameObject.SetActive(true); RenderTrust();
+            ptSkill.text = A.Has(c.skill) && c.skill.StartsWith("Everyday") ? c.skill : "Skill: " + c.skill; trustBox.gameObject.SetActive(true); RenderTrust();
         }
         static string Initials(string n) { string s = ""; foreach (string w in n.Split(' ')) if (w.Length > 0) s += w[0]; return s; }
         void RenderTrust()
@@ -162,6 +200,26 @@ namespace SecondOpinion
         void Trust(int d) { if (v == null) return; v.trust = Mathf.Clamp(v.trust + d, 0, 100); RenderTrust(); }
 
         CaseData NextCase() { return G.Data.Case(R.data, R.data.queue[R.queue]); }
+        /// <summary>Index of the first emergency still in the queue (a case with a time limit), or -1.</summary>
+        int UrgentIndex()
+        {
+            for (int i = R.queue; i < R.Total; i++) { CaseData c = G.Data.Case(R.data, R.data.queue[i]); if (c != null && c.limit > 0) return i; }
+            return -1;
+        }
+        /// <summary>After closing time, the patients before an emergency go home unseen; the emergency is still seen.</summary>
+        void SkipTo(int idx)
+        {
+            for (int i = R.queue; i < idx; i++)
+            {
+                CaseData c = G.Data.Case(R.data, R.data.queue[i]); if (c == null) continue;
+                VisitRecord r = new VisitRecord { day = R.data.day, id = c.id, name = c.name, persona = c.persona, o = "unseen", why = "Went home unseen.", fee = 0, check = c.check };
+                if (c.domain != null && A.Has(c.domain.k)) { r.domainK = c.domain.k; r.domainFrom = c.domain.from; }
+                R.results.Add(r); G.State.history.Add(r);
+                Character p = G.Town.Ctl.Patient(c.who); if (p != null) G.Town.Ctl.WalkOut(p, false);
+            }
+            if (idx > R.queue) Sys(UIKit.Clock(R.clock) + " · Closing time: the others go home. One more patient is on her way.");
+            R.queue = idx;
+        }
 
         // ---------- the notes ----------
         void Sys(string text)
@@ -185,7 +243,7 @@ namespace SecondOpinion
                 foreach (KeyValuePair<string, string> kv in p.terms) G.UI.TermPill(row, kv.Key, kv.Value);
             }
             ScrollDown();
-            if (!elena && v != null) { if (A.Has(emo)) { v.emo = emo; G.Town.Ctl.Emote(v.c.who, emo); } G.Town.Ctl.SpeakPatient(v.c.who); }
+            if (!elena && v != null) { if (A.Has(emo)) { v.emo = emo; G.Town.Ctl.Emote(v.c.who, emo); } G.Town.Ctl.SpeakPatient(v.c.who); Bubble(text, A.Has(emo) ? emo : v.emo); }
             if (elena) G.Town.Ctl.SpeakElena();
         }
         void ClaimPill(Transform row, string id, string label)
@@ -262,7 +320,7 @@ namespace SecondOpinion
         RectTransform Row(string label)
         {
             RectTransform r = UIKit.Node(actContent, "Row"); HorizontalLayoutGroup h = UIKit.H(r, 12, 0, TextAnchor.UpperLeft);
-            Text t = UIKit.Label(r, label.ToUpperInvariant(), 17, UIKit.Teal, UIKit.Bold); UIKit.LE(t, 96);
+            Text t = UIKit.Label(r, label.ToUpperInvariant(), 17, UIKit.Teal, UIKit.Bold); UIKit.LE(t, 118);
             RectTransform chips = UIKit.Node(r, "Chips"); UIKit.Flow(chips, 8, 8); UIKit.LE(chips, -1, -1, 1);
             return chips;
         }
@@ -281,6 +339,7 @@ namespace SecondOpinion
             if (v == null)
             {
                 bool closed = !G.IsTutorialDay && R.clock >= R.close;
+                if (closed && R.queue < R.Total) { int ui = UrgentIndex(); if (ui >= 0) { if (ui > R.queue) SkipTo(ui); closed = false; } }
                 RectTransform box = UIKit.Node(actContent, "Between"); VerticalLayoutGroup bv = UIKit.V(box, 14, 10, TextAnchor.MiddleCenter); bv.childForceExpandWidth = false;
                 if (R.queue >= R.Total || closed)
                 {
@@ -295,8 +354,14 @@ namespace SecondOpinion
                 }
                 return;
             }
+            if (v.arriving)
+            {
+                RectTransform wbox = UIKit.Node(actContent, "Arriving"); VerticalLayoutGroup wv = UIKit.V(wbox, 10, 10, TextAnchor.MiddleCenter); wv.childForceExpandWidth = false;
+                UIKit.Label(wbox, "<b>" + v.c.name + "</b> is coming in and sitting down…", 24, UIKit.Ink, UIKit.Regular, TextAnchor.MiddleCenter);
+                return;
+            }
             CaseData cc = v.c; bool done = v.done;
-            RectTransform ask = Row("Ask");
+            RectTransform ask = Row("1 · Ask");
             foreach (ChipData ch in A.Of(cc.chips))
             {
                 if (A.Has(ch.showIf) && !Rules.Token(ch.showIf, v, G.State)) continue;
@@ -304,7 +369,7 @@ namespace SecondOpinion
                 Button b = Tool(ask, "chip:" + id, ch.q, 3, asked || done, () => Chip(id));
                 if (asked) UIKit.BtnText(b).color = UIKit.Ink2;
             }
-            RectTransform ex = Row("Examine");
+            RectTransform ex = Row("2 · Examine");
             foreach (ExamData e in A.Of(cc.exams))
             {
                 if (A.Has(e.showIf) && !Rules.Token(e.showIf, v, G.State)) continue;
@@ -322,7 +387,7 @@ namespace SecondOpinion
             }
             hl["inspect"] = Tool(ex, null, v.inspect ? "Inspect: ON  (Space)" : "Inspect  (Space)", null, done, ToggleInspect, new UIKit.Style { bg = v.inspect ? UIKit.Amber : UIKit.Hex("#fbe9dc"), fg = UIKit.Ink, size = 19, h = 40, padX = 14 }).GetComponent<RectTransform>();
             hl["focus"] = Tool(ex, null, "Deduction  ·  1 Focus", null, done || R.focus <= 0 || v.ded >= A.Of(cc.deductions).Length, Focus, new UIKit.Style { bg = UIKit.Hex("#ece4f6"), fg = UIKit.Ink, size = 19, h = 40, padX = 14 }).GetComponent<RectTransform>();
-            RectTransform expl = Row("Explain");
+            RectTransform expl = Row("3 · Explain");
             foreach (ApproachData ap in A.Of(G.Data.common.approaches))
             {
                 string id = ap.id; Tool(expl, "appr:" + id, ap.name, ap.min, done, () => Counsel(id));
@@ -332,7 +397,7 @@ namespace SecondOpinion
                 if (!s.walk || !SpecialVisible(s)) continue;
                 string id = s.id; Tool(expl, "special:" + id, s.name, s.min, done, () => Special(id), UIKit.Danger);
             }
-            RectTransform dec = Row("Decide");
+            RectTransform dec = Row("4 · Decide");
             StampBtn(dec, "treat", "Treat", "#c96f4a", done);
             StampBtn(dec, "order", "Order test", "#4f6fa8", done);
             StampBtn(dec, "refer", "Refer", "#7a5aa0", done);
@@ -366,13 +431,18 @@ namespace SecondOpinion
         void TickClock(int min)
         {
             R.clock += min; RenderHud();
-            if (!G.IsTutorialDay && R.clock >= R.close && !R.closingWarned) { R.closingWarned = true; Sys(UIKit.Clock(R.close) + " · The clinic is closing. Finish this patient; anyone still waiting goes home."); }
+            if (v != null && v.c.limit > 0 && !v.done && !v.arriving && !v.late && R.clock - v.start >= v.c.limit)
+            {
+                v.late = true; Synth.Sfx("wrong");
+                Sys("Time is up. " + v.c.name.Split(' ')[0] + " is paler, and the bleeding hasn't stopped. Decide now.");
+            }
+            if (!G.IsTutorialDay && R.clock >= R.close && !R.closingWarned && (v == null || v.c.limit <= 0)) { R.closingWarned = true; Sys(UIKit.Clock(R.close) + " · The clinic is closing. Finish this patient; anyone still waiting goes home."); }
         }
 
         // ---------- a visit ----------
         void CallIn()
         {
-            if (!G.IsTutorialDay && R.clock >= R.close) { RenderActions(); return; }
+            if (!G.IsTutorialDay && R.clock >= R.close && NextCase().limit <= 0) { RenderActions(); return; }
             CaseData c = NextCase();
             if (A.Has(c.cut))
             {
@@ -393,29 +463,42 @@ namespace SecondOpinion
             idleTipShown = false;
             R.closingWarned = R.clock >= R.close;
             TickClock(2); Synth.Music("desk");
-            G.Town.Ctl.Call(c.who, null);
             UIKit.Clear(logContent); claimPills.Clear();
             string enter = c.enter; foreach (CondText e in A.Of(c.enterIf)) if (Rules.Token(e.need, null, G.State)) { enter = e.text; break; }
             string comp = c.complaint; foreach (CondText e in A.Of(c.complaintIf)) if (Rules.Token(e.need, null, G.State)) { comp = e.text; break; }
             RenderPatient();
-            Sys(UIKit.Clock(R.clock - 2) + " · " + enter);
-            Log(false, comp, A.Has(c.complaintEmo) ? c.complaintEmo : "calm");
-            foreach (string it in A.Of(c.startItems)) AddItem(it, true);
-            foreach (CondItems si in A.Of(c.startIf)) if (Rules.Token(si.need, null, G.State)) foreach (string it in A.Of(si.items)) AddItem(it, true);
+            // the patient walks in first; they speak once they are sitting at the desk
+            Visit thisVisit = v; thisVisit.arriving = true;
+            Bubble(c.name.Split(' ')[0] + " is coming in…", null);
             RenderItems(); RenderActions();
-            Hook("start");
-            G.Tut.Fire("callIn");
+            Action seated = () =>
+            {
+                if (v != thisVisit || !thisVisit.arriving) return;
+                thisVisit.arriving = false; thisVisit.start = R.clock;
+                G.Town.Ctl.SnapSeat(c.who);
+                if (c.limit > 0) { Synth.Sfx("bad"); Sys("Emergency · " + c.limit + " minutes. The countdown replaces the clock."); }
+                Sys(UIKit.Clock(R.clock - 2) + " · " + enter);
+                Log(false, comp, A.Has(c.complaintEmo) ? c.complaintEmo : "calm");
+                foreach (string it in A.Of(c.startItems)) AddItem(it, true);
+                foreach (CondItems si in A.Of(c.startIf)) if (Rules.Token(si.need, null, G.State)) foreach (string it in A.Of(si.items)) AddItem(it, true);
+                RenderItems(); RenderActions();
+                Hook("start");
+                G.Tut.Fire("callIn");
+            };
+            if (c.late) G.Town.Ctl.Arrive(c.who, seated); else G.Town.Ctl.Call(c.who, seated);
+            G.RunAfter(c.late ? 6f : 5f, seated);   // never keep the player waiting if the walk gets stuck
         }
 
         void Chip(string id)
         {
-            if (v == null || v.done || v.chips.Contains(id)) return;
+            if (v == null || v.arriving || v.done || v.chips.Contains(id)) return;
             ChipData ch = null; foreach (ChipData x in A.Of(v.c.chips)) if (x.id == id) ch = x; if (ch == null) return;
             v.chips.Add(id); TickClock(3);
             Log(true, A.Has(ch.el) ? ch.el : ch.q); Log(false, ch.a, ch.emo);
             Trust(ch.trust != 0 ? ch.trust : 2);
             foreach (string it in A.Of(ch.items)) AddItem(it, false);
             if (A.Of(ch.items).Length > 0) Hook("chipItems");
+            if (A.Has(ch.clue) && !G.State.Clue(ch.clue)) { G.State.AddClue(ch.clue); G.RunAfter(0.6f, () => G.UI.Flash(A.Has(ch.clueMsg) ? ch.clueMsg : "Clue found.")); Synth.Sfx("chime"); }
             if (A.Has(ch.unlock)) Hook("unlock:" + ch.unlock);
             RenderActions();
             G.Tut.Fire("chip:" + id);
@@ -423,7 +506,7 @@ namespace SecondOpinion
 
         void Exam(string id)
         {
-            if (v == null || v.done || v.exams.Contains(id)) return;
+            if (v == null || v.arriving || v.done || v.exams.Contains(id)) return;
             ExamData e = null; foreach (ExamData x in A.Of(v.c.exams)) if (x.id == id) e = x; if (e == null) return;
             v.exams.Add(id); TickClock(e.min); Synth.Sfx("cuff"); G.Town.Ctl.Gesture();
             Sys(e.line); AddItem(e.item, true); v.examined.Add(e.item);
@@ -435,7 +518,7 @@ namespace SecondOpinion
 
         void Test(string id)
         {
-            if (v == null || v.done || v.tests.Contains(id)) return;
+            if (v == null || v.arriving || v.done || v.tests.Contains(id)) return;
             TestData t = null; foreach (TestData x in A.Of(v.c.tests)) if (x.id == id) t = x; if (t == null) return;
             int cap = R.data.testCap;
             if (cap > 0 && R.testsUsed >= cap) { Flash("Lab limit reached: " + cap + " tests a day under the Panacea pilot. Decide with what you have."); return; }
@@ -446,7 +529,7 @@ namespace SecondOpinion
 
         void Special(string id)
         {
-            if (v == null || v.done) return;
+            if (v == null || v.arriving || v.done) return;
             SpecialData s = null; foreach (SpecialData x in A.Of(v.c.specials)) if (x.id == id) s = x; if (s == null) return;
             if (s.walk) { TickClock(s.min); Log(true, s.el); Log(false, s.pt, "annoyed"); Trust(s.trust); WalkOut(); return; }
             if (s.end) { TickClock(s.min); Log(true, s.el); Log(false, s.pt, "annoyed"); Trust(s.trust); Finish("push", s.label, s.o, s.why); return; }
@@ -463,7 +546,7 @@ namespace SecondOpinion
 
         void ToggleInspect()
         {
-            if (v == null || v.done) return;
+            if (v == null || v.arriving || v.done) return;
             v.inspect = !v.inspect; v.sel = null; inspectSince = Time.unscaledTime;
             Synth.Sfx("click");
             RenderItems(); RenderActions(); RestyleClaims();
@@ -473,7 +556,7 @@ namespace SecondOpinion
 
         void SelectClaim(string k)
         {
-            if (v == null || v.done) return;
+            if (v == null || v.arriving || v.done) return;
             if (!v.inspect) { ToggleInspect(); }
             v.sel = k; Synth.Sfx("click");
             RestyleClaims(); RenderItems();
@@ -481,10 +564,18 @@ namespace SecondOpinion
 
         void ClickItem(string id)
         {
-            if (v == null || v.done) return;
+            if (v == null || v.arriving || v.done) return;
+            if (v.inspect && v.sel == null && !v.examined.Contains(id))
+            {
+                // a closed card opens first, even in inspect mode
+                v.examined.Add(id); TickClock(1); Synth.Sfx("page"); RenderItems();
+                Hook("examine:" + id); G.Tut.Fire("examined:" + id);
+                return;
+            }
             if (v.inspect)
             {
                 if (v.sel == null) { Flash("First click what the patient said (a claim in the notes), then an item."); return; }
+                v.examined.Add(id);
                 TickClock(2);
                 LinkData L = null; foreach (LinkData l in A.Of(v.c.links)) if (l.claim == v.sel && Array.IndexOf(A.Of(l.items), id) >= 0) L = l;
                 if (L != null && !v.linked.Contains(L.claim))
@@ -509,7 +600,7 @@ namespace SecondOpinion
 
         void Focus()
         {
-            if (v == null || v.done) return;
+            if (v == null || v.arriving || v.done) return;
             DeductionData[] ds = A.Of(v.c.deductions);
             if (v.ded >= ds.Length || R.focus <= 0) return;
             DeductionData d = ds[v.ded]; R.focus--; v.ded++; RenderHud(); RenderActions(); Synth.Sfx("chime");
@@ -530,7 +621,7 @@ namespace SecondOpinion
 
         void Counsel(string id)
         {
-            if (v == null || v.done) return;
+            if (v == null || v.arriving || v.done) return;
             CaseData c = v.c; ApproachData ap = G.Data.Approach(id); if (ap == null) return;
             CounselData r = null; foreach (CounselData x in A.Of(c.counsel)) if (x.approach == id) r = x;
             if (r == null) r = new CounselData { approach = id, r = "neutral", re = "Mm. OK.", emo = "calm" };
@@ -560,7 +651,7 @@ namespace SecondOpinion
         // ---------- stamps ----------
         void Stamp(string kind)
         {
-            if (v == null || v.done) return;
+            if (v == null || v.arriving || v.done) return;
             CaseData c = v.c; string first = c.name.Split(' ')[0];
             if (kind == "treat" || kind == "refer")
             {
@@ -617,6 +708,11 @@ namespace SecondOpinion
                 string[] ev = Rules.Evaluate(c, v, G.State, kind, option);
                 if (ev != null) { o = ev[0]; why = ev[1]; }
                 else { o = "acceptable"; why = "A safe decision, though not the best one."; }
+            }
+            if (c.limit > 0 && o == "correct" && R.clock - v.start > c.limit)
+            {
+                o = "acceptable";
+                why = "The right decision, but it took " + (R.clock - v.start) + " of her " + c.limit + " minutes. " + why;
             }
             int unn = 0; foreach (TestData t in A.Of(c.tests)) if (v.tests.Contains(t.id) && !t.ok) unn++;
             bool lit = Rules.Literacy(c, v, G.State);

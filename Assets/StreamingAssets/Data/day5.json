@@ -35,229 +35,201 @@
    "age": 44,
    "job": "Accountant",
    "persona": "",
-   "trust": 50,
-   "skill": "An app that listens",
+   "trust": 55,
+   "skill": "Everyday visit: the flu jab",
    "trustIf": [
     {
      "need": "prev:paola1:correct",
-     "value": 65
+     "value": 70
     }
    ],
-   "enter": "Paola Ricci, 44, sits down already holding out her phone, the screen red.",
-   "complaint": "{{c_stroke|Panacea says my stroke risk is HIGH}}. I checked your red-flags list first, I have none. But it's red, Dottoressa. Red!",
-   "complaintEmo": "anxious",
+   "enter": "Paola Ricci, 44, sits down and is already rolling up her left sleeve.",
+   "complaint": "Just the flu jab today, Dottoressa. Only, I've got a bit of a cold, {{c_cold|so maybe I can't have it today?}}",
+   "complaintEmo": "calm",
    "complaintIf": [
     {
-     "need": "!prev:paola1:correct",
-     "text": "{{c_stroke|Panacea says my stroke risk is HIGH}}. Red! I haven't slept again. First a tumour, now this."
+     "need": "prev:paola1:correct",
+     "text": "No tumours this week, I promise. I slept, I stopped googling at night. I've come for the flu jab. Only, I've got a bit of a cold, {{c_cold|so maybe I can't have it today?}}"
     }
-   ],
-   "tips": [
-    {
-     "on": "start",
-     "id": "D5a"
-    }
-   ],
-   "startItems": [
-    "report"
    ],
    "chips": [
     {
-     "id": "inputs",
-     "q": "What did it base the score on?",
-     "a": "Age, my steps, and ‘voice stress’. {{c_listen|It listens to help me}}, it says.",
-     "items": [
-      "perms"
-     ],
-     "emo": "curious"
-    },
-    {
-     "id": "flags",
-     "q": "Any weakness, numbness, speech or vision trouble?",
-     "a": "None. I know the list now.",
+     "id": "fever",
+     "q": "Any fever, or do you feel properly ill?",
+     "a": "No fever. A runny nose since Tuesday, that's all.",
      "emo": "calm"
     },
     {
-     "id": "rec",
-     "q": "What does it suggest?",
-     "a": "CardioShield, €34 a month. From Veridane.",
-     "emo": "annoyed"
+     "id": "allergy",
+     "q": "Any allergies, or a bad reaction to a vaccine before?",
+     "a": "Never. I had the jab last year, just a sore arm.",
+     "emo": "calm"
+    },
+    {
+     "id": "meds",
+     "q": "Do you take any medicines?",
+     "a": "Only the pill.",
+     "emo": "calm"
+    },
+    {
+     "id": "why",
+     "q": "What made you come for it?",
+     "a": "My mother is eighty. I see her every Sunday.",
+     "emo": "relieved",
+     "trust": 4
     }
    ],
    "items": [
     {
-     "id": "report",
-     "t": "Panacea report",
-     "b": "Stroke risk: HIGH (81/100)\nInputs: age, steps, ‘voice stress markers’ (microphone)\nRecommended: Veridane CardioShield, €34/month"
-    },
-    {
-     "id": "perms",
-     "t": "Panacea permissions",
-     "b": "Microphone ✓ (‘to detect stress in your voice’)\nShare with partners ✓ ([[ticked|pre-ticked]])"
-    },
-    {
-     "id": "vitals",
-     "t": "Vitals",
-     "b": "[[bp|Blood pressure]] 118/76 · pulse 68, regular\nNon-smoker · cholesterol normal last year"
+     "id": "temp",
+     "t": "Temperature and quick check",
+     "b": "36.7 °C · throat a little red · chest clear\nA mild cold, no fever"
     },
     {
      "id": "card",
-     "t": "Visual card: your real risk",
-     "b": "1 · Your blood pressure and pulse are normal\n2 · Out of 100 women like you, fewer than 1 has a stroke in the next 10 years\n3 · The ‘score’ listened to your voice and sold you a product"
+     "t": "Visual card: after the jab",
+     "b": "1 · Sore arm or a mild temperature for a day or two is normal\n2 · Paracetamol is fine if you need it\n3 · Call us if you have trouble breathing or a high fever"
     }
    ],
    "exams": [
     {
-     "id": "vitals",
-     "name": "Vitals",
+     "id": "temp",
+     "name": "Temperature and quick check",
      "min": 3,
-     "item": "vitals",
-     "line": "Elena checks her blood pressure and pulse: both normal."
+     "item": "temp",
+     "line": "Elena takes her temperature and listens to her chest."
     }
    ],
-   "specials": [
+   "tests": [
     {
-     "id": "perms",
-     "name": "Turn off the microphone and partner sharing together",
-     "min": 3,
-     "el": "Let's switch off what it doesn't need.",
-     "pt": "Microphone off. Partners off. It feels quieter already.",
-     "line": "Paola unticks the boxes. The red banner stays, but she smiles at it."
+     "id": "flutest",
+     "name": "Flu swab first",
+     "min": 2,
+     "ok": false,
+     "line": "A flu swab is sent to the lab."
     }
    ],
    "links": [
     {
-     "claim": "c_stroke",
+     "claim": "c_cold",
      "items": [
-      "vitals",
-      "card"
-     ],
-     "req": true,
-     "el": "Your real numbers: normal pressure, regular pulse. Fewer than 1 in 100 women like you has a stroke in ten years.",
-     "re": "Fewer than one in a hundred. And it said HIGH.",
-     "emo": "relieved"
-    },
-    {
-     "claim": "c_listen",
-     "items": [
-      "perms"
+      "temp"
      ],
      "req": false,
-     "el": "It listens to your voice, then sells you CardioShield. That's not help, that's a microphone in a shop.",
-     "re": "I'm turning that off. Right now.",
-     "emo": "annoyed"
+     "el": "A runny nose without a fever is no reason to wait. We only postpone the jab if you're properly ill with a temperature.",
+     "re": "Oh good. I was ready to come back next week.",
+     "emo": "relieved"
     }
    ],
    "deductions": [
     {
-     "think": "Red on a screen is not a symptom.",
-     "why": "Her measured numbers are normal and she has no red flags. The score uses her microphone and recommends a paid product.",
+     "think": "A cold, or an illness with a fever? Only one of them is a reason to wait.",
+     "why": "A mild illness without fever is not a reason to postpone a flu vaccine. Moderate or severe illness with a fever is.",
      "hl": [
-      "c_stroke",
-      "report"
+      "c_cold"
      ]
     }
    ],
    "counsel": [
     {
-     "approach": "visual",
+     "approach": "summary",
      "r": "best",
-     "item": "card",
-     "re": "Fewer than one in a hundred. I'll look at this instead of the red.",
+     "el": "Sore arm for a day or two, maybe a slight temperature. Paracetamol is fine. Anything more, you call me.",
+     "re": "Sore arm, paracetamol, call you. Easy.",
      "emo": "relieved"
     },
     {
-     "approach": "summary",
+     "approach": "visual",
      "r": "good",
-     "el": "Your numbers are normal and you have no warning signs. The score isn't a measurement.",
-     "re": "Normal. OK. Normal.",
+     "item": "card",
+     "re": "For the fridge. Next to Monday's card.",
      "emo": "relieved"
     },
     {
      "approach": "teachback",
      "r": "good",
-     "el": "Tell me what you'd check before trusting a score.",
-     "re": "My own numbers, the red flags, and what it's trying to sell me.",
+     "el": "Tell me what's normal after the jab, and when you'd call.",
+     "re": "Sore arm, maybe a bit warm. Call if I can't breathe or the fever's high.",
      "emo": "calm"
     },
     {
      "approach": "evidence",
-     "r": "good",
-     "re": "(She reads her vitals and the 1-in-100 line.) Good.",
+     "r": "neutral",
+     "re": "(She skims the leaflet.) Fine, fine.",
+     "emo": "calm"
+    },
+    {
+     "approach": "options",
+     "r": "neutral",
+     "re": "I already chose. That's why I'm here.",
      "emo": "calm"
     },
     {
      "approach": "orders",
      "r": "neutral",
-     "el": "Delete the app.",
-     "re": "I would, but the clinic bookings…",
-     "emo": "anxious"
-    },
-    {
-     "approach": "options",
-     "r": "neutral",
-     "re": "Options for what? I'm fine, apparently.",
+     "el": "Sleeve up.",
+     "re": "Already up.",
      "emo": "calm"
     },
     {
      "approach": "demo",
      "r": "neutral",
-     "re": "A demo of what?",
+     "re": "A demo? Of a needle?",
      "emo": "curious"
     }
    ],
    "treat": [
     {
-     "id": "shield",
-     "label": "Start CardioShield, to be safe",
-     "o": "mistreatment",
-     "why": "A sponsored product for a low risk, recommended by a score that listens to her microphone."
-    }
-   ],
-   "refer": [
+     "id": "jab",
+     "label": "Give the flu vaccine today, and say what to expect",
+     "o": "",
+     "why": ""
+    },
     {
-     "id": "neuro",
-     "label": "Refer her to a stroke clinic",
+     "id": "wait",
+     "label": "Postpone the jab for two weeks, until the cold is gone",
      "o": "acceptable",
-     "why": "Not needed: no symptoms, normal numbers."
+     "why": "Safe, but a cold without fever is no reason to wait, and the flu season won't."
     }
    ],
+   "refer": [],
    "outcomes": [
     {
-     "stamp": "reassure",
+     "stamp": "treat:jab",
      "need": [
-      "exam:vitals",
-      "link:c_stroke",
+      "exam:temp",
       "rating:good"
      ],
      "o": "correct",
-     "why": "Her measured risk over the app's red banner, and a calmer plan."
+     "why": "No fever checked first, the jab given, and she knows what a normal reaction looks like."
+    },
+    {
+     "stamp": "treat:jab",
+     "need": [],
+     "o": "acceptable",
+     "prefix": "Jab given, but ",
+     "missing": [
+      {
+       "need": "exam:temp",
+       "text": "you didn't check for a fever first."
+      },
+      {
+       "need": "rating:good",
+       "text": "she doesn't know what's normal afterwards."
+      }
+     ]
     },
     {
      "stamp": "reassure",
      "need": [],
      "o": "acceptable",
-     "prefix": "Reassuring, but ",
-     "missing": [
-      {
-       "need": "exam:vitals",
-       "text": "her numbers were never measured."
-      },
-      {
-       "need": "link:c_stroke",
-       "text": "the score was never put against her real risk."
-      },
-      {
-       "need": "rating:good",
-       "text": "the fear came home with her."
-      }
-     ]
+     "why": "She leaves without the jab she came for."
     }
    ],
-   "check": "A score is not a symptom. Check your own numbers and the red flags, and what the app is selling.",
+   "check": "A cold without fever doesn't stop a flu jab. A sore arm for a day or two is normal.",
    "hold": [
-    "phone",
-    "anxious"
+    "",
+    "calm"
    ]
   },
   {
@@ -1453,7 +1425,11 @@
     },
     {
      "who": "Elena",
-     "text": "No more of these, Nonna. I'm taking the jar. And I'll talk to the nurse about her INR."
+     "text": "No more of these, Nonna. I'm taking the jar."
+    },
+    {
+     "who": "Elena",
+     "text": "A note for the night nurse: no Panacea supplements, and an INR check on Monday. Monday. I hope that's soon enough."
     }
    ],
    "clue": "ginkgo",
@@ -1547,6 +1523,78 @@
    "id": "bed",
    "phase": "evening",
    "action": "bed"
+  },
+  {
+   "id": "nadia",
+   "phase": "morning",
+   "lines": [
+    {
+     "who": "Nadia",
+     "text": "A woman paid for everyone's coffee this morning. Grey coat, sunglasses, in the snow."
+    },
+    {
+     "who": "Nadia",
+     "text": "She asked about the care home. And about you, Dottoressa. Whether you were… kind."
+    }
+   ],
+   "clue": "stranger",
+   "clueMsg": "Clue · A woman in a grey coat asking about you"
+  },
+  {
+   "id": "nadia",
+   "phase": "evening",
+   "lines": [
+    {
+     "who": "Nadia",
+     "text": "Snow on a Friday. Signor Aldo has decided it's a holiday."
+    }
+   ]
+  },
+  {
+   "id": "bartv",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "TV",
+     "text": "TG Lombardia: ‘Mystery benefactor funds the Valdrana care home.’"
+    }
+   ]
+  },
+  {
+   "id": "barpaper",
+   "phase": "any",
+   "action": "newspaper"
+  },
+  {
+   "id": "bacheca",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Notice",
+     "text": "‘Thank you to our anonymous benefactor!’ signed by the care-home residents."
+    },
+    {
+     "who": "Elena",
+     "text": "Nonna's handwriting, third from the top."
+    }
+   ]
+  },
+  {
+   "id": "regular",
+   "phase": "any",
+   "lines": [
+    {
+     "who": "Signor Aldo",
+     "text": "Natural means no side effects. St John's wort, for everything. My wife takes it with her heart pills."
+    },
+    {
+     "who": "Elena",
+     "text": "Then send your wife to me, Signor Aldo. St John's wort can make heart pills work less well."
+    }
+   ],
+   "spot": "stjohn_bar",
+   "spotMsg": "‘natural means no side effects’",
+   "once": true
   }
  ],
  "board": [
@@ -1567,6 +1615,24 @@
    ],
    "result": "Clue connected on the board.",
    "clue": "one_company"
+  },
+  {
+   "need": [
+    "stranger",
+    "knight"
+   ],
+   "lines": [
+    {
+     "who": "Elena",
+     "text": "A woman in a grey coat asks Nadia whether I'm kind. The same night, a message in our childhood code, signed ‘L’."
+    },
+    {
+     "who": "Board",
+     "text": "Red string: someone who knows the knight's-move code is here, in Valdrana."
+    }
+   ],
+   "result": "Clue connected on the board.",
+   "clue": "in_town"
   },
   {
    "need": [

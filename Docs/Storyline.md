@@ -1,6 +1,8 @@
-# Second Opinion · Storyline
+# Pronto, Dottoressa? · Storyline
 
-A short guide to the story and what each part of the game is for. Day-by-day details for the days that are built are in `Day0_Scheme.md` to `Day5_Scheme.md`.
+*(Working title: Second Opinion.)*
+
+A short guide to the story and what each part of the game is for. Day-by-day details are in `Day0_Scheme.md` to `Day7_Scheme.md`.
 
 ## The idea in one line
 
@@ -10,7 +12,7 @@ A new doctor in a small town learns that the most dangerous thing in health is n
 
 | Who | Role in the story | What they are for |
 |---|---|---|
-| **Dr. Elena Marini** (31) | The player. Gifted, got through medical school on scholarships. Takes a one-week trial job in Valdrana, a small rainy town in Lombardy | Her rent, bills and trial contract create pressure: the right choice is not always the most profitable one |
+| **Dr. Elena Marini** (31) | The player. Gifted, got through medical school on scholarships. Takes a one-week trial job in Valdrana, a small town in the Lombard pre-Alps above a lake | Her rent, bills and trial contract create pressure: the right choice is not always the most profitable one |
 | **Nonna Rosa** (84) | Elena's grandmother, who raised her. Lives in the town care home and takes warfarin (a blood thinner) | Emotional anchor. Her small remarks in the evenings are clues, and she is the final patient |
 | **Livia** | Elena's younger sister. Disappeared in 2008, aged 11, after a youth science fair in Milan sponsored by Veridane | The mystery that runs under the whole week |
 | **Dr. Benassi** | The old town doctor who suddenly retired | Teaches the game on Day 0 and leaves clues behind |
@@ -20,18 +22,45 @@ A new doctor in a small town learns that the most dangerous thing in health is n
 
 ### The three personas
 
-| Persona | Health-literacy gap | What the player teaches them |
-|---|---|---|
-| **Sofia** (influencer audience) | Trusts social media and sponsored posts | Checking who pays for a claim, spotting hidden ads, reading labels |
-| **Daniel** (anxious, digital) | Gets lost in portals, apps and data permissions | Using official portals, privacy settings, questioning app scores |
-| **Alex** (sceptic) | Distrusts doctors, believes "natural" and "independent research" sites | Whether information applies to him, absolute vs relative risk, "natural" is not "safe" |
+These three are the course's Health Literacy personas, voiced by the persona LLMs. The cards in `Tools/llm/personas/*.md` are the single source for who they are; the game data, the LLM prompts and these docs all follow them.
+
+| | **Sofia Romano** | **Daniel Conti** | **Alex Moretti** |
+|---|---|---|---|
+| Who | 27, marketing specialist from Milan, staying with family in Valdrana | 48, maths teacher in Valdrana | 38, freelance graphic designer in Valdrana |
+| Weakest HLS-EU domain | Evaluating reliability, 6/12 | Operational and navigation skills, 6/12 | Determining relevance, 6/12 |
+| Gap in one line | Views and likes feel like proof | Superb reasoning, locked out by portals, logins and permissions; guards his privacy | "Natural" means safe; distrusts doctors and pharma; reads only what agrees |
+| How they talk | Fast, friendly, a bit dramatic, glances at her phone ("literally", "honestly") | Precise, dry, polite; ends a plan with "Correct?"; likes tables | Sharp, sarcastic, defensive at first; respects labels and numbers |
+| Explanations that work | Visual card (best), plain summary, teach-back | Options and risks side by side, show the evidence, step-by-step demo for portals | Show the evidence (best), options and risks, respectful teach-back |
+| What loses them | Long evidence (she drifts back to her phone) | Vague reassurance, short answers without reasoning, "just install the app" | Doctor's orders, authority, "conspiracy" (he walks out) |
+| Visits in this build | Days 1, 2, 3, 4, 5, 7 | Days 1, 3, 6, 7 | Days 1, 2, 4, 5, 7 |
+| What the player teaches them | Who pays for a claim, hidden ads and codes, reading labels | Official portal instead of the app, unticking data sharing, measured numbers over app scores | Whether a claim applies to him, absolute vs relative risk, "natural" is not "safe", case-by-case checking |
+
+Their growth shows in the data: once taught, Sofia stops drifting during evidence (Day 4 neutral, Day 5 good) and brings the agency clue; Daniel exposes the rigged score; Alex moves from "everything is fake" to checking case by case.
 
 By Day 7 they bring the clues themselves: Sofia asks "who paid for this post?", Daniel helps older people use the portal, Alex says "I still don't trust you, but now I check."
+
+## Valdrana
+
+Valdrana's Piazza del Duomo is the hub (scroll all the way out, or press V, for a bird's-eye view): the church and its bell tower (the tower clock shows the game's time), the clinic ("Ambulatorio"), the pharmacy, the town hall with the town's name across its front, Bar Centrale with tables outside on dry days, the care home and Elena's building. The hill town climbs behind it; the parapet looks down on the lower town and the lake. A town sign at the parapet reads VALDRANA. La Voce's kiosk, with the day's headline on a board, and the Panacea billboard stand in front of the town hall.
+
+**Bar Centrale** is where the town talks. Nadia the barista (29, she becomes a patient on Day 6 with a barista's sore thumb), Signor Aldo at the first table, the TV, today's La Voce on the counter and a notice board. An espresso costs €1 and gives +1 Focus for the morning's shift. Aldo's and the notice board's claims are spotted like any other. The mystery runs through the bar too: Marco's twelve focacce (Day 2), Benassi's last morning (Day 3), Marco on the phone to Lugano (Day 4), a woman in a grey coat asking whether Elena is kind (Day 5, a clue that the board links to the coded message), and the Veridane livestream on the bar TV on Saturday evening (if Elena misses it, the replay finds her on her phone at bedtime).
+
+**Claims and clues are different things.** Claims (orange markers, counted in the HUD) are misleading health claims around town: practice for the clinic. Clues (pink markers, counted separately) belong to the Livia and Veridane mystery and are connected on the cork board at home.
+
+The weather changes through the week: Sunday sun, Monday rain, a grey Tuesday after the rain, a cold bright Wednesday, Thursday fog, Friday's first snow (Saturday sun, Sunday snow in the full week). Now and then (Days 1, 3, 4, 5) someone in town opens with a line about it.
+
+Not every patient carries a misleading claim: everyday visits (Sergio's small burn on Day 4, Paola's flu jab on Day 5, Nadia's sore thumb on Day 6) sit among the health-literacy cases, as in a real clinic. At the desk the camera is Elena's own eyes, so the patient's face and reactions stay in view.
+
+## Home, Fibo and Nonna's room
+
+- **Fibo** naps on the bed in the morning, wanders the flat, comes to Elena now and then, and when she goes to bed he jumps up and curls at her feet.
+- **The evening shop** has two tabs: Elena's flat (three comforts and she wakes up rested, +1 Focus) and Nonna's room at the care home (two or more, and an evening with Nonna rests Elena too). The big-print weekly pill box for Nonna sets the flag `nonna_pillbox` for the finale.
+- **Thank-you gifts:** after a day with three or more correct visits, a patient leaves something that then appears in the flat: Bruno's basil (Day 1, if Bruno was treated correctly), Signora Bruna's loaf (Day 2), a drawing from Luca's daughter (Day 3, if Luca was), Irene's honey (Day 4, if Irene was) and Silvia's flowers (Day 5, if Silvia was).
 
 ## How a day works (and what each part is for)
 
 1. **Morning newspaper:** sets the day's theme and a new rule (for example, antibiotics only for confirmed bacterial infections).
-2. **Clinic, 5 patients:** for each patient you
+2. **Clinic, 5 patients:** the waiting room is separated from the consulting room (a wall with a door, and a privacy curtain). For each patient you
    - **ask questions and run exams or tests** to collect evidence (each action costs minutes, max 4 lab tests a day from Day 3);
    - **inspect:** link the patient's claim to the evidence that contradicts it. This is the core health-literacy mechanic;
    - **explain:** pick one of 7 explanation approaches (for example teach-back, a picture, plain numbers) that fits this person;
@@ -63,7 +92,9 @@ The better Elena treats her patients, the more Veridane's sales drop, so the pre
 
 ## Finale
 
-Nonna arrives as the last patient with dangerous bleeding: her warfarin mixed with a supplement the Panacea app recommended. Elena saves her. Livia walks in: she is Veridane's CEO, "L. Arden". As a child she was taken into a Veridane gifted programme abroad and shown a forged letter saying her family didn't want her. She secretly funded the care home and chose Valdrana for the pilot because it is home.
+Nonna arrives as the last patient with dangerous bleeding: her warfarin mixed with a supplement the Panacea app recommended. Elena saves her.
+
+**The Memory+ thread (Days 4 to 7).** Day 4: a sealed jar of "Memory+ · Ginkgo & Turmeric", sent by Panacea Care, appears on Nonna's nightstand. Day 5: Nonna mentions bruising; if the player checks the nightstand (optional, clue `ginkgo`), Elena takes the jar and leaves the night nurse a note asking for an INR check on Monday. Day 6: Panacea Care's auto-refill ships a new jar, and the care-home tablet tells the staff it is part of her "care plan". Day 7: Nonna bleeds either way, because the app keeps sending what one person took away; that is the point of the finale. With the `ginkgo` clue she has had fewer doses, so she arrives milder (lower INR, more time on the timer) and Elena already knows what to look for. Livia walks in: she is Veridane's CEO, "L. Arden". As a child she was taken into a Veridane gifted programme abroad and shown a forged letter saying her family didn't want her. She secretly funded the care home and chose Valdrana for the pilot because it is home.
 
 ## Endings
 
@@ -74,6 +105,13 @@ Nonna arrives as the last patient with dangerous bleeding: her warfarin mixed wi
 | **Evicted** | Negative balance two evenings in a row | Elena leaves town; the mystery stays unsolved |
 | **Suspended** | Three licence violations (mistreatments) | Elena loses the clinic; the pilot is declared a "success" |
 
+## How the finale is decided
+
+- **Nonna's case (Day 7, the last patient):** a 15-minute countdown replaces the clock. Correct = INR measured, the ginkgo-and-turmeric interaction found on the Memory+ label, the ambulance called. If Elena took the jar on Friday or Saturday (clue `ginkgo`), Nonna arrives milder (INR 4.8 instead of 7.2). If the emergency goes badly, Livia calls the ambulance herself and the reunion is "close".
+- **Marco's €5,000 (Day 6, at closing):** a real choice. Accepting sets the flag `dividend` and leads to *The Dividend*.
+- **The board:** five or more red strings connected over the week give the full *Chiaro* epilogue; fewer give *a long silence* before Chiaro.
+- **Evicted / Suspended:** two evenings below zero, or three mistreatments in the week (shown as licence strikes at the end of each day), end the week early, with a "Restart the day" button.
+
 ## Status
 
-Built and playable: Day 0 to Day 5. Days 6 and 7 (the offer and the finale) come next. If the full week turns out too long, we will shorten it.
+Built and playable: Day 0 to Day 7, with the finale and all endings.

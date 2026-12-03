@@ -25,7 +25,7 @@ Unity reads seven JSON files from `Assets/StreamingAssets/Data/`: `common.json` 
 | `approaches[]` | `id, name, min, hint`: the seven ways to explain | team (fixed) |
 | `intake[]` | `q, a[3]`: the questions that set the blind spot | team |
 | `blind[]` | `id` (sofia/alex/daniel), `who, t, b, page` | team |
-| `upgrades[]` | `id, label, desc, price` | team |
+| `upgrades[]` | `id, label, desc, price, room` (flat / nonna); gifts also have `gift, day, giver, need` (a rule token, e.g. `prev:bruno1:correct`) | team |
 
 ## dayN.json
 
@@ -71,4 +71,19 @@ Unity reads seven JSON files from `Assets/StreamingAssets/Data/`: `common.json` 
 
 ## Economy (code: `Desk.Finish`)
 
-Visit fee +€10 · correct +€10 · acceptable +€4 · trust ≥ 70 +€2 · mistreatment −€30 (the first each day is a warning) · unnecessary test −€8 each · trust < 30 −€6 · Panacea sign-up +€2 (Day 2 deal). Bills come out every evening; two evenings below €0 mean eviction. Focus: 3 a day, 4 when rested (Fibo, kitchen, or three comforts bought).
+Visit fee +€10 · correct +€10 · acceptable +€4 · trust ≥ 70 +€2 · mistreatment −€30 (the first each day is a warning) · unnecessary test −€8 each · trust < 30 −€6 · Panacea sign-up +€2 (Day 2 deal). Bills come out every evening; two evenings below €0 mean eviction. Focus: 3 a day, 4 when rested (Fibo, kitchen, three comforts in the flat, or an evening with Nonna once her room has two comforts). After a day with three or more correct visits, that day's thank-you gift appears in the flat.
+
+## Added for Days 6 and 7
+
+| Where | Field | Meaning |
+|---|---|---|
+| case | `limit` | Minutes for an emergency (Nonna: 15). The desk shows a countdown instead of the clock; a correct decision after the limit counts as acceptable |
+| case | `late` | The patient is not in the waiting room; they come in through the door when called (Nonna) |
+| chip | `clue`, `clueMsg` | The answer gives a mystery clue (Daniel's `rule20`, Benassi's `upsell`) |
+| town entry | `action: "cutscene"`, `effect: <cutscene id>` | Plays a cutscene, then the lines and the clue (the livestream on the bar TV) |
+| day | `nightCut` | A cutscene that must be seen before the day ends; if missed, it plays at bedtime as a replay on Elena's phone |
+| day | `evening` | The line flashed when the evening starts |
+| event | `choices[].money`, `effect` | Marco's €5,000: `money` is added to savings, `effect` becomes a flag (`dividend`, `refused`) |
+
+Interactables in Bar Centrale: `nadia`, `espresso` (handled in code: €1, +1 Focus before the shift, once a day), `barpaper`, `bartv`, `bacheca`, `regular`, `door:out`. On Day 7 the square also has `stand` (the Panacea stand).
+

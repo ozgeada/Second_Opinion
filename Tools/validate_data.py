@@ -10,7 +10,7 @@ import json, os, re, sys
 
 LOOKS = {"elena", "bruna", "nonna", "pharm", "bruno", "sofia", "daniel", "alex", "paola", "ada", "benassi",
          "giorgio", "sergio", "marta", "marco", "walkA", "walkB", "walkC",
-         "gino", "luca", "davide", "irene", "silvia", "ornella"}
+         "gino", "luca", "davide", "irene", "silvia", "ornella", "nadia", "regular", "carla", "livia"}
 APPROACH = {"orders", "summary", "visual", "evidence", "teachback", "options", "demo"}
 RATINGS = {"best", "good", "neutral", "poor", "bad"}
 EMOS = {"calm", "anxious", "defensive", "annoyed", "relieved", "curious", ""}
@@ -20,12 +20,13 @@ EVENT_PREFIX = ("used:", "scene:", "chip:", "examined:", "counsel:", "exam:", "b
 HIGHLIGHTS = {"hud", "callIn", "trust", "outcome", "inspect", "focus", "book"}
 HL_PREFIX = ("chip:", "item:", "appr:", "stamp:", "exam:")
 INTER = {"flat": {"photo", "board", "laptop", "fibo", "books", "kitchen", "bed", "door:out"},
-         "square": {"bruna", "kiosk", "window", "billboard", "fountain", "door:flat", "door:care", "door:clinic", "door:pharmacy"},
+         "square": {"bruna", "kiosk", "window", "billboard", "fountain", "stand", "door:flat", "door:care", "door:clinic", "door:pharmacy", "door:bar"},
+         "bar": {"nadia", "espresso", "barpaper", "bartv", "bacheca", "regular", "door:out"},
          "clinic": {"poster", "drawer", "chair", "door:out", "benassi"},
          "pharmacy": {"pharm", "solea", "leaflets", "door:out"},
          "care": {"nonna", "nightstand", "door:out"}}
 ALL_INTER = set().union(*INTER.values())
-ACTIONS = {"newspaper", "chair", "laptop", "board", "bed"}
+ACTIONS = {"newspaper", "chair", "laptop", "board", "bed", "cutscene"}
 EFFECTS = {"rested", "journals", "mood", ""}
 
 errors = []
@@ -161,7 +162,7 @@ def main():
     for b in common["blind"]:
         if b["page"] not in pages: err("blind " + b["id"], "page unknown")
     prev_cases = set()
-    for d in range(6):
+    for d in range(8):
         path = os.path.join(folder, "day%d.json" % d)
         day = json.load(open(path, encoding="utf-8"))
         w = "day%d" % d
@@ -181,10 +182,14 @@ def main():
         for e in day.get("town", []):
             if e["id"] not in ALL_INTER: err(w, "town entry %s has no interactable" % e["id"])
             if e.get("action") and e["action"] not in ACTIONS: err(w, "town action %s" % e["action"])
-            if e.get("effect", "") not in EFFECTS: err(w, "town effect %s" % e.get("effect"))
+            if e.get("action") == "cutscene":
+                if e.get("effect") not in cuts: err(w, "town cutscene %s missing" % e.get("effect"))
+            elif e.get("effect", "") not in EFFECTS: err(w, "town effect %s" % e.get("effect"))
             if e["phase"] not in ("morning", "evening", "any"): err(w, "town phase %s" % e["phase"])
             if not e.get("lines") and not e.get("action"): err(w, "town entry %s says nothing" % e["id"])
+        if day.get("nightCut") and day["nightCut"] not in cuts: err(w, "nightCut %s missing" % day["nightCut"])
         for ev in day.get("events", []):
+            if not ev.get("choices"): err(w, "event %s needs at least one choice (the modal has no other button)" % ev["id"])
             if ev["after"] not in cases: err(w, "event %s after unknown case" % ev["id"])
             if ev.get("actor") and ev["actor"] not in LOOKS: err(w, "event actor unknown")
         for s in day.get("tutorial", []):
@@ -202,7 +207,7 @@ def main():
         print("\n".join(errors))
         print("%d problem(s)" % len(errors))
         sys.exit(1)
-    print("Data OK: common + day0..day5, all references resolve.")
+    print("Data OK: common + day0..day7, all references resolve.")
 
 
 if __name__ == "__main__":

@@ -12,8 +12,10 @@ namespace SecondOpinion
         public GameObject root;
         public readonly List<Character> actors = new List<Character>();
         public Light sun;
-        Transform catBody, catHead, catTail, clockHr, clockMn;
-        PropDef cat, clock;
+        Transform catBody, catHead, catTail;
+        readonly List<Transform> clockHr = new List<Transform>(), clockMn = new List<Transform>();
+        readonly List<PropDef> clocks = new List<PropDef>();
+        PropDef cat;
         ParticleSystem rain;
         static Material lowPoly, glowMat, rainMat, skyMat;
 
@@ -87,7 +89,8 @@ namespace SecondOpinion
             foreach (ActorDef a in def.actors) w.Spawn(a);
             // environment
             ApplyEnv(def, cam);
-            if (def.rain) w.MakeRain();
+            LowPoly.SetFloat("_Rain", Weather.Rain ? 1f : 0f);
+            if (def.rain || def.snow) w.MakeRain();
             return w;
         }
 
@@ -146,6 +149,16 @@ namespace SecondOpinion
 
         public static Material GlowMaterial { get { return Make(ref glowMat, "SecondOpinion/Glow"); } }
 
+        // ---------- Fibo: he naps, wanders the flat, comes to Elena, and sleeps on the bed at night ----------
+        Transform catRoot;
+        Vector3 catPos, catJumpFrom, catJumpTo; float catYaw, catTimer = 3f, catJumpT, catHappy;
+        string catMode = "rest";                       // rest, sleep, walk, jump
+        readonly List<Vector2> catPath = new List<Vector2>();
+        Vector3? catAfterJump; bool catHigh;           // the spot to reach once he is back on the floor
+        Inter catInter; Character catMe;
+        static readonly Vector3[] CatSpots = { new Vector3(7.85f, 0.6f, 0.24f), new Vector3(8.45f, 0.53f, 2.5f), new Vector3(6.8f, 0.64f, 5.95f), new Vector3(3.5f, 0.02f, 3.4f), new Vector3(1.6f, 0.02f, 6.2f), new Vector3(5.2f, 0.02f, 3.0f) };
+        static readonly Vector3 CatBed = new Vector3(6.75f, 0.64f, 5.85f);
+
         void MakeCat(PropDef p)
         {
             cat = p;
@@ -161,14 +174,124 @@ namespace SecondOpinion
             r.transform.position = new Vector3(p.x, p.y, p.z); r.transform.rotation = Quaternion.Euler(0, p.yaw * Mathf.Rad2Deg, 0);
             catBody = Piece("body", r.transform, body); catHead = Piece("head", r.transform, head); catTail = Piece("tail", r.transform, tail);
             catHead.localPosition = new Vector3(0, 0.17f, 0.2f); catTail.localPosition = new Vector3(0.05f, 0.06f, -0.18f);
+            catRoot = r.transform; catPos = new Vector3(p.x, p.y, p.z); catYaw = p.yaw;
+            catInter = def.Find("fibo");
+            // in the morning he is still asleep on the bed; in the evening he waits on the sideboard
+            if (!def.night) { catPos = CatBed; catYaw = 2.2f; catMode = "sleep"; catTimer = 3.5f; }
+            else { catMode = "rest"; catTimer = 1.2f; }
+        }
+
+        Character Me() { if (catMe == null) foreach (Character c in actors) if (c != null && c.role == "me") catMe = c; return catMe; }
+
+        /// <summary>Fibo walks (and jumps) to a spot; a spot above the floor is reached with a final hop.</summary>
+        void CatGo(Vector3 spot)
+        {
+            float S = def.S; int tx = Mathf.FloorToInt(spot.x / S), tz = Mathf.FloorToInt(spot.z / S);
+            List<Vector2Int> goals = new List<Vector2Int>();
+            if (spot.y < 0.1f && nav.Walkable(tx, tz, true)) goals.Add(new Vector2Int(tx, tz));
+            else for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) if ((dx != 0 || dz != 0) && nav.Walkable(tx + dx, tz + dz, false)) goals.Add(new Vector2Int(tx + dx, tz + dz));
+            if (goals.Count == 0) return;
+            List<Vector2> p = nav.PathFor(catPos.x, catPos.z, goals);
+            if (p == null) return;
+            catPath.Clear(); catPath.AddRange(p);
+            catHigh = spot.y > 0.1f; catAfterJump = spot;
+            if (catPos.y > 0.1f)
+            {
+                Vector2 first = catPath.Count > 0 ? catPath[0] : new Vector2(spot.x, spot.z);
+                if (catPath.Count > 0) catPath.RemoveAt(0);
+                CatJump(new Vector3(first.x, 0.02f, first.y)); return;
+            }
+            catMode = "walk";
+        }
+        void CatJump(Vector3 to) { catJumpFrom = catPos; catJumpTo = to; catJumpT = 0; catMode = "jump"; catYaw = Mathf.Atan2(to.x - catPos.x, to.z - catPos.z); }
+
+        /// <summary>Elena pets him: he turns to her, purrs and flicks his tail up.</summary>
+        public void CatPet()
+        {
+            if (catRoot == null) return;
+            catHappy = 2.5f; if (catMode == "sleep") catMode = "rest"; catTimer = 8f;
+            Character me = Me(); if (me != null && catMode != "walk" && catMode != "jump") catYaw = Mathf.Atan2(me.x - catPos.x, me.z - catPos.z);
+        }
+        /// <summary>Bedtime: he curls up at Elena's feet.</summary>
+        public void CatToBed()
+        {
+            if (catRoot == null) return;
+            catPath.Clear(); catAfterJump = null; catPos = new Vector3(6.6f, 0.64f, 5.9f); catYaw = -2.4f; catMode = "sleep"; catTimer = 999f;
+        }
+
+        void UpdateCat(float dt, float t)
+        {
+            if (catRoot == null) return;
+            Character me = Me();
+            switch (catMode)
+            {
+                case "walk":
+                    if (catPath.Count == 0)
+                    {
+                        if (catHigh && catAfterJump.HasValue) { Vector3 to = catAfterJump.Value; catAfterJump = null; catHigh = false; CatJump(to); }
+                        else { catMode = "rest"; catTimer = 5f + Random.value * 7f; }
+                        break;
+                    }
+                    Vector2 tp = catPath[0], cp = new Vector2(catPos.x, catPos.z), d = tp - cp; float dist = d.magnitude, sp = 0.95f * dt;
+                    if (dist <= sp) { catPos.x = tp.x; catPos.z = tp.y; catPath.RemoveAt(0); }
+                    else { catPos.x += d.x / dist * sp; catPos.z += d.y / dist * sp; catYaw = Mathf.LerpAngle(catYaw * Mathf.Rad2Deg, Mathf.Atan2(d.x, d.y) * Mathf.Rad2Deg, 1f - Mathf.Exp(-dt * 10f)) * Mathf.Deg2Rad; }
+                    catPos.y = 0.02f;
+                    break;
+                case "jump":
+                    catJumpT += dt / 0.38f; float k = Mathf.Clamp01(catJumpT);
+                    catPos = Vector3.Lerp(catJumpFrom, catJumpTo, k) + Vector3.up * Mathf.Sin(k * Mathf.PI) * 0.32f;
+                    if (k >= 1f)
+                    {
+                        catPos = catJumpTo;
+                        if (catPath.Count > 0) catMode = "walk";
+                        else if (catHigh && catAfterJump.HasValue && (catAfterJump.Value - catPos).sqrMagnitude > 0.05f) { Vector3 to = catAfterJump.Value; catAfterJump = null; catHigh = false; CatJump(to); }
+                        else { catMode = "rest"; catTimer = 6f + Random.value * 8f; Synth.Sfx("step"); }
+                    }
+                    break;
+                default:
+                    catTimer -= dt;
+                    if (catTimer <= 0)
+                    {
+                        if (catMode == "sleep") { catMode = "rest"; catTimer = 1.5f; break; }
+                        // now and then he comes to Elena; otherwise he picks another favourite spot
+                        if (me != null && Random.value < 0.4f && Vector2.Distance(new Vector2(me.x, me.z), new Vector2(catPos.x, catPos.z)) > 1.3f)
+                            CatGo(new Vector3(me.x + Mathf.Sin(me.yaw) * 0.6f, 0.02f, me.z + Mathf.Cos(me.yaw) * 0.6f));
+                        else CatGo(CatSpots[Random.Range(0, CatSpots.Length)]);
+                        if (catMode == "rest") catTimer = 3f;
+                    }
+                    else if (catMode == "rest" && me != null && Vector2.Distance(new Vector2(me.x, me.z), new Vector2(catPos.x, catPos.z)) < 1.6f)
+                        catYaw = Mathf.LerpAngle(catYaw * Mathf.Rad2Deg, Mathf.Atan2(me.x - catPos.x, me.z - catPos.z) * Mathf.Rad2Deg, 1f - Mathf.Exp(-dt * 2f)) * Mathf.Deg2Rad;
+                    break;
+            }
+            if (catHappy > 0) catHappy -= dt;
+            catRoot.position = catPos; catRoot.rotation = Quaternion.Euler(0, catYaw * Mathf.Rad2Deg, 0);
+            bool walking = catMode == "walk", sleeping = catMode == "sleep";
+            catBody.localPosition = new Vector3(0, walking ? Mathf.Abs(Mathf.Sin(t * 14f)) * 0.015f : 0, 0);
+            catBody.localScale = sleeping ? new Vector3(1.15f, 0.75f + Mathf.Sin(t * 1.6f) * 0.03f, 0.8f) : new Vector3(1, 1 + Mathf.Sin(t * 2.2f) * 0.03f, 1);
+            catHead.localPosition = sleeping ? new Vector3(0.06f, 0.09f, 0.16f) : new Vector3(0, 0.17f, 0.2f);
+            catHead.localRotation = sleeping ? Quaternion.Euler(25f, -35f, 0) : Quaternion.Euler(catHappy > 0 ? -12f : 0, Mathf.Sin(t * 0.5f) * 0.4f * Mathf.Rad2Deg, 0);
+            float wag = catHappy > 0 ? 0.35f : 0.5f;
+            catTail.localRotation = sleeping ? Quaternion.Euler(-80f, 140f, 0) : Quaternion.Euler((catHappy > 0 ? -1.1f : -0.15f) * Mathf.Rad2Deg, (Mathf.PI + 0.6f + Mathf.Sin(t * (walking ? 4f : 1.6f)) * wag) * Mathf.Rad2Deg, 0);
+            // the "Fibo" marker and its reach follow him around the room
+            if (catInter != null)
+            {
+                catInter.at = catPos + Vector3.up * 0.45f;
+                float S = def.S; int cx = Mathf.FloorToInt(catPos.x / S), cz = Mathf.FloorToInt(catPos.z / S);
+                List<Vector2Int> acc = new List<Vector2Int>();
+                if (catPos.y < 0.1f && nav.Walkable(cx, cz, false)) acc.Add(new Vector2Int(cx, cz));
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) if ((dx != 0 || dz != 0) && nav.Walkable(cx + dx, cz + dz, false)) acc.Add(new Vector2Int(cx + dx, cz + dz));
+                if (acc.Count > 0) { catInter.access.Clear(); catInter.access.AddRange(acc); }
+            }
         }
         void MakeClock(PropDef p)
         {
-            clock = p;
-            MB b = new MB(); b.Box(-0.012f, -0.02f, 0, 0.012f, 0.11f, 0.008f, Pal.L("#1b1b1b")); Mesh hr = b.Build("clock_hr");
-            b = new MB(); b.Box(-0.008f, -0.02f, 0, 0.008f, 0.16f, 0.008f, Pal.L("#1b1b1b")); Mesh mn = b.Build("clock_mn");
-            clockHr = Piece("hr", root.transform, hr); clockMn = Piece("mn", root.transform, mn);
-            clockHr.position = new Vector3(p.x, p.y, p.z); clockMn.position = new Vector3(p.x, p.y, p.z + 0.01f);
+            float k = p.s > 0 ? p.s : 1f;
+            MB b = new MB(); b.Box(-0.012f * k, -0.02f * k, 0, 0.012f * k, 0.11f * k, 0.008f, Pal.L("#1b1b1b")); Mesh hr = b.Build("clock_hr");
+            b = new MB(); b.Box(-0.008f * k, -0.02f * k, 0, 0.008f * k, 0.16f * k, 0.008f, Pal.L("#1b1b1b")); Mesh mn = b.Build("clock_mn");
+            Transform h = Piece("hr", root.transform, hr), m = Piece("mn", root.transform, mn);
+            Vector3 fwd = Quaternion.Euler(0, p.yaw * Mathf.Rad2Deg, 0) * Vector3.forward;
+            h.position = new Vector3(p.x, p.y, p.z); m.position = new Vector3(p.x, p.y, p.z) + fwd * 0.01f;
+            clocks.Add(p); clockHr.Add(h); clockMn.Add(m);
         }
         Transform Piece(string n, Transform parent, Mesh m)
         {
@@ -181,16 +304,17 @@ namespace SecondOpinion
         /// <summary>Animate Fibo and the clinic clock.</summary>
         public void UpdateProps(float t, int clockMin)
         {
-            if (catBody != null)
+            if (catBody != null) UpdateCat(Mathf.Min(Time.deltaTime, 0.05f), t);
+            if (clockHr.Count > 0)
             {
-                catBody.localScale = new Vector3(1, 1 + Mathf.Sin(t * 2.2f) * 0.03f, 1);
-                catHead.localRotation = Quaternion.Euler(0, Mathf.Sin(t * 0.5f) * 0.4f * Mathf.Rad2Deg, 0);
-                catTail.localRotation = Quaternion.Euler(-0.15f * Mathf.Rad2Deg, (Mathf.PI + 0.6f + Mathf.Sin(t * 1.6f) * 0.5f) * Mathf.Rad2Deg, 0);
-            }
-            if (clockHr != null)
-            {
+                // the faces look along +z (rotated by the prop's yaw); a positive z-rotation turns a hand
+                // clockwise for someone looking at the face, so the hands follow the game clock
                 float h = (clockMin / 60f % 12f) / 12f * 360f, mi = (clockMin % 60) / 60f * 360f;
-                clockHr.rotation = Quaternion.Euler(0, 0, -h); clockMn.rotation = Quaternion.Euler(0, 0, -mi);
+                for (int i = 0; i < clockHr.Count; i++)
+                {
+                    Quaternion face = Quaternion.Euler(0, clocks[i].yaw * Mathf.Rad2Deg, 0);
+                    clockHr[i].rotation = face * Quaternion.Euler(0, 0, h); clockMn[i].rotation = face * Quaternion.Euler(0, 0, mi);
+                }
             }
         }
 
@@ -204,21 +328,26 @@ namespace SecondOpinion
             ParticleSystem.MainModule main = rain.main;
             main.loop = true;
             main.prewarm = true;
-            main.startLifetime = 1.4f;
-            main.startSpeed = 15f;
-            main.startSize = 0.035f;
-            main.maxParticles = 3500;
+            bool snow = def.snow && !def.rain;
+            main.startLifetime = snow ? 9f : 1.4f;
+            main.startSpeed = snow ? 1.6f : 15f;
+            main.startSize = snow ? 0.07f : 0.035f;
+            main.maxParticles = snow ? 2600 : 3500;
             main.simulationSpace = ParticleSystemSimulationSpace.World;
-            Color rc = def.night ? new Color(0.6f, 0.68f, 0.8f, 0.42f) : new Color(0.82f, 0.87f, 0.93f, 0.42f);
+            Color rc = snow ? new Color(1f, 1f, 1f, 0.85f) : def.night ? new Color(0.6f, 0.68f, 0.8f, 0.42f) : new Color(0.82f, 0.87f, 0.93f, 0.42f);
             main.startColor = rc;
-            ParticleSystem.EmissionModule em = rain.emission; em.rateOverTime = 2000f;
+            ParticleSystem.EmissionModule em = rain.emission; em.rateOverTime = snow ? 280f : 2000f;
+            if (snow)
+            {
+                // flakes drift sideways a little as they fall
+                ParticleSystem.NoiseModule nz = rain.noise; nz.enabled = true; nz.strength = 0.6f; nz.frequency = 0.3f; nz.scrollSpeed = 0.2f;
+            }
             ParticleSystem.ShapeModule sh = rain.shape;
             sh.shapeType = ParticleSystemShapeType.Box;
             sh.scale = new Vector3(34f, 34f, 0.5f);
             ParticleSystemRenderer r = go.GetComponent<ParticleSystemRenderer>();
-            r.renderMode = ParticleSystemRenderMode.Stretch;
-            r.velocityScale = 0.035f;
-            r.lengthScale = 1.5f;
+            if (snow) r.renderMode = ParticleSystemRenderMode.Billboard;
+            else { r.renderMode = ParticleSystemRenderMode.Stretch; r.velocityScale = 0.035f; r.lengthScale = 1.5f; }
             Material rm = Make(ref rainMat, "SecondOpinion/Rain");
             r.sharedMaterial = rm;
             r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = false;
